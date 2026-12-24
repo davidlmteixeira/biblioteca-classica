@@ -90,7 +90,7 @@ function rCloud(){
  g('cExp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(st,null,2)],{type:'application/json'}));a.download='exlibris-backup.json';a.click();};
  g('cImp').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{st={...def(),...JSON.parse(r.result)};save();rAll();toast('Importado');}catch{toast('Inválido','err');}};r.readAsText(f);};
 }
-async function doPull(){if(!window.ExCloud||!ExCloud.getSession())return;try{const d=await ExCloud.pull();if(d&&d.books){st={...def(),...d};localStorage.setItem(SK,JSON.stringify(st));rAll();}}catch{}}
+async function doPull(){if(!window.ExCloud||!ExCloud.getSession())return;try{const d=await ExCloud.pull();const p=d&&(d.payload||d);if(p&&p.books){st={...def(),...p};localStorage.setItem(SK,JSON.stringify(st));rAll();}}catch{}}
 function rAll(){
  const map={shelf:'tabShelf',read:'tabRead',stats:'tabStats',levels:'tabLevels',cloud:'tabCloud'};
  Object.keys(map).forEach(k=>g(map[k]).classList.toggle('hidden',st.activeTab!==k));

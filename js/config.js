@@ -1,4 +1,4 @@
 window.EXLIBRIS_CONFIG = {
-  supabaseUrl: 'COLE_SEU_PROJECT_URL_AQUI',
-  supabaseKey: 'COLE_SUA_PUBLISHABLE_KEY_AQUI'
+  supabaseUrl: 'https://jtaayreapjtspghfhlco.supabase.co/rest/v1/',
+  supabaseKey: 'sb_publishable_6lJnFANvNOTZEp-ZvHaF0A_8aNagxiY'
 };
