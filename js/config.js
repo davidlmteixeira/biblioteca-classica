@@ -1,0 +1,4 @@
+window.EXLIBRIS_CONFIG = {
+  supabaseUrl: 'COLE_SEU_PROJECT_URL_AQUI',
+  supabaseKey: 'COLE_SUA_PUBLISHABLE_KEY_AQUI'
+};
