@@ -32,7 +32,17 @@ window.openAddBook=function(){
     const r=await fetch('https://www.googleapis.com/books/v1/volumes?q='+encodeURIComponent(q)+'&maxResults=5');
     if(r.ok){const d=await r.json();items=(d.items||[]).map(v=>{const i=v.volumeInfo||{};return{t:i.title||'',a:(i.authors||[]).join(', '),p:i.pageCount||0,i:((i.industryIdentifiers||[])[0]||{}).identifier||(isI?raw:''),c:i.imageLinks?(i.imageLinks.thumbnail||'').replace('http:','https:'):''};});}
    }
-   if(!items.length){box.textContent='Nada encontrado.';return;}
+   if(isI&&items[0]&&!items[0].p&&items[0].t){
+try{
+const rf=await fetch('https://openlibrary.org/search.json?title='+encodeURIComponent(items[0].t)+'&limit=5');
+if(rf.ok){const df=await rf.json(),m=(df.docs||[]).find(x=>x.number_of_pages_median>0);if(m)items[0].p=m.number_of_pages_median;}
+}catch{}
+if(!items[0].p){try{
+const rg=await fetch('https://www.googleapis.com/books/v1/volumes?q=intitle:'+encodeURIComponent(items[0].t)+'&maxResults=5');
+if(rg.ok){const dg=await rg.json(),m=(dg.items||[]).find(v=>v.volumeInfo&&v.volumeInfo.pageCount>0);if(m)items[0].p=m.volumeInfo.pageCount;}
+}catch{}}
+}
+if(!items.length){box.textContent='Nada encontrado.';return;}
    fill(items[0]);
    box.innerHTML=items.map((x,i)=>`<button data-i="${i}" class="w-full text-left p-2 rounded-lg border hover:border-gold-500"><b>${x.t}</b> — ${x.a} ${x.p?'('+x.p+' p.)':''}</button>`).join('');
    box.querySelectorAll('button').forEach(b=>b.onclick=()=>fill(items[+b.dataset.i]));
