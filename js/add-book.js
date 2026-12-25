@@ -49,6 +49,8 @@ if(rg.ok){const dg=await rg.json(),m=(dg.items||[]).find(v=>v.volumeInfo&&v.volu
 if(!items.length){box.textContent='Nada encontrado.';return;}
    if(!items[0].p){const wp=items.find(x=>+x.p>0);if(wp)items[0].p=wp.p;}
    if(!items[0].p&&items[0].t){try{const rf=await fetch('https://openlibrary.org/search.json?title='+encodeURIComponent(items[0].t)+'&limit=5');if(rf.ok){const df=await rf.json(),m=(df.docs||[]).find(x=>x.number_of_pages_median>0);if(m)items[0].p=m.number_of_pages_median;}}catch{}}
+   if(!items[0].p){const wp=items.find(x=>+x.p>0);if(wp)items[0].p=wp.p;}
+   if(!items[0].p&&items[0].t){try{const rf=await fetch('https://openlibrary.org/search.json?title='+encodeURIComponent(items[0].t)+'&limit=5');if(rf.ok){const df=await rf.json(),m=(df.docs||[]).find(x=>x.number_of_pages_median>0);if(m)items[0].p=m.number_of_pages_median;}}catch{}}
    fill(items[0]);
    box.innerHTML=items.map((x,i)=>`<button data-i="${i}" class="w-full text-left p-2 rounded-lg border hover:border-gold-500"><b>${x.t}</b> — ${x.a} ${x.p?'('+x.p+' p.)':''}</button>`).join('');
    box.querySelectorAll('button').forEach(b=>b.onclick=()=>fill(items[+b.dataset.i]));
