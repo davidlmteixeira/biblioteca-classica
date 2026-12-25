@@ -21,7 +21,11 @@ window.openAddBook=function(){
   try{
    if(isI){
     let t='',a='',p=0,c='';
-    const r=await fetch('https://openlibrary.org/api/books?bibkeys=ISBN:'+raw+'&jscmd=data&format=json');
+    try{
+const rb=await fetch('https://brasilapi.com.br/api/isbn/v1/'+raw);
+if(rb.ok){const db=await rb.json();if(db){if(!t)t=db.title||'';if(!a)a=(db.authors||[]).join(', ');if(!p)p=db.page_count||0;if(!c&&db.cover_url)c=db.cover_url;}}
+}catch{}
+const r=await fetch('https://openlibrary.org/api/books?bibkeys=ISBN:'+raw+'&jscmd=data&format=json');
     if(r.ok){const d=(await r.json())['ISBN:'+raw];if(d){t=d.title||'';a=(d.authors||[]).map(x=>x.name).join(', ');p=d.number_of_pages||0;c=(d.cover&&(d.cover.large||d.cover.medium))||'';}}
     const r2=await fetch('https://www.googleapis.com/books/v1/volumes?q=isbn:'+raw);
     if(r2.ok){const d2=await r2.json(),v=(d2.items&&d2.items[0]&&d2.items[0].volumeInfo)||{};if(!t)t=v.title||'';if(!a)a=(v.authors||[]).join(', ');if(!p)p=v.pageCount||0;if(!c&&v.imageLinks)c=(v.imageLinks.thumbnail||'').replace('http:','https:');}
