@@ -11,7 +11,18 @@ window.openAddBook=function(){
  const body=`<div class="flex gap-2"><input id="sq" placeholder="ISBN (10/13) ou título" class="flex-1 p-2 rounded-lg border bg-transparent text-xs"><button id="bSr" class="px-3 py-2 rounded-lg bg-wine-600 text-white text-xs font-bold">Buscar</button></div><div id="sr" class="space-y-1 max-h-28 overflow-y-auto text-xs"></div><div class="flex gap-2 items-start"><img id="mPrev" class="hidden w-14 h-20 object-cover rounded border border-gold-500/30 shrink-0"><div class="grid grid-cols-2 gap-2 text-xs flex-1"><input id="mT" placeholder="Título *" class="col-span-2 p-2 rounded-lg border bg-transparent"><input id="mA" placeholder="Autor" class="col-span-2 p-2 rounded-lg border bg-transparent"><input id="mP" type="number" placeholder="Páginas" class="p-2 rounded-lg border bg-transparent"><input id="mI" placeholder="ISBN" class="p-2 rounded-lg border bg-transparent"><select id="mL" class="p-2 rounded-lg border bg-transparent">${oL}</select><input id="mC" placeholder="URL capa" class="p-2 rounded-lg border bg-transparent"></div></div><button id="bAdd" class="w-full py-2.5 rounded-lg font-bold bg-wine-600 text-white text-sm">Salvar na estante</button>`;
  g('modalTitle').textContent='Adicionar livro';g('modalBody').innerHTML=body;g('modalBg').classList.remove('hidden');
  const setPrev=u=>{const im=g('mPrev');if(u){im.src=u;im.classList.remove('hidden');im.onerror=()=>im.classList.add('hidden');}else im.classList.add('hidden');};
- const fill=x=>{g('mT').value=x.t||'';g('mA').value=x.a||'';g('mP').value=x.p||'';g('mI').value=x.i||'';g('mC').value=x.c||'';g('mL').value=autoLv(+x.p||0,x.t);setPrev(x.c);};
+ async function fill(x){
+ g('mT').value=x.t||'';g('mA').value=x.a||'';g('mP').value=x.p||'';g('mI').value=x.i||'';g('mC').value=x.c||'';g('mL').value=autoLv(+x.p||0,x.t);setPrev(x.c);
+ let pg=+x.p||0;
+ if(!pg&&x.t){
+  try{const r=await fetch('https://www.googleapis.com/books/v1/volumes?q=intitle:'+encodeURIComponent(x.t)+'&maxResults=8');if(r.ok){const d=await r.json(),m=(d.items||[]).find(v=>v.volumeInfo&&+v.volumeInfo.pageCount>0);if(m)pg=+m.volumeInfo.pageCount;}}catch{}
+  if(!pg){try{const r=await fetch('https://openlibrary.org/search.json?title='+encodeURIComponent(x.t)+'&limit=8');if(r.ok){const d=await r.json(),m=(d.docs||[]).find(k=>+k.number_of_pages_median>0);if(m)pg=+m.number_of_pages_median;}}catch{}}
+  if(pg){g('mP').value=pg;g('mL').value=autoLv(pg,x.t);}
+ }
+ if(window.ExAI&&x.t){
+  try{const ai=await ExAI.ask({mode:'level',title:x.t,author:x.a||'',pages:pg});if(ai&&ai.level){g('mL').value=String(ai.level);const bt=g('aiB_mL');if(bt&&bt.nextElementSibling)bt.nextElementSibling.textContent='IA Nível '+ai.level+': '+(ai.reason||'');}}catch{}
+ }
+}
  g('mP').oninput=()=>{g('mL').value=autoLv(+g('mP').value||0,g('mT').value);};
  g('mC').oninput=()=>setPrev(g('mC').value.trim());
  async function doSearch(){
