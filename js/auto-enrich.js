@@ -27,9 +27,11 @@ async function run(){
   const st=JSON.parse(localStorage.getItem(SK)||'{}'),bs=st.books||[];
   const todo=bs.filter(b=>!b.pages||!b.coverUrl||!b.aiChecked);
   if(!todo.length)return;
+  const tb=document.getElementById('toastBox');const msg=t=>{if(!tb)return;const e=document.createElement('div');e.className='px-3 py-1.5 rounded-xl bg-wine-600 text-white text-xs font-bold shadow';e.textContent=t;tb.appendChild(e);setTimeout(()=>e.remove(),3000);};
+  msg('Completando '+todo.length+' livro(s)...');
   let any=false;
   for(const b of todo){if(await enrichOne(b))any=true;}
-  if(any){localStorage.setItem(SK,JSON.stringify(st));if(window.ExCloud&&ExCloud.getSession())await ExCloud.push(st).catch(()=>{});location.reload();}
+  if(any){localStorage.setItem(SK,JSON.stringify(st));if(window.ExCloud&&ExCloud.getSession())await ExCloud.push(st).catch(()=>{});msg('Livros atualizados!');setTimeout(()=>location.reload(),600);}
  }catch{}
  running=false;
 }
