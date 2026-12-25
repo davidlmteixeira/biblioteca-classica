@@ -7,7 +7,7 @@ const api=async(p,o={})=>{
  if(!r.ok)throw new Error('HTTP '+r.status);return r.status===204?null:r.json().catch(()=>null);
 };
 async function render(box){
- const s=window.ExCloud&&ExCloud.getSession();if(!s)return;
+ const s=window.ExCloud&&ExCloud.getSession();if(!s){box.textContent='Entre na aba Nuvem primeiro.';return;}
  const meName=await ExClub.getName().catch(()=>'Leitor');
  const[chs,progs]=await Promise.all([api('club_challenges?select=*&order=created_at.desc'),api('club_challenge_progress?select=*')]);
  const cards=(chs||[]).map(ch=>{
@@ -27,7 +27,8 @@ function inject(){
  d.className='p-3 rounded-2xl bg-parchment-50 dark:bg-mahogany-900 border border-[#DDD9D0] dark:border-gold-500/20 text-xs';
  d.innerHTML='<summary class="font-bold text-gold-600 dark:text-gold-400 flex justify-between"><span>Desafios entre leitores</span><span class="chev">▸</span></summary><div id="chBody" class="pt-2.5">Carregando...</div>';
  wrap.insertBefore(d,wrap.children[1]||null);
- d.ontoggle=()=>{if(d.open)render(g('chBody'));};
+ d.ontoggle=()=>{if(d.open)render(g('chBody')).catch(e=>{const b=g('chBody');if(b)b.textContent='Erro: '+(e.message||e);});};
+ d.querySelector('summary').addEventListener('click',()=>setTimeout(()=>{if(d.open)render(g('chBody')).catch(e=>{const b=g('chBody');if(b)b.textContent='Erro: '+(e.message||e);});},60));
 }
 new MutationObserver(inject).observe(document.body,{childList:true,subtree:true});
 })();
