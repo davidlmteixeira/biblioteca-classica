@@ -1,32 +1,33 @@
 (()=>{
 const g=k=>document.getElementById(k);
-async function callAI(title,author,pages){
- const cfg=window.EXLIBRIS_CONFIG||{},sess=window.ExCloud&&ExCloud.getSession();
- if(!cfg.supabaseUrl||!sess)throw new Error('Entre na aba Nuvem primeiro');
- const r=await fetch(cfg.supabaseUrl+'/functions/v1/exlibris-ai',{
-  method:'POST',
-  headers:{'Content-Type':'application/json','apikey':cfg.supabaseKey,'Authorization':'Bearer '+sess.accessToken},
-  body:JSON.stringify({title,author,pages})
- });
+const SZ=[15,17,19];let si=0;
+try{si=Math.max(0,SZ.indexOf(+(localStorage.getItem('exlibris_fs')||15)));}catch{}
+const ap=()=>{document.body.style.fontSize=SZ[si]+'px';const b=g('btnFontSz');if(b)b.textContent=['A','A+','A++'][si];};
+ap();const bf=g('btnFontSz');if(bf)bf.onclick=()=>{si=(si+1)%3;ap();try{localStorage.setItem('exlibris_fs',SZ[si]);}catch{}};
+async function ask(payload){
+ const cfg=window.EXLIBRIS_CONFIG||{},ses=window.ExCloud&&ExCloud.getSession();
+ if(!cfg.supabaseUrl||!ses)throw new Error('Entre na aba Nuvem primeiro');
+ const r=await fetch(cfg.supabaseUrl+'/functions/v1/exlibris-ai',{method:'POST',headers:{'Content-Type':'application/json','apikey':cfg.supabaseKey,'Authorization':'Bearer '+ses.accessToken},body:JSON.stringify(payload)});
  const d=await r.json();if(!r.ok)throw new Error(d.error||'HTTP '+r.status);return d;
 }
-function inject(selId,getData){
- const sel=g(selId);if(!sel||g('btnAi_'+selId))return;
- const b=document.createElement('button');b.id='btnAi_'+selId;b.type='button';
- b.className='mt-1 w-full py-1.5 rounded-lg border border-gold-500/40 text-gold-500 text-[11px] font-bold hover:bg-gold-500/10';
+window.ExAI={ask};
+function inj(id,get){
+ const sel=g(id);if(!sel||g('aiB_'+id))return;
+ const b=document.createElement('button');b.id='aiB_'+id;b.type='button';
+ b.className='mt-1.5 w-full py-2 rounded-lg border border-gold-500/40 text-gold-600 dark:text-gold-400 text-xs font-bold';
  b.textContent='Analisar nível com IA';
- const msg=document.createElement('div');msg.className='text-[11px] opacity-80 mt-1 italic';
- sel.parentElement.appendChild(b);sel.parentElement.appendChild(msg);
+ const m=document.createElement('div');m.className='text-xs opacity-80 mt-1 italic';
+ sel.parentElement.appendChild(b);sel.parentElement.appendChild(m);
  b.onclick=async()=>{
-  const x=getData();if(!x.title){msg.textContent='Informe o título primeiro.';return;}
-  b.disabled=true;msg.textContent='Analisando obra...';
-  try{const res=await callAI(x.title,x.author,x.pages);sel.value=String(res.level);msg.textContent='Nível '+res.level+': '+(res.reason||'');}
-  catch(e){msg.textContent=e.message||'Erro na IA';}
+  const x=get();if(!x.title){m.textContent='Informe o título primeiro.';return;}
+  b.disabled=true;m.textContent='Analisando...';
+  try{const res=await ask({mode:'level',...x});sel.value=String(res.level);m.textContent='Nível '+res.level+': '+(res.reason||'');}
+  catch(e){m.textContent=e.message||'Erro na IA';}
   b.disabled=false;
  };
 }
 new MutationObserver(()=>{
- inject('mL',()=>({title:(g('mT')&&g('mT').value||'').trim(),author:(g('mA')&&g('mA').value||'').trim(),pages:+(g('mP')&&g('mP').value||0)}));
- inject('eLv',()=>({title:(g('modalTitle')&&g('modalTitle').textContent||'').trim(),author:'',pages:+(g('ePg')&&g('ePg').value||0)}));
+ inj('mL',()=>({title:(g('mT')&&g('mT').value||'').trim(),author:(g('mA')&&g('mA').value||'').trim(),pages:+(g('mP')&&g('mP').value||0)}));
+ inj('eLv',()=>({title:(g('modalTitle')&&g('modalTitle').textContent||'').trim(),author:'',pages:+(g('ePg')&&g('ePg').value||0)}));
 }).observe(document.body,{childList:true,subtree:true});
 })();
