@@ -21,7 +21,7 @@ function inj(id,get){
  b.onclick=async()=>{
   const x=get();if(!x.title){m.textContent='Informe o título primeiro.';return;}
   b.disabled=true;m.textContent='Analisando...';
-  try{const res=await ask({mode:'level',...x});sel.value=String(res.level);m.textContent='Nível '+res.level+': '+(res.reason||'');}
+  try{const res=await ask({mode:'level',prompt:x.title+' - '+x.author+' ('+x.pages+' p.)',...x});const rt=String(res.result||res.text||'');const lv=res.level||(rt.match(/[1-4]/)||[1])[0];const rs=res.reason||rt;sel.value=String(lv);m.textContent=rs.startsWith('Nível')?rs:'Nível '+lv+': '+rs;}
   catch(e){m.textContent=e.message||'Erro na IA';}
   b.disabled=false;
  };

@@ -17,12 +17,10 @@ var ob=await fj('https://openlibrary.org/api/books?bibkeys=ISBN:'+raw+'&jscmd=da
 if(ob){t=t||ob.title||'';a=a||(ob.authors||[]).map(function(x){return x.name}).join(', ');p=p||ob.number_of_pages||0;if(!c&&ob.cover)c=ob.cover.medium||ob.cover.large||'';lg_('OpenLib',1,(ob.title||'ok'))}else lg_('OpenLib',0,'nao listado');
 var g=await fj('https://www.googleapis.com/books/v1/volumes?q=isbn:'+raw),v=g&&g.items&&g.items[0]&&g.items[0].volumeInfo;
 if(v){t=t||v.title||'';a=a||(v.authors||[]).join(', ');p=p||v.pageCount||0;if(!c&&v.imageLinks)c=(v.imageLinks.thumbnail||v.imageLinks.smallThumbnail||'').replace('http:','https:');lg_('Google',1,(v.title||'ok'))}else lg_('Google',0,'nao listado');
-if((!p||!t)&&window.EX_CFG&&EX_CFG.supabaseUrl){
-try{var tk='';if(window.ExCloud&&ExCloud.getToken)tk=await ExCloud.getToken();
-var ra=await fetch(EX_CFG.supabaseUrl+'/functions/v1/exlibris-ai',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+(tk||EX_CFG.supabaseKey||''),'apikey':EX_CFG.supabaseKey||''},body:JSON.stringify({mode:'isbn',prompt:raw})});
-if(ra.ok){var ja=await ra.json(),mx=(ja.result||'').match(/\{[\s\S]*\}/),dt=mx?JSON.parse(mx[0]):null;
-if(dt){t=t||dt.title||'';a=a||dt.author||'';p=p||+dt.pages||0;lg_('Web IA',1,(dt.title||'ok')+(dt.pages?' - '+dt.pages+'p.':''));}else lg_('Web IA',0,'sem JSON');}
-else lg_('Web IA',0,'HTTP '+ra.status);}catch(e){lg_('Web IA',0,'erro');}}
+if((!p||!t)&&window.ExAI){
+try{var ja=await ExAI.ask({mode:'isbn',prompt:raw}),mx=(ja.result||ja.text||'').match(/\{[\s\S]*\}/),dt=mx?JSON.parse(mx[0]):null;
+if(dt){t=t||dt.title||'';a=a||dt.author||'';p=p||+dt.pages||0;lg_('Web IA',1,(dt.title||'ok')+(dt.pages?' - '+dt.pages+'p.':''));}else lg_('Web IA',0,'sem dados');}
+catch(e){lg_('Web IA',0,e.message||'erro');}}
 if(!c){var oc='https://covers.openlibrary.org/b/isbn/'+raw+'-L.jpg?default=false';var oo=await vImg(oc);lg_('OL Capa',oo,oo?'capa ok':'sem imagem');if(oo)c=oc}
 sr.innerHTML=lg.join('');
 var s=function(id,val){var el=document.getElementById(id);if(el&&val)el.value=val};
