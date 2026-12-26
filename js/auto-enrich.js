@@ -8,7 +8,7 @@ var st=JSON.parse(localStorage.getItem(k)||'{}'),tg=(st.books||[]).filter(functi
 if(!tg.length)return msg('Todos ja tem capa e paginas!');
 var nc=0,np=0;if(bt)bt.disabled=true;
 for(var i=0;i<tg.length;i++){var b=tg[i];if(bt)bt.textContent=(i+1)+'/'+tg.length+'...';
-try{var cs=await window.ExCovers.find(b);if(cs&&cs[0]){if(!b.coverUrl&&cs[0].url){b.coverUrl=cs[0].url;nc++}if(!b.pages&&cs[0].pages){b.pages=cs[0].pages;np++}}}catch(e){}}
+try{var cs=await window.ExCovers.find(b);var hi=String(b.isbn||'').replace(/[^0-9Xx]/g,'').length>=10;if(cs&&cs[0]&&(hi||/BrasilAPI|ISBN/.test(cs[0].src))){if(!b.coverUrl&&cs[0].url){b.coverUrl=cs[0].url;nc++}if(!b.pages&&cs[0].pages){b.pages=cs[0].pages;np++}}}catch(e){}}
 localStorage.setItem(k,JSON.stringify(st));try{if(window.ExCloud&&ExCloud.getSession&&ExCloud.getSession())await ExCloud.push(st)}catch(e){}msg('Capas: '+nc+' | Paginas: '+np);setTimeout(function(){location.reload()},900)}
 function btn(){var sh=document.getElementById('tabShelf');if(!sh||document.getElementById('bEnrichAll'))return;
 var b=document.createElement('button');b.id='bEnrichAll';b.type='button';b.textContent='Completar capas e paginas (6 fontes)';

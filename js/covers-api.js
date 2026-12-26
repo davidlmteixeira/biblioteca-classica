@@ -6,7 +6,7 @@ async function find(b){
 var o=[],s={},bp=+b.pages||0,isbn=String(b.isbn||'').replace(/[^0-9Xx]/g,''),t=ct(b.title),qn=t.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 function a(u,src,p){u=String(u||'').replace(/^http:/,'https:');if(u&&!s[u]){s[u]=1;o.push({url:u,src:src,pages:+p||0})}}
 if(isbn.length==10||isbn.length==13){
-var d=await fj('https://brasilapi.com.br/api/isbn/v1/'+isbn);if(d){bp=bp||d.page_count||0;a(d.cover_url,'BrasilAPI',d.page_count)}
+var d=await fj('https://brasilapi.com.br/api/isbn/v1/'+isbn);var ai=await fj('https://itunes.apple.com/lookup?isbn='+isbn+'&country=br');((ai&&ai.results)||[]).forEach(function(x){if(x.artworkUrl100)a(x.artworkUrl100.replace('100x100bb','400x400bb'),'AppleISBN')});if(d){bp=bp||d.page_count||0;a(d.cover_url,'BrasilAPI',d.page_count)}
 var ob=await fj('https://openlibrary.org/api/books?bibkeys=ISBN:'+isbn+'&jscmd=data&format=json');ob=ob&&ob['ISBN:'+isbn];if(ob){bp=bp||ob.number_of_pages||0;if(ob.cover)a(ob.cover.medium||ob.cover.large,'OpenLib',ob.number_of_pages)}
 a('https://covers.openlibrary.org/b/isbn/'+isbn+'-M.jpg?default=false','OpenLib')}
 var ds=[];for(var q of[t,qn]){var r=await fj('https://openlibrary.org/search.json?q='+encodeURIComponent(q)+'&limit=5&fields=cover_i,number_of_pages_median,isbn');if(r&&r.docs)ds=ds.concat(r.docs)}
