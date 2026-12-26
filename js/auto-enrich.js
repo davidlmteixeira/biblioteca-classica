@@ -9,7 +9,7 @@ if(!tg.length)return msg('Todos ja tem capa e paginas!');
 var nc=0,np=0;if(bt)bt.disabled=true;
 for(var i=0;i<tg.length;i++){var b=tg[i];if(bt)bt.textContent=(i+1)+'/'+tg.length+'...';
 try{var cs=await window.ExCovers.find(b);if(cs&&cs[0]){if(!b.coverUrl&&cs[0].url){b.coverUrl=cs[0].url;nc++}if(!b.pages&&cs[0].pages){b.pages=cs[0].pages;np++}}}catch(e){}}
-localStorage.setItem(k,JSON.stringify(st));msg('Capas: '+nc+' | Paginas: '+np);setTimeout(function(){location.reload()},900)}
+localStorage.setItem(k,JSON.stringify(st));try{if(window.ExCloud&&ExCloud.getSession&&ExCloud.getSession())await ExCloud.push(st)}catch(e){}msg('Capas: '+nc+' | Paginas: '+np);setTimeout(function(){location.reload()},900)}
 function btn(){var sh=document.getElementById('tabShelf');if(!sh||document.getElementById('bEnrichAll'))return;
 var b=document.createElement('button');b.id='bEnrichAll';b.type='button';b.textContent='Completar capas e paginas (6 fontes)';
 b.style='width:100%;padding:9px;margin:6px 0;border-radius:12px;border:1px solid #BFA46A66;background:#BFA46A20;color:#D2BC8A;font-size:12px;font-weight:700';
