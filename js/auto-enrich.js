@@ -1,9 +1,9 @@
 (function(){
-function key(){var a=['exlibris_state','exlibris_v1','exlibris_books'];for(var i=0;i<a.length;i++)if(localStorage.getItem(a[i]))return a[i];return null}
+function key(){for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);try{var o=JSON.parse(localStorage.getItem(k)||'');if(o&&Array.isArray(o.books)&&o.books.length)return k}catch(e){}}return null}
 function msg(m){if(window.toast)return window.toast(m);alert(m)}
 async function run(bt){
 if(!window.ExCovers)return msg('covers-api ausente');
-var k=key();if(!k)return msg('Sem estante salva');
+var k=key();if(!k)return msg('Chaves: '+Object.keys(localStorage).join(',')+'');
 var st=JSON.parse(localStorage.getItem(k)||'{}'),tg=(st.books||[]).filter(function(b){return!b.coverUrl||!b.pages});
 if(!tg.length)return msg('Todos ja tem capa e paginas!');
 var nc=0,np=0;if(bt)bt.disabled=true;
