@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
 <script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{display:['"Playfair Display"','Georgia','serif'],sans:['Inter','sans-serif']},colors:{parchment:{50:'#FAF9F6',100:'#F3F1EC',200:'#E6E3DC'},mahogany:{800:'#272B2E',900:'#1E2124',950:'#16181A'},wine:{500:'#5D8F78',600:'#3E6E58',700:'#2F5544'},gold:{400:'#D2BC8A',500:'#BFA46A',600:'#8F7640'},forest:{400:'#6E9A84',600:'#3B6E57'}}}}};</script>
 <style>
-html,body{overflow-x:hidden;-webkit-tap-highlight-color:transparent;font-family:'Inter',sans-serif;font-size:15px;line-height:1.5}
+html,body{overflow-x:hidden;-webkit-tap-highlight-color:transparent;font-family:'Inter',sans-serif;font-size:15px;line-height:1.55}
 input,select,textarea{font-size:16px!important}
 .book-spine{box-shadow:inset 4px 0 8px rgba(0,0,0,.3),0 4px 10px rgba(0,0,0,.2)}
 .no-scrollbar::-webkit-scrollbar{display:none}
@@ -20,7 +20,7 @@ details[open] .chev{transform:rotate(90deg)}
 .chev{transition:transform .18s ease;display:inline-block}
 #mobileBottomNav{padding-bottom:max(.5rem,env(safe-area-inset-bottom))}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-html.dark{color-scheme:dark}html.dark select,html.dark select option{background:#272B2E;color:#E6E4DF}html:not(.dark){color-scheme:light}html:not(.dark) select,html:not(.dark) select option{background:#FAF9F6;color:#2B2E31}</style>
+html.dark{color-scheme:dark}html.dark select,html.dark select option{background:#272B2E;color:#E6E4DF}html:not(.dark){color-scheme:light}html:not(.dark) select,html:not(.dark) select option{background:#FAF9F6;color:#2B2E31}.opacity-50,.opacity-60,.opacity-65,.opacity-70{opacity:.82!important}.text-\[10px\],.text-\[11px\]{font-size:12px!important;line-height:1.4!important}html.dark .text-muted{color:#CFC3B2}html:not(.dark) .text-muted{color:#52463A}</style>
 </head>
 <body class="bg-parchment-100 dark:bg-mahogany-950 text-[#2B2E31] dark:text-[#E6E4DF] min-h-screen pb-28 sm:pb-10">
 <header class="sticky top-0 z-30 bg-parchment-50/95 dark:bg-mahogany-900/95 backdrop-blur border-b border-[#DDD9D0] dark:border-gold-500/20">
@@ -50,7 +50,7 @@ html.dark{color-scheme:dark}html.dark select,html.dark select option{background:
 <nav id="mobileBottomNav" class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-parchment-50/95 dark:bg-mahogany-900/95 backdrop-blur border-t border-[#DDD9D0] dark:border-gold-500/20 grid grid-cols-5 px-1 py-2"></nav>
 <div id="toastBox" class="fixed bottom-24 sm:bottom-5 left-3 right-3 sm:left-auto sm:right-5 sm:max-w-xs z-[70] flex flex-col gap-2 pointer-events-none items-center sm:items-end"></div>
 <div id="modalBg" class="hidden fixed inset-0 z-50 bg-black/70 flex items-end sm:items-center justify-center p-0 sm:p-4"><div class="w-full sm:max-w-md max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-2xl bg-parchment-50 dark:bg-mahogany-900 border border-[#DDD9D0] dark:border-gold-500/25 p-4"><div class="flex justify-between items-center gap-2 pb-2 border-b border-[#DDD9D0] dark:border-gold-500/15"><h3 id="modalTitle" class="font-display text-lg font-bold"></h3><button id="btnCloseModal" type="button" class="w-8 h-8 rounded-full bg-parchment-200 dark:bg-mahogany-800 shrink-0">✕</button></div><div id="modalBody" class="pt-3 space-y-3"></div></div></div>
-<script src="./js/config.js?v=51"></script><script src="./js/db-cloud.js?v=51"></script><script src="./js/app.js?v=51"></script><script src="./js/add-book.js?v=51"></script><script src="./js/ai-level.js?v=51"></script><script src="./js/club-api.js?v=51"></script><script src="./js/club-ui.js?v=51"></script><script src="./js/scan-cover.js?v=51"></script><script src="./js/covers-api.js?v=51"></script><script src="./js/isbn-diag.js?v=51"></script><script src="./js/modal-ui.js?v=51"></script><script src="./js/barcode-isbn.js?v=51"></script><script src="./js/auto-enrich.js?v=51"></script><script src="./js/ai-extras.js?v=51"></script><script src="./js/club-extras.js?v=51"></script><script src="./js/join-ui.js?v=51"></script><script src="./js/challenges-ui.js?v=51"></script><script src="./js/physical-ui.js?v=51"></script>
+<script src="./js/config.js?v=52"></script><script src="./js/db-cloud.js?v=52"></script><script src="./js/app.js?v=52"></script><script src="./js/add-book.js?v=52"></script><script src="./js/ai-level.js?v=52"></script><script src="./js/club-api.js?v=52"></script><script src="./js/club-ui.js?v=52"></script><script src="./js/scan-cover.js?v=52"></script><script src="./js/covers-api.js?v=52"></script><script src="./js/isbn-diag.js?v=52"></script><script src="./js/modal-ui.js?v=52"></script><script src="./js/barcode-isbn.js?v=52"></script><script src="./js/auto-enrich.js?v=52"></script><script src="./js/ai-extras.js?v=52"></script><script src="./js/club-extras.js?v=52"></script><script src="./js/join-ui.js?v=52"></script><script src="./js/challenges-ui.js?v=52"></script><script src="./js/physical-ui.js?v=52"></script>
 <script>if("serviceWorker"in navigator)navigator.serviceWorker.register("./sw.js");</script>
-<script src="./js/import-ilha.js?v=51"></script></body>
+<script src="./js/import-ilha.js?v=52"></script></body>
 </html>
