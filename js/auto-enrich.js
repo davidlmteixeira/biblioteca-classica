@@ -11,8 +11,8 @@ for(var i=0;i<tg.length;i++){var b=tg[i];if(bt)bt.textContent=(i+1)+'/'+tg.lengt
 try{var cs=await window.ExCovers.find(b);var hi=String(b.isbn||'').replace(/[^0-9Xx]/g,'').length>=10;if(cs&&cs[0]&&(hi||/BrasilAPI|ISBN/.test(cs[0].src))){if(!b.coverUrl&&cs[0].url){b.coverUrl=cs[0].url;nc++}if(!b.pages&&cs[0].pages){b.pages=cs[0].pages;np++}}}catch(e){}}
 localStorage.setItem(k,JSON.stringify(st));try{if(window.ExCloud&&ExCloud.getSession&&ExCloud.getSession())await ExCloud.push(st)}catch(e){}msg('Capas: '+nc+' | Paginas: '+np);setTimeout(function(){location.reload()},900)}
 function pend(){var k=key();if(!k)return 0;var st=JSON.parse(localStorage.getItem(k)||'{}');return(st.books||[]).filter(function(b){return!b.coverUrl||!b.pages}).length}
-function btn(){var sh=document.getElementById('tabShelf');if(!sh)return;var n=pend(),ex=document.getElementById('bEnrichAll');if(ex){ex.style.display=n?'block':'none';if(n&&!ex.disabled)ex.textContent='Completar capas e paginas ('+n+')';return}if(!n)return;
-var b=document.createElement('button');b.id='bEnrichAll';b.type='button';b.textContent='Completar capas e paginas (6 fontes)';
-b.style='width:100%;padding:9px;margin:6px 0;border-radius:12px;border:1px solid #BFA46A66;background:#BFA46A20;color:#D2BC8A;font-size:12px;font-weight:700';
-b.onclick=function(){run(b)};sh.insertBefore(b,sh.children[1]||null)}
+function btn(){var sh=document.getElementById('tabShelf');if(!sh)return;var n=pend(),ex=document.getElementById('bEnrichAll');if(ex){ex.style.display=n?'':'none';if(n&&!ex.disabled)ex.textContent='Completar ('+n+')';return}if(!n)return;
+var q=document.getElementById('sQ');var b=document.createElement('button');b.id='bEnrichAll';b.type='button';b.textContent='Completar ('+n+')';
+b.className='shrink-0 px-3 min-h-[44px] rounded-xl border border-gold-500/50 bg-gold-500/15 text-gold-600 dark:text-gold-400 text-xs font-bold whitespace-nowrap';
+b.onclick=function(){run(b)};if(q&&q.parentNode===sh){var w=document.createElement('div');w.className='flex gap-2 items-center';sh.insertBefore(w,q);w.appendChild(q);w.appendChild(b);q.classList.add('flex-1','min-w-0');}else{sh.insertBefore(b,sh.children[1]||null)}}
 setInterval(btn,900);btn();window.ExEnrichRun=run})();

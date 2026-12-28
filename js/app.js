@@ -97,7 +97,7 @@ function rAll(){
  rNav();rShelf();rRead();rStats();rLevels();rCloud();
 }
 g('btnAddBookTop').onclick=openAddBook;
-g('btnThemeToggle').onclick=()=>{const d=document.documentElement.classList.toggle('dark');localStorage.setItem('exlibris_theme',d?'dark':'light');};
+g('btnThemeToggle').onclick=()=>{const d=document.documentElement.classList.toggle('dark');localStorage.setItem('exlibris_theme',d?'dark':'light');if(st.activeTab==='stats')rStats();};
 if(localStorage.getItem('exlibris_theme')==='light')document.documentElement.classList.remove('dark');
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)doPull();});
 window.addEventListener('online',doPull);
