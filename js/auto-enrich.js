@@ -8,7 +8,7 @@ var st=JSON.parse(localStorage.getItem(k)||'{}'),tg=(st.books||[]).filter(functi
 if(!tg.length)return msg('Todos ja tem capa e paginas!');
 var nc=0,np=0;if(bt)bt.disabled=true;
 for(var i=0;i<tg.length;i++){var b=tg[i];if(bt)bt.textContent=(i+1)+'/'+tg.length+'...';
-try{var cs=await window.ExCovers.find(b);var hi=String(b.isbn||'').replace(/[^0-9Xx]/g,'').length>=10;if(cs&&cs[0]&&(hi||/BrasilAPI|ISBN/.test(cs[0].src))){if(!b.coverUrl&&cs[0].url){b.coverUrl=cs[0].url;nc++}if(!b.pages&&cs[0].pages){b.pages=cs[0].pages;np++}}}catch(e){}}
+try{var cs=await window.ExCovers.find(b);var hi=String(b.isbn||'').replace(/[^0-9Xx]/g,'').length>=10;if(cs&&cs[0]&&(hi||/BrasilAPI|ISBN/.test(cs[0].src))){if(!b.coverUrl&&cs[0].url){b.coverUrl=cs[0].url;nc++}if(!b.pages){var wp=(cs||[]).find(function(x){return x&&+x.pages>0});if(wp){b.pages=+wp.pages;np++}}}}catch(e){}}
 localStorage.setItem(k,JSON.stringify(st));try{if(window.ExCloud&&ExCloud.getSession&&ExCloud.getSession())await ExCloud.push(st)}catch(e){}msg('Capas: '+nc+' | Paginas: '+np);setTimeout(function(){location.reload()},900)}
 function pend(){var k=key();if(!k)return 0;var st=JSON.parse(localStorage.getItem(k)||'{}');return(st.books||[]).filter(function(b){return!b.coverUrl||!b.pages}).length}
 function btn(){var sh=document.getElementById('tabShelf');if(!sh)return;var n=pend(),ex=document.getElementById('bEnrichAll');if(ex){ex.style.display=n?'':'none';if(n&&!ex.disabled)ex.textContent='Completar ('+n+')';return}if(!n)return;

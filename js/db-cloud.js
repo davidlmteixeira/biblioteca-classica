@@ -13,13 +13,13 @@
     },
     async getToken(){const s=this.getSession();if(!s)return '';if(s.refreshToken&&(!s.expiresAt||Date.now()>s.expiresAt)){try{const r=await fetch(cfg().supabaseUrl+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:hdr(),body:JSON.stringify({refresh_token:s.refreshToken})});const d=await r.json();if(r.ok&&d.access_token){const ns={accessToken:d.access_token,refreshToken:d.refresh_token||s.refreshToken,expiresAt:Date.now()+((d.expires_in||3600)-60)*1000,userId:(d.user&&d.user.id)||s.userId,email:(d.user&&d.user.email)||s.email};this.saveSession(ns);return ns.accessToken;}}catch(e){}}return s.accessToken||'';},
     async pull(){
-      const s=this.getSession();if(!s)return null;
-      const r=await fetch(cfg().supabaseUrl+'/rest/v1/exlibris_sync?user_id=eq.'+s.userId+'&select=payload,updated_at',{headers:hdr(s.accessToken)});
+      const s=this.getSession();if(!s)return null;const tok=await this.getToken();
+      const r=await fetch(cfg().supabaseUrl+'/rest/v1/exlibris_sync?user_id=eq.'+s.userId+'&select=payload,updated_at',{headers:hdr(tok)});
       if(!r.ok)throw new Error('HTTP '+r.status);const a=await r.json();return a[0]||null;
     },
     async push(payload){
-      const s=this.getSession();if(!s)return false;
-      const r=await fetch(cfg().supabaseUrl+'/rest/v1/exlibris_sync',{method:'POST',headers:{...hdr(s.accessToken),'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:s.userId,payload,updated_at:new Date().toISOString()})});
+      const s=this.getSession();if(!s)return false;const tok=await this.getToken();
+      const r=await fetch(cfg().supabaseUrl+'/rest/v1/exlibris_sync',{method:'POST',headers:{...hdr(tok),'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:s.userId,payload,updated_at:new Date().toISOString()})});
       if(!r.ok)throw new Error('HTTP '+r.status);return true;
     }
   };

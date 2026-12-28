@@ -9,7 +9,7 @@ const fmtD=i=>{if(!i)return'—';const[y,m,d]=i.split('-');return d+'/'+m+'/'+y;
 const def=()=>({activeTab:'shelf',filter:'all',q:'',goal:12,books:[],sessions:[],notes:[],monthly:{}});
 let st;try{st={...def(),...(JSON.parse(localStorage.getItem(SK)||'null')||{})};}catch{st=def();}
 let c1=null,c2=null,pt=null;
-const save=()=>{try{localStorage.setItem(SK,JSON.stringify(st));}catch{}clearTimeout(pt);pt=setTimeout(()=>{if(window.ExCloud&&ExCloud.getSession())ExCloud.push(st).catch(()=>{});},350);};
+const save=()=>{try{localStorage.setItem(SK,JSON.stringify(st));}catch{}clearTimeout(pt);pt=setTimeout(()=>{pt=null;if(window.ExCloud&&ExCloud.getSession())ExCloud.push(st).catch(()=>{});},350);};
 const toast=(m,t='ok')=>{const b=document.getElementById('toastBox'),e=document.createElement('div');e.className='px-3.5 py-2 rounded-xl shadow-xl text-xs font-bold text-white '+(t==='err'?'bg-wine-600':t==='info'?'bg-gold-600':'bg-forest-600');e.textContent=m;b.appendChild(e);setTimeout(()=>e.remove(),2600);};
 const modal=(t,h)=>{document.getElementById('modalTitle').textContent=t;document.getElementById('modalBody').innerHTML=h;document.getElementById('modalBg').classList.remove('hidden');};
 const closeM=()=>document.getElementById('modalBg').classList.add('hidden');
@@ -90,7 +90,7 @@ function rCloud(){
  g('cExp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(st,null,2)],{type:'application/json'}));a.download='exlibris-backup.json';a.click();};
  g('cImp').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{st={...def(),...JSON.parse(r.result)};save();rAll();toast('Importado');}catch{toast('Inválido','err');}};r.readAsText(f);};
 }
-async function doPull(){if(!window.ExCloud||!ExCloud.getSession())return;try{const d=await ExCloud.pull();const p=d&&(d.payload||d);if(p&&p.books){st={...def(),...p};localStorage.setItem(SK,JSON.stringify(st));rAll();}}catch{}}
+async function doPull(){if(pt||!window.ExCloud||!ExCloud.getSession())return;try{const d=await ExCloud.pull();const p=d&&(d.payload||d);if(p&&p.books){const tab=st.activeTab,fil=st.filter,qq=st.q;st={...def(),...p,activeTab:tab,filter:fil,q:qq};localStorage.setItem(SK,JSON.stringify(st));rAll();}}catch{}}
 function rAll(){
  const map={shelf:'tabShelf',read:'tabRead',stats:'tabStats',levels:'tabLevels',cloud:'tabCloud'};
  Object.keys(map).forEach(k=>g(map[k]).classList.toggle('hidden',st.activeTab!==k));
