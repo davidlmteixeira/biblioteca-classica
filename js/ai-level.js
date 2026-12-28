@@ -7,7 +7,9 @@ ap();const bf=g('btnFontSz');if(bf)bf.onclick=()=>{si=(si+1)%3;ap();try{localSto
 async function ask(payload){
  const cfg=window.EXLIBRIS_CONFIG||{},ses=window.ExCloud&&ExCloud.getSession();
  if(!cfg.supabaseUrl||!ses)throw new Error('Entre na aba Nuvem primeiro');
- const r=await fetch(cfg.supabaseUrl+'/functions/v1/exlibris-ai',{method:'POST',headers:{'Content-Type':'application/json','apikey':cfg.supabaseKey,'Authorization':'Bearer '+ses.accessToken},body:JSON.stringify(payload)});
+ const tok=ExCloud.getToken?await ExCloud.getToken():ses.accessToken;
+ const r=await fetch(cfg.supabaseUrl+'/functions/v1/exlibris-ai',{method:'POST',headers:{'Content-Type':'application/json','apikey':cfg.supabaseKey,'Authorization':'Bearer '+tok},body:JSON.stringify(payload)});
+ if(r.status===401)throw new Error('Sessão expirada — saia e entre novamente na aba Nuvem.');
  const d=await r.json();if(!r.ok)throw new Error(d.error||'HTTP '+r.status);return d;
 }
 window.ExAI={ask};
