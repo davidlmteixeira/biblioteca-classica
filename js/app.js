@@ -28,7 +28,7 @@ function rNav(){
  const sl=document.getElementById('mobileNavSlider');
  if(sl&&TABS.length){sl.style.width=(100/TABS.length)+'%';sl.style.transform='translate3d('+(idx*100)+'%,0,0)';}
  d.innerHTML=TABS.map(([id,lb])=>`<button data-tab="${id}" class="px-3 py-1.5 rounded-lg text-xs font-semibold ${st.activeTab===id?'bg-wine-600 text-white':'text-[#5C4E3E] dark:text-[#C0B29F] hover:bg-parchment-200 dark:hover:bg-mahogany-800'}">${lb}</button>`).join('');
- document.querySelectorAll('[data-tab]').forEach(x=>x.onclick=()=>{st.activeTab=x.dataset.tab;rAll();});
+ document.querySelectorAll('[data-tab]').forEach(x=>x.onclick=()=>{st.activeTab=x.dataset.tab;rAll();window.scrollTo(0,0);});
  if(window.ExAmbient&&ExAmbient.panToTab)ExAmbient.panToTab(st.activeTab);
  const bw=document.getElementById('btnWorld');
  if(bw&&!bw.dataset.wired&&window.ExWorlds){bw.dataset.wired='1';bw.onclick=()=>{modal('Escolher Mundo','<div class="grid grid-cols-1 gap-2">'+ExWorlds.WORLDS.map(w=>`<button type="button" data-pick-world="${w.id}" class="flex items-center justify-between px-4 py-3 rounded-xl border border-gold-500/25 bg-parchment-100 dark:bg-mahogany-800 font-semibold"><span>${w.icon} ${w.name}</span><span class="text-xs opacity-65">${(localStorage.getItem('exlibris_world')||'classic')===w.id?'Ativo':'Usar'}</span></button>`).join('')+'</div>');document.querySelectorAll('[data-pick-world]').forEach(b=>b.onclick=()=>{ExWorlds.setWorld(b.dataset.pickWorld);closeM();});};}

@@ -130,7 +130,7 @@
         syncNavNow(nk);
         if (window.ExAmbient && ExAmbient.panToTab) ExAmbient.panToTab(nk);
         _pg.tmr = setTimeout(function () {
-          cleanup(nk);
+          cleanup(nk);window.scrollTo(0,0);
           var btn = document.querySelector('#mobileBottomNav button[data-tab="' + nk + '"], #desktopTabs button[data-tab="' + nk + '"]');
           if (btn) btn.click();
         }, 1010);

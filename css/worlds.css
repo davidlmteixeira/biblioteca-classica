@@ -76,3 +76,5 @@ body.splash-open{overflow:hidden}
 .pager-active{position:relative;z-index:1;will-change:transform,opacity;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 #tabShelf,#tabRead,#tabStats,#tabLevels,#tabClub,#tabCloud{contain:layout style;transform:translate3d(0,0,0);backface-visibility:hidden;-webkit-backface-visibility:hidden}
 @media(prefers-reduced-motion:reduce){html.bg-anim #worldBgMotion,html.bg-anim .amb-p,html.zen-mode #worldBgMotion{animation:none!important}}
+
+main,main>section{overflow-anchor:none}
