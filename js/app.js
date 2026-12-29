@@ -15,7 +15,7 @@ const modal=(t,h)=>{document.getElementById('modalTitle').textContent=t;document
 const closeM=()=>document.getElementById('modalBg').classList.add('hidden');
 document.getElementById('btnCloseModal').onclick=closeM;
 const cover=(b,h='h-40')=>/w-1[024]|h-1[248]/.test(h)?(b.coverUrl?`<div class="${h} rounded-lg overflow-hidden book-spine bg-gradient-to-br ${PALS[(b.p||0)%PALS.length]} shrink-0 flex items-center justify-center"><img src="${esc(b.coverUrl)}" class="w-full h-full object-cover" loading="lazy" decoding="async" onerror="this.style.display='none'"/></div>`:`<div class="${h} rounded-lg bg-gradient-to-br ${PALS[(b.p||0)%PALS.length]} book-spine flex items-center justify-center border border-gold-500/30 shrink-0 font-display font-bold text-gold-300 text-sm">${esc((b.title||'?').slice(0,2).toUpperCase())}</div>`):(b.coverUrl?`<div class="${h} w-full rounded-lg overflow-hidden book-spine bg-gradient-to-br ${PALS[(b.p||0)%PALS.length]}"><img src="${esc(b.coverUrl)}" class="w-full h-full object-cover" loading="lazy" decoding="async" onerror="this.style.display='none'"/></div>`:`<div class="${h} w-full rounded-lg bg-gradient-to-br ${PALS[(b.p||0)%PALS.length]} book-spine p-2.5 flex flex-col justify-between border border-gold-500/30"><div class="text-xs uppercase text-gold-400 font-semibold truncate">${LV[b.level]?LV[b.level].short:'Obra'}</div><div class="font-display text-sm font-bold text-[#F0EEE9] line-clamp-3">${esc(b.title)}</div><div class="text-xs text-[#CFCBC2] truncate border-t border-gold-500/20 pt-1">${esc(b.author)}</div></div>`);
-const TABS=[['shelf','Estante'],['read','Leitura'],['stats','Evolução'],['levels','Níveis'],['cloud','Nuvem']];
+const TABS=[['shelf','Estante'],['read','Leitura'],['stats','Evolução'],['levels','Níveis'],['club','Clube'],['cloud','Nuvem']];
 function rNav(){
  const m=document.getElementById('mobileBottomNav'),d=document.getElementById('desktopTabs');
  if(m&&!m.dataset.built){
@@ -108,7 +108,7 @@ function rCloud(){
 }
 async function doPull(){if(pt||!window.ExCloud||!ExCloud.getSession())return;try{const d=await ExCloud.pull();const p=d&&(d.payload||d);if(p&&p.books){const tab=st.activeTab,fil=st.filter,qq=st.q;st={...def(),...p,activeTab:tab,filter:fil,q:qq};localStorage.setItem(SK,JSON.stringify(st));rAll();}}catch{}}
 function rAll(){
- const map={shelf:'tabShelf',read:'tabRead',stats:'tabStats',levels:'tabLevels',cloud:'tabCloud'};
+ const map={shelf:'tabShelf',read:'tabRead',stats:'tabStats',levels:'tabLevels',club:'tabClub',cloud:'tabCloud'};
  Object.keys(map).forEach(k=>g(map[k]).classList.toggle('hidden',st.activeTab!==k));
  rNav();rShelf();rRead();rStats();rLevels();rCloud();
 }
