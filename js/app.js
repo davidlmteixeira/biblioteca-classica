@@ -117,5 +117,5 @@ g('btnThemeToggle').onclick=()=>{const d=document.documentElement.classList.togg
 if(localStorage.getItem('exlibris_theme')==='light')document.documentElement.classList.remove('dark');
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)doPull();});
 window.addEventListener('online',doPull);
-rAll();doPull();
+window.ExSetTabOnly=function(k){st.activeTab=k;const d=document.getElementById("desktopTabs");if(d)d.querySelectorAll("button[data-tab]").forEach(b=>{const a=b.dataset.tab===k;b.className="px-3 py-1.5 rounded-lg text-xs font-semibold "+(a?"bg-wine-600 text-white":"text-[#5C4E3E] dark:text-[#C0B29F] hover:bg-parchment-200 dark:hover:bg-mahogany-800");});};if(window.Chart&&Chart.defaults)Chart.defaults.animation=false;rAll();doPull();
 })();
