@@ -30,6 +30,7 @@
     var w = getWorld(id);
     wState.world = w.id;
     document.documentElement.setAttribute('data-world', w.id);
+    var bw = g('btnWorld'); if (bw) { bw.textContent = w.icon; bw.title = 'Mundo: ' + w.name; }
     var bgL = g('worldBgLayer'), bgM = g('worldBgMotion');
     if (bgM && WORLD_BGS[w.id]) {
       bgM.style.backgroundImage = 'url("' + WORLD_BGS[w.id] + '")';
