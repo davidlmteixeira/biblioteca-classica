@@ -6,7 +6,7 @@
     { id: 'potter', name: 'Hogwarts', icon: '⚡' },
     { id: 'noir', name: 'São Petersburgo', icon: '🕯️' }
   ];
-  var TAB_PAN_X = { shelf: 0, read: 20, stats: 40, levels: 60, club: 80, cloud: 100 };
+  var TAB_PAN_X = { shelf: 0, read: 25, stats: 50, levels: 75, club: 87.5, cloud: 100 };
   var WORLD_BGS = {
     classic: './assets/bgs/classic-mural.jpg',
     tolkien: './assets/bgs/tolkien-mural.jpg',
