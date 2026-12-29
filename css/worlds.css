@@ -26,7 +26,7 @@ html[data-world="tolkien"] .font-display{font-family:'Cinzel',Georgia,serif;lett
 @media(max-width:640px){html[data-world="tolkien"] body{font-size:18px}}
 #worldBgLayer{position:fixed;top:-8vh;left:-4vw;right:-4vw;bottom:-14vh;z-index:0;pointer-events:none;overflow:hidden;opacity:0;transform:translate3d(0,0,0) scale(1.06);transition:opacity .35s ease}
 #worldBgLayer.has-img{opacity:1}
-#worldBgMotion,#worldBgNext{position:absolute;inset:-3%;background-size:cover;background-position:0% 38%;background-repeat:no-repeat;transition:background-position 1.25s linear;will-change:transform,background-position;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#worldBgMotion,#worldBgNext{position:absolute;inset:-3%;background-size:cover;background-position:0% 38%;background-repeat:no-repeat;transition:background-position 0.55s linear;will-change:transform,background-position;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 #worldBgNext{opacity:0;pointer-events:none;z-index:1}#worldBgMotion{z-index:0}
 @keyframes worldKenBurns{0%{transform:translate3d(0,-.8%,0) scale(1.03)}50%{transform:translate3d(0,.8%,0) scale(1.08)}100%{transform:translate3d(0,-.3%,0) scale(1.05)}}
 html.bg-anim #worldBgMotion{animation:worldKenBurns 48s ease-in-out infinite alternate}

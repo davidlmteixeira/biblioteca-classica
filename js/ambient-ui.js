@@ -19,7 +19,7 @@
   }
   function panToTab(tab, dur) {
     var ew = EW(), bgM = g('worldBgMotion'); if (!ew || !bgM) return;
-    bgM.style.transition = 'background-position ' + (dur || '1.25s') + ' linear';
+    bgM.style.transition = 'background-position ' + (dur || '0.55s') + ' linear';
     void bgM.offsetWidth;
     bgM.style.backgroundPosition = ew.getTabPanX(tab) + '% 38%';
   }
