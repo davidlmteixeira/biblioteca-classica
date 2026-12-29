@@ -72,7 +72,8 @@ body.splash-open{overflow:hidden}
 .splash-content{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .95s cubic-bezier(.22,1,.36,1),transform 1.15s cubic-bezier(.22,1,.36,1)}
 #splashCover.splash-out .splash-content{opacity:0;transform:translate3d(0,-14px,0) scale3d(.985,.985,1)}
 .splash-dot{width:6px;height:6px;border-radius:9999px;background:rgba(247,241,227,.32);transition:all .6s cubic-bezier(.22,1,.36,1)}.splash-dot.active{width:18px;background:#E9CD74}
-.pager-ghost{position:absolute!important;z-index:2;pointer-events:none;will-change:transform,opacity;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+main>section{transform:translateZ(0);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.pager-ghost{position:absolute!important;margin:0!important;z-index:2;pointer-events:none;will-change:transform,opacity;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .pager-active{position:relative;z-index:1;will-change:transform,opacity;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 #tabShelf,#tabRead,#tabStats,#tabLevels,#tabClub,#tabCloud{contain:layout style;transform:translate3d(0,0,0);backface-visibility:hidden;-webkit-backface-visibility:hidden}
 @media(prefers-reduced-motion:reduce){html.bg-anim #worldBgMotion,html.bg-anim .amb-p,html.zen-mode #worldBgMotion{animation:none!important}}
