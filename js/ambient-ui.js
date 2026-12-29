@@ -17,8 +17,10 @@
     if (bgS) bgS.classList.toggle('has-img', !!uri);
     var bw = g('btnWorld'); if (bw) bw.textContent = w.icon;
   }
-  function panToTab(tab) {
+  function panToTab(tab, dur) {
     var ew = EW(), bgM = g('worldBgMotion'); if (!ew || !bgM) return;
+    bgM.style.transition = 'background-position ' + (dur || '1.0s') + ' cubic-bezier(.22, 1, .36, 1)';
+    void bgM.offsetWidth;
     bgM.style.backgroundPosition = ew.getTabPanX(tab) + '% 38%';
   }
   function initAmbience() {
