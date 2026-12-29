@@ -1,7 +1,7 @@
 (function () {
   var MAP = { shelf: 'tabShelf', read: 'tabRead', stats: 'tabStats', levels: 'tabLevels', club: 'tabClub', cloud: 'tabCloud' };
   var KEYS = ['shelf', 'read', 'stats', 'levels', 'club', 'cloud'];
-  var EASE = 'cubic-bezier(.22, 1, .36, 1)';
+  var EASE = 'linear';
   var _pg = { active: false, anim: false, ignore: false, mode: '', dir: 0, x0: 0, y0: 0, t0: 0, dx: 0, w: 360, cur: null, nxt: null, nxtK: '', curK: '', tmr: null };
   function g(id) { return document.getElementById(id); }
   function avail() { return KEYS.filter(function (k) { return !!g(MAP[k]); }); }
@@ -20,7 +20,7 @@
     el.style.top = ''; el.style.left = ''; el.style.right = ''; el.style.width = '';
     el.classList.remove('pager-active', 'pager-ghost');
   }
-  function syncNavNow(k, dur) { var d = dur || '1.0s';
+  function syncNavNow(k, dur) { var d = dur || '1.25s';
     var m = g('mobileBottomNav');
     if (!m) return;
     var btns = m.querySelectorAll('button[data-tab]'), idx = 0, len = btns.length || 1;
@@ -121,7 +121,7 @@
       var commit = !!(_pg.nxt && (Math.abs(dx) > w * 0.3 || (vel > 0.32 && Math.abs(dx) > 40)));
       var dir = _pg.dir, cur = _pg.cur, nxt = _pg.nxt, nk = _pg.nxtK, ck = _pg.curK;
       _pg.anim = true;
-      var durT = commit ? '1.0s' : '0.78s', dur = durT + ' ';
+      var durT = commit ? '1.25s' : '0.95s', dur = durT + ' ';
       void cur.offsetWidth;
       cur.style.transition = 'transform ' + dur + EASE + ', opacity ' + dur + EASE;
       if (nxt) nxt.style.transition = 'transform ' + dur + EASE + ', opacity ' + dur + EASE;
@@ -130,13 +130,13 @@
         nxt.style.transform = 'translate3d(0,0,0)'; nxt.style.opacity = '1';
         syncNavNow(nk, durT);
         if (window.ExAmbient && ExAmbient.panToTab) ExAmbient.panToTab(nk, durT);
-        var done=false;function onEnd(ev){if(ev&&ev.propertyName&&ev.propertyName!=='transform')return;if(done)return;done=true;nxt.removeEventListener('transitionend',onEnd);requestAnimationFrame(function(){cleanup(nk);if(window.ExSetTabOnly)ExSetTabOnly(nk);if(nk==='stats'&&window.ExStatsExtra)ExStatsExtra.render();});}nxt.addEventListener('transitionend',onEnd);_pg.tmr=setTimeout(onEnd,1350);
+        var done=false;function onEnd(ev){if(ev&&ev.propertyName&&ev.propertyName!=='transform')return;if(done)return;done=true;nxt.removeEventListener('transitionend',onEnd);requestAnimationFrame(function(){cleanup(nk);if(window.ExSetTabOnly)ExSetTabOnly(nk);if(nk==='stats'&&window.ExStatsExtra)ExStatsExtra.render();});}nxt.addEventListener('transitionend',onEnd);_pg.tmr=setTimeout(onEnd,1550);
       } else {
         cur.style.transform = 'translate3d(0,0,0)'; cur.style.opacity = '1';
         if (nxt) { nxt.style.transform = 'translate3d(' + (dir * w) + 'px,0,0)'; nxt.style.opacity = '0'; }
         syncNavNow(ck, durT);
         if (window.ExAmbient && ExAmbient.panToTab) ExAmbient.panToTab(ck, durT);
-        var done=false;function onEnd(ev){if(ev&&ev.propertyName&&ev.propertyName!=='transform')return;if(done)return;done=true;cur.removeEventListener('transitionend',onEnd);requestAnimationFrame(function(){cleanup(ck);});}cur.addEventListener('transitionend',onEnd);_pg.tmr=setTimeout(onEnd,1100);
+        var done=false;function onEnd(ev){if(ev&&ev.propertyName&&ev.propertyName!=='transform')return;if(done)return;done=true;cur.removeEventListener('transitionend',onEnd);requestAnimationFrame(function(){cleanup(ck);});}cur.addEventListener('transitionend',onEnd);_pg.tmr=setTimeout(onEnd,1250);
       }
     }
     document.addEventListener('touchend', finish, { passive: true });
