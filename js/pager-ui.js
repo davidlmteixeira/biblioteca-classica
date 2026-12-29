@@ -132,7 +132,7 @@
         _pg.tmr = setTimeout(function () {
           cleanup(nk);window.scrollTo(0,0);
           var btn = document.querySelector('#mobileBottomNav button[data-tab="' + nk + '"], #desktopTabs button[data-tab="' + nk + '"]');
-          if (btn) btn.click();
+          if (btn) btn.click(); if (nk === 'stats' && window.ExStatsExtra) setTimeout(ExStatsExtra.render, 60);
         }, 1010);
       } else {
         cur.style.transform = 'translate3d(0,0,0)'; cur.style.opacity = '1';
