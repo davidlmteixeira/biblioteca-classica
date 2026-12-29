@@ -29,12 +29,12 @@
     box.innerHTML = navHtml() + '<div class="p-5 rounded-2xl bg-parchment-50 dark:bg-mahogany-900 border border-gold-500/20 text-center text-xs opacity-70">Carregando...</div>';
     wireNav(box);
     if (_sub === 'challenges') { loadChallenges(box, me); return; }
-    Promise.all([ExClub.getName().catch(function () { return 'Leitor'; }), ExClub.feed().catch(function () { return []; }), ExClub.likes().catch(function () { return []; }), ExClub.comments().catch(function () { return []; })]).then(function (res) {
-      var name = res[0], posts = res[1] || [], likes = res[2] || [], comms = res[3] || [];
+    Promise.all([ExClub.getName().catch(function () { return 'Leitor'; }), ExClub.feed().catch(function () { return []; }), ExClub.likes().catch(function () { return []; }), ExClub.comments().catch(function () { return []; }), (ExClub.profiles ? ExClub.profiles().catch(function () { return []; }) : Promise.resolve([]))]).then(function (res) {
+      var name = res[0], posts = res[1] || [], likes = res[2] || [], comms = res[3] || [], profs = res[4] || [];
       var body = '';
       if (_sub === 'feed') body = buildFeed(me, name, posts, likes, comms);
       else if (_sub === 'chat') body = buildChat(me, name, posts);
-      else body = buildMembers(posts, comms);
+      else body = buildMembers(posts, comms, profs);
       box.innerHTML = navHtml() + body;
       wireNav(box); wireActions(box, me, name);
     });
@@ -67,8 +67,9 @@
     }).join('') || '<p class="text-center text-xs opacity-70 py-6">Nenhuma mensagem no chat ainda.</p>';
     return '<div class="p-3 rounded-2xl bg-parchment-50 dark:bg-mahogany-900 border border-gold-500/20 space-y-3"><div class="max-h-80 overflow-y-auto space-y-2">' + list + '</div><div class="flex gap-1.5"><input id="ctChatIn" placeholder="Escreva para o clube..." class="flex-1 min-w-0 px-3 py-2 rounded-xl border bg-transparent text-xs"><button id="ctChatBt" type="button" class="px-4 py-2 rounded-xl bg-wine-600 text-white text-xs font-bold">Enviar</button></div></div>';
   }
-  function buildMembers(posts, comms) {
+  function buildMembers(posts, comms, profs) {
     var map = {};
+    (profs || []).forEach(function (pr) { var k = pr.user_id || pr.display_name; if (k && !map[k]) map[k] = { n: pr.display_name || 'Convidado', p: 0, b: '' }; });
     posts.forEach(function (p) { var k = p.user_id || p.author_name; if (!map[k]) map[k] = { n: p.author_name || 'Leitor', p: 0, b: p.book_title || '' }; map[k].p++; if (!map[k].b && p.book_title) map[k].b = p.book_title; });
     comms.forEach(function (c) { var k = c.user_id || c.author_name; if (!map[k]) map[k] = { n: c.author_name || 'Leitor', p: 0, b: '' }; map[k].p++; });
     var arr = Object.keys(map).map(function (k) { return map[k]; }).sort(function (a, b) { return b.p - a.p; });

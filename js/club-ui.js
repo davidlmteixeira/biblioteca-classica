@@ -4,7 +4,7 @@ const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const dt=i=>{try{return new Date(i).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});}catch{return'';}};
 const KL={progresso:'Progresso',citacao:'Citação',resenha:'Resenha',indicacao:'Indicação'};
 const getBooks=()=>{try{return(JSON.parse(localStorage.getItem('exlibris_state_v1')||'{}').books)||[];}catch{return[];}};
-function ensureBtn(){
+function ensureBtn(){return;
  const t=g('btnAddBookTop');if(!t||g('btnClubTop'))return;
  const b=document.createElement('button');b.id='btnClubTop';b.type='button';
  b.className='h-9 px-3 rounded-full text-xs font-bold border border-gold-500/40 text-gold-600 dark:text-gold-400 hover:bg-gold-500/10';

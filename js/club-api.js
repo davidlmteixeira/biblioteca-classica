@@ -21,6 +21,7 @@ window.ExClub={
   const s=ses();
   return req('club_profiles',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:s.userId,display_name:n,updated_at:new Date().toISOString()})});
  },
+ profiles(){return req('club_profiles?select=user_id,display_name,updated_at&order=updated_at.desc');},
  feed(){return req('club_posts?select=*&order=created_at.desc&limit=50');},
  likes(){return req('club_likes?select=post_id,user_id');},
  comments(){return req('club_comments?select=*&order=created_at.asc&limit=300');},
