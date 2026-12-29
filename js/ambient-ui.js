@@ -41,7 +41,7 @@
       if ((mb && !mb.classList.contains('hidden')) || (sp && !sp.classList.contains('hidden'))) { resetIdle(); return; }
       var ae = document.activeElement; if (ae && /INPUT|TEXTAREA|SELECT/.test(ae.tagName)) { resetIdle(); return; }
       setZen(true);
-    }, 30000);
+    }, 120000);
   }
   window.ExAmbient = { applyWorld: applyWorld, panToTab: panToTab, initAmbience: initAmbience, setZen: setZen, resetIdle: resetIdle, _spOrder: _spOrder };
 })();

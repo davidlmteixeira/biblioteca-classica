@@ -2,7 +2,7 @@
   var MAP = { shelf: 'tabShelf', read: 'tabRead', stats: 'tabStats', levels: 'tabLevels', club: 'tabClub', cloud: 'tabCloud' };
   var KEYS = ['shelf', 'read', 'stats', 'levels', 'club', 'cloud'];
   var EASE = 'cubic-bezier(.22, 1, .36, 1)';
-  var _pg = { active: false, anim: false, ignore: false, mode: '', dir: 0, x0: 0, y0: 0, t0: 0, dx: 0, w: 360, cur: null, nxt: null, nxtK: '', curK: '' };
+  var _pg = { active: false, anim: false, ignore: false, mode: '', dir: 0, x0: 0, y0: 0, t0: 0, dx: 0, w: 360, cur: null, nxt: null, nxtK: '', curK: '', tmr: null };
   function g(id) { return document.getElementById(id); }
   function avail() { return KEYS.filter(function (k) { return !!g(MAP[k]); }); }
   function activeKey() {
@@ -20,11 +20,36 @@
     el.style.top = ''; el.style.left = ''; el.style.right = ''; el.style.width = '';
     el.classList.remove('pager-active', 'pager-ghost');
   }
-  function cleanup(keepNext) {
+  function syncNavNow(k) {
+    var m = g('mobileBottomNav');
+    if (!m) return;
+    var btns = m.querySelectorAll('button[data-tab]'), idx = 0, len = btns.length || 1;
+    for (var i = 0; i < btns.length; i++) {
+      var a = btns[i].dataset.tab === k;
+      if (a) idx = i;
+      btns[i].style.transition = 'color 1.0s ' + EASE;
+      btns[i].classList.toggle('is-active', a);
+      btns[i].classList.toggle('text-wine-600', a);
+      btns[i].classList.toggle('dark:text-gold-400', a);
+      btns[i].classList.toggle('text-[#52463A]', !a);
+      btns[i].classList.toggle('dark:text-[#CFC3B2]', !a);
+    }
+    var sl = g('mobileNavSlider');
+    if (sl) {
+      sl.style.transition = 'transform 1.0s ' + EASE + ', background-color 1.0s ' + EASE;
+      sl.style.width = (100 / len) + '%';
+      sl.style.transform = 'translate3d(' + (idx * 100) + '%,0,0)';
+    }
+  }
+  function cleanup(keepK) {
+    if (_pg.tmr) { clearTimeout(_pg.tmr); _pg.tmr = null; }
     var main = document.querySelector('main');
     if (main) main.classList.remove('pager-dragging');
-    clr(_pg.cur); clr(_pg.nxt);
-    if (_pg.nxt && !keepNext) _pg.nxt.classList.add('hidden');
+    avail().forEach(function (k) {
+      var el = g(MAP[k]);
+      clr(el);
+      if (el && keepK) el.classList.toggle('hidden', k !== keepK);
+    });
     _pg.cur = null; _pg.nxt = null; _pg.nxtK = ''; _pg.curK = '';
     _pg.active = false; _pg.mode = ''; _pg.dir = 0; _pg.dx = 0; _pg.anim = false;
   }
@@ -46,19 +71,15 @@
     _pg.dir = dir; _pg.nxt = nel; _pg.nxtK = nk;
     return true;
   }
-  function triggerTab(k) {
-    var btn = document.querySelector('#mobileBottomNav button[data-tab="' + k + '"], #desktopTabs button[data-tab="' + k + '"]');
-    if (btn) btn.click();
-    else if (window.ExAmbient && window.ExAmbient.panToTab) window.ExAmbient.panToTab(k);
-  }
   window.addEventListener('DOMContentLoaded', function () {
     var main = document.querySelector('main');
     if (!main) return;
+    main.style.touchAction = 'pan-y';
     main.addEventListener('touchstart', function (e) {
       if (_pg.anim) return;
-      _pg.ignore = false; _pg.mode = ''; _pg.dx = 0;
+      _pg.ignore = false; _pg.mode = ''; _pg.dx = 0; _pg.dir = 0; _pg.nxt = null; _pg.nxtK = '';
       var tg = e.target;
-      if (tg && tg.closest && tg.closest('input,textarea,select,[data-noswipe]')) { _pg.ignore = true; return; }
+      if (tg && tg.closest && tg.closest('input,textarea,select,[data-noswipe],.overflow-x-auto')) { _pg.ignore = true; return; }
       var mb = g('modalBg'), sp = g('splashCover');
       if ((mb && !mb.classList.contains('hidden')) || (sp && !sp.classList.contains('hidden'))) { _pg.ignore = true; return; }
       if (!e.touches || !e.touches[0]) { _pg.ignore = true; return; }
@@ -71,7 +92,7 @@
       var dx = e.touches[0].clientX - _pg.x0, dy = e.touches[0].clientY - _pg.y0;
       if (!_pg.mode) {
         if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
-        if (Math.abs(dy) > Math.abs(dx) * 1.05) { _pg.mode = 'v'; return; }
+        if (Math.abs(dy) > Math.abs(dx) * 1.15) { _pg.mode = 'v'; return; }
         _pg.mode = 'h'; _pg.active = true; main.classList.add('pager-dragging');
         _pg.cur.classList.add('pager-active'); _pg.cur.style.transition = 'none';
       }
@@ -97,7 +118,7 @@
     function finish() {
       if (!_pg.active || _pg.mode !== 'h' || _pg.anim) { _pg.mode = ''; return; }
       var w = _pg.w, dx = _pg.dx, dt = Math.max(1, Date.now() - _pg.t0), vel = Math.abs(dx) / dt;
-      var commit = !!(_pg.nxt && (Math.abs(dx) > w * 0.36 || (vel > 0.36 && Math.abs(dx) > 44)));
+      var commit = !!(_pg.nxt && (Math.abs(dx) > w * 0.3 || (vel > 0.32 && Math.abs(dx) > 40)));
       var dir = _pg.dir, cur = _pg.cur, nxt = _pg.nxt, nk = _pg.nxtK, ck = _pg.curK;
       _pg.anim = true;
       var dur = commit ? '1.0s ' : '0.78s ';
@@ -106,13 +127,19 @@
       if (commit && nxt) {
         cur.style.transform = 'translate3d(' + (-dir * w) + 'px,0,0)'; cur.style.opacity = '0.35';
         nxt.style.transform = 'translate3d(0,0,0)'; nxt.style.opacity = '1';
-        if (window.ExAmbient && window.ExAmbient.panToTab) window.ExAmbient.panToTab(nk);
-        setTimeout(function () { triggerTab(nk); cleanup(true); }, 1020);
+        syncNavNow(nk);
+        if (window.ExAmbient && ExAmbient.panToTab) ExAmbient.panToTab(nk);
+        _pg.tmr = setTimeout(function () {
+          cleanup(nk);
+          var btn = document.querySelector('#mobileBottomNav button[data-tab="' + nk + '"], #desktopTabs button[data-tab="' + nk + '"]');
+          if (btn) btn.click();
+        }, 1010);
       } else {
         cur.style.transform = 'translate3d(0,0,0)'; cur.style.opacity = '1';
         if (nxt) { nxt.style.transform = 'translate3d(' + (dir * w) + 'px,0,0)'; nxt.style.opacity = '0'; }
-        if (window.ExAmbient && window.ExAmbient.panToTab) window.ExAmbient.panToTab(ck);
-        setTimeout(function () { cleanup(false); }, 800);
+        syncNavNow(ck);
+        if (window.ExAmbient && ExAmbient.panToTab) ExAmbient.panToTab(ck);
+        _pg.tmr = setTimeout(function () { cleanup(ck); }, 790);
       }
     }
     main.addEventListener('touchend', finish, { passive: true });

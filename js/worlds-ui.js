@@ -15,7 +15,6 @@
     noir: './assets/bgs/noir-mural.jpg'
   };
   var WORLD_AUDIO = { tolkien: './assets/audio/tolkien-hearth-loop.mp3' };
-  var WORLD_LOOP_DUR = { tolkien: 72.0 };
   function g(id) { return document.getElementById(id); }
   function getWorld(id) { return WORLDS.find(function (w) { return w.id === id; }) || WORLDS[0]; }
   function getTabPanX(tab) { return (typeof TAB_PAN_X[tab] === 'number') ? TAB_PAN_X[tab] : 0; }
@@ -27,5 +26,23 @@
     userMuted: localStorage.getItem('exlibris_muted') === '1',
     musicOn: false
   };
-  window.ExWorlds = { WORLDS: WORLDS, WORLD_BGS: WORLD_BGS, WORLD_AUDIO: WORLD_AUDIO, TAB_PAN_X: TAB_PAN_X, state: wState, getWorld: getWorld, getTabPanX: getTabPanX };
+  function applyWorld(id) {
+    var w = getWorld(id);
+    wState.world = w.id;
+    document.documentElement.setAttribute('data-world', w.id);
+    var bgL = g('worldBgLayer'), bgM = g('worldBgMotion');
+    if (bgM && WORLD_BGS[w.id]) {
+      bgM.style.backgroundImage = 'url("' + WORLD_BGS[w.id] + '")';
+      if (bgL) bgL.classList.add('has-img');
+    }
+    if (window.ExAmbient && ExAmbient.applyParticles) ExAmbient.applyParticles();
+    if (window.ExAudio && ExAudio.syncWorld) ExAudio.syncWorld();
+  }
+  function setWorld(id) {
+    var w = getWorld(id);
+    try { localStorage.setItem('exlibris_world', w.id); } catch (e) {}
+    applyWorld(w.id);
+  }
+  window.ExWorlds = { WORLDS: WORLDS, WORLD_BGS: WORLD_BGS, WORLD_AUDIO: WORLD_AUDIO, TAB_PAN_X: TAB_PAN_X, state: wState, getWorld: getWorld, getTabPanX: getTabPanX, setWorld: setWorld, applyWorld: applyWorld };
+  window.addEventListener('DOMContentLoaded', function () { applyWorld(wState.world); });
 })();
