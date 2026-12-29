@@ -23,12 +23,12 @@ async function run(bt,stEl){
  if(ok)setTimeout(function(){location.reload()},900);
 }
 function inj(){
- var tab=document.getElementById('tabLevels');if(!tab||tab.classList.contains('hidden')||document.getElementById('aiBatchWrap'))return;
+ var tab=document.getElementById('tabLevels');if(!tab||tab.classList.contains('pager-ghost')||tab.classList.contains('pager-active')||document.getElementById('aiBatchWrap'))return;
  var k=key();if(!k)return;var n=(JSON.parse(localStorage.getItem(k)||'{}').books||[]).length;
  var w=document.createElement('div');w.id='aiBatchWrap';w.className='mb-3 space-y-1';
  w.innerHTML='<button id="aiBatchBtn" type="button" class="w-full py-2.5 rounded-xl bg-wine-600 text-white text-xs font-bold">Classificar níveis com IA ('+n+' livros)</button><div id="aiBatchSt" class="text-xs opacity-80 text-center"></div>';
  tab.insertBefore(w,tab.firstChild);
  w.querySelector('#aiBatchBtn').onclick=function(){run(this,w.querySelector('#aiBatchSt'))};
 }
-setInterval(inj,700);inj();
+window.ExAIBatch={inj:inj};setTimeout(inj,50);document.addEventListener('click',function(){setTimeout(inj,120)});
 })();
