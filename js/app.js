@@ -18,11 +18,22 @@ const cover=(b,h='h-40')=>/w-1[024]|h-1[248]/.test(h)?(b.coverUrl?`<div class="$
 const TABS=[['shelf','Estante'],['read','Leitura'],['stats','Evolução'],['levels','Níveis'],['cloud','Nuvem']];
 function rNav(){
  const m=document.getElementById('mobileBottomNav'),d=document.getElementById('desktopTabs');
- m.innerHTML=TABS.map(([id,lb])=>`<button data-tab="${id}" class="py-2 rounded-xl text-xs font-bold ${st.activeTab===id?'text-wine-600 dark:text-gold-400 bg-wine-600/10':'text-[#52463A] dark:text-[#CFC3B2]'}">${lb}</button>`).join('');
+ if(m&&!m.dataset.built){
+  m.dataset.built='1';
+  m.innerHTML='<div id="mobileNavSlider" aria-hidden="true"></div>'+TABS.map(([id,lb])=>`<button data-tab="${id}" type="button" class="py-2 rounded-xl text-xs font-bold"><span>${lb}</span></button>`).join('');
+ }
+ const btns=m?m.querySelectorAll('button[data-tab]'):[];
+ let idx=0;
+ btns.forEach((b,i)=>{const a=b.dataset.tab===st.activeTab;if(a)idx=i;b.classList.toggle('is-active',a);b.classList.toggle('text-wine-600',a);b.classList.toggle('dark:text-gold-400',a);b.classList.toggle('text-[#52463A]',!a);b.classList.toggle('dark:text-[#CFC3B2]',!a);});
+ const sl=document.getElementById('mobileNavSlider');
+ if(sl&&TABS.length){sl.style.width=(100/TABS.length)+'%';sl.style.transform='translate3d('+(idx*100)+'%,0,0)';}
  d.innerHTML=TABS.map(([id,lb])=>`<button data-tab="${id}" class="px-3 py-1.5 rounded-lg text-xs font-semibold ${st.activeTab===id?'bg-wine-600 text-white':'text-[#5C4E3E] dark:text-[#C0B29F] hover:bg-parchment-200 dark:hover:bg-mahogany-800'}">${lb}</button>`).join('');
  document.querySelectorAll('[data-tab]').forEach(x=>x.onclick=()=>{st.activeTab=x.dataset.tab;rAll();});
- const s=window.ExCloud&&ExCloud.getSession(),cd=document.getElementById('cloudDot');
- if(cd)cd.textContent=s?'● Nuvem':'● Local';
+ if(window.ExAmbient&&ExAmbient.panToTab)ExAmbient.panToTab(st.activeTab);
+ const bw=document.getElementById('btnWorld');
+ if(bw&&!bw.dataset.wired&&window.ExWorlds){bw.dataset.wired='1';bw.onclick=()=>{modal('Escolher Mundo','<div class="grid grid-cols-1 gap-2">'+ExWorlds.WORLDS.map(w=>`<button type="button" data-pick-world="${w.id}" class="flex items-center justify-between px-4 py-3 rounded-xl border border-gold-500/25 bg-parchment-100 dark:bg-mahogany-800 font-semibold"><span>${w.icon} ${w.name}</span><span class="text-xs opacity-65">${(localStorage.getItem('exlibris_world')||'classic')===w.id?'Ativo':'Usar'}</span></button>`).join('')+'</div>');document.querySelectorAll('[data-pick-world]').forEach(b=>b.onclick=()=>{ExWorlds.setWorld(b.dataset.pickWorld);closeM();});};}
+ const sc=window.ExCloud&&ExCloud.getSession(),cd=document.getElementById('cloudDot');
+ if(cd)cd.textContent=sc?'● Nuvem':'● Local';
 }
 function rShelf(){
  const nm=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const ls=st.books.filter(b=>st.filter==='all'||b.status===st.filter).slice().sort((a,b)=>st.filter==='all'?((+a.level||1)-(+b.level||1))||String(a.title||'').localeCompare(String(b.title||''),'pt-BR'):0);
