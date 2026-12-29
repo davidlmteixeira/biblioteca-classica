@@ -76,7 +76,7 @@
     if (!main) return;
     document.body.style.touchAction = 'pan-y';
     document.addEventListener('touchstart', function (e) {
-      if (_pg.anim) return;
+      if (_pg.anim) { var settleK = _pg.nxtK || _pg.curK; cleanup(settleK); if (window.ExSetTabOnly && settleK) ExSetTabOnly(settleK); if (settleK === 'stats' && window.ExStatsExtra) ExStatsExtra.render(); }
       _pg.ignore = false; _pg.mode = ''; _pg.dx = 0; _pg.dir = 0; _pg.nxt = null; _pg.nxtK = '';
       var tg = e.target;
       if (tg && tg.closest && tg.closest('header,#mobileBottomNav,#modalBg,#splashCover,input,textarea,select,[data-noswipe],.overflow-x-auto')) { _pg.ignore = true; return; }
