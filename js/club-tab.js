@@ -69,12 +69,12 @@
   }
   function buildMembers(posts, comms, profs) {
     var map = {};
-    (profs || []).forEach(function (pr) { var k = pr.user_id || pr.display_name; if (k && !map[k]) map[k] = { n: pr.display_name || 'Convidado', p: 0, b: '' }; });
-    posts.forEach(function (p) { var k = p.user_id || p.author_name; if (!map[k]) map[k] = { n: p.author_name || 'Leitor', p: 0, b: p.book_title || '' }; map[k].p++; if (!map[k].b && p.book_title) map[k].b = p.book_title; });
-    comms.forEach(function (c) { var k = c.user_id || c.author_name; if (!map[k]) map[k] = { n: c.author_name || 'Leitor', p: 0, b: '' }; map[k].p++; });
+    (profs || []).forEach(function (pr) { var k = pr.user_id || pr.display_name; if (k && !map[k]) map[k] = { n: pr.display_name || 'Convidado', p: 0, b: '', st: pr.stats || {} }; });
+    posts.forEach(function (p) { var k = p.user_id || p.author_name; if (!map[k]) map[k] = { n: p.author_name || 'Leitor', p: 0, b: p.book_title || '', st: {} }; map[k].p++; if (!map[k].b && p.book_title) map[k].b = p.book_title; });
+    comms.forEach(function (c) { var k = c.user_id || c.author_name; if (!map[k]) map[k] = { n: c.author_name || 'Leitor', p: 0, b: '', st: {} }; map[k].p++; });
     var arr = Object.keys(map).map(function (k) { return map[k]; }).sort(function (a, b) { return b.p - a.p; });
     var rows = arr.map(function (m, i) {
-      return '<div class="p-3 rounded-2xl bg-parchment-50 dark:bg-mahogany-900 border border-gold-500/20 flex items-center justify-between text-xs"><div class="min-w-0"><div class="font-bold">' + (i + 1) + 'º ' + esc(m.n) + '</div>' + (m.b ? '<div class="opacity-70 truncate">' + esc(m.b) + '</div>' : '') + '</div><span class="px-2.5 py-1 rounded-full bg-gold-500/15 text-gold-600 dark:text-gold-400 font-bold shrink-0">' + m.p + ' ativ.</span></div>';
+      var st = m.st || {}, bd = Array.isArray(st.badges) ? st.badges.join(' ') : '', info = []; if (st.done != null) info.push(st.done + ' lidos'); if (st.streak) info.push('🔥 ' + st.streak + 'd'); var sub = [info.join(' · '), m.b].filter(Boolean).join(' · '); return '<div class="p-3 rounded-2xl bg-parchment-50 dark:bg-mahogany-900 border border-gold-500/20 flex items-center justify-between gap-2 text-xs"><div class="min-w-0"><div class="font-bold">' + (i + 1) + 'º ' + esc(m.n) + (bd ? ' <span class="ml-1">' + bd + '</span>' : '') + '</div>' + (sub ? '<div class="opacity-75 truncate">' + esc(sub) + '</div>' : '') + '</div><span class="px-2.5 py-1 rounded-full bg-gold-500/15 text-gold-600 dark:text-gold-400 font-bold shrink-0">' + m.p + ' ativ.</span></div>';
     }).join('') || '<p class="text-center text-xs opacity-70 py-6">Nenhum membro ativo ainda.</p>';
     return '<div class="space-y-2">' + rows + '</div>';
   }

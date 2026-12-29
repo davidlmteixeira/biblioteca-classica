@@ -12,6 +12,9 @@
     var tab = g('tabLevels'); if (!tab || tab.classList.contains('pager-ghost') || tab.classList.contains('pager-active')) return;
     var st = loadState(), books = st.books || [], done = books.filter(function (b) { return b.status === 'done'; }).length, streak = calcStreak(st);
     var classicDone = books.filter(function (b) { return b.status === 'done' && (+b.level || 1) >= 3; }).length;
+    var badges = []; if (done >= 1) badges.push('🏅'); if (streak >= 7) badges.push('🔥'); if (classicDone >= 1) badges.push('📜'); if (done >= 10) badges.push('👑');
+    var sig = done + ':' + streak + ':' + classicDone;
+    if (window.ExClub && ExClub.ses && ExClub.ses() && ExClub.saveStats && window._exRewSig !== sig) { window._exRewSig = sig; ExClub.saveStats({ done: done, streak: streak, classic: classicDone, badges: badges }).catch(function () {}); }
     var box = g('rewardsBox');
     if (!box) { box = document.createElement('details'); box.id = 'rewardsBox'; box.className = 'rounded-2xl bg-parchment-50/85 dark:bg-mahogany-900/85 border border-gold-500/25 p-3.5 text-xs'; tab.appendChild(box); }
     var row = function (lbl, ok, prog) {
