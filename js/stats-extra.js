@@ -2,7 +2,7 @@
 function key(){for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);try{var o=JSON.parse(localStorage.getItem(k)||'');if(o&&Array.isArray(o.books))return k}catch(e){}}return null}
 function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function render(){
- var el=document.getElementById('tabStats');if(!el||el.classList.contains('hidden')||el.classList.contains('pager-ghost')||el.classList.contains('pager-active'))return;
+ var el=document.getElementById('tabStats');if(!el||el.classList.contains('pager-ghost')||el.classList.contains('pager-active'))return;
  var k=key();if(!k)return;var st=JSON.parse(localStorage.getItem(k)||'{}');
  var byD={};(st.sessions||[]).forEach(function(l){if(l&&l.d)byD[l.d]=(byD[l.d]||0)+(+l.p||0)});
  var now=new Date(),td=iso(now),ym=td.slice(0,7);
@@ -34,5 +34,5 @@ var lvn={1:'1. Introdutório',2:'2. Acessível',3:'3. Clássico',4:'4. Filosófi
  eBox.className='space-y-3 text-xs';
  eBox.innerHTML='<div class="p-3.5 rounded-2xl bg-parchment-50 dark:bg-mahogany-900 border border-[#DDD9D0] dark:border-gold-500/20 space-y-1.5"><div class="opacity-80">Tempo estimado</div><div class="font-display text-2xl font-bold">'+totD+' dias</div><div class="opacity-80 pb-1">cerca de '+mos+(mos===1?' mês':' meses')+' · ritmo de '+rate+' p./dia</div>'+etaRows+'</div><div class="p-3.5 rounded-2xl bg-parchment-50 dark:bg-mahogany-900 border border-[#DDD9D0] dark:border-gold-500/20 space-y-1.5"><div class="opacity-80 pb-1">Progresso por nível</div>'+lvRows+'</div>';
 }
-window.ExStatsExtra={render:render};document.addEventListener('click',function(){setTimeout(render,120)});render();
+window.ExStatsExtra={render:render};document.addEventListener('click',function(){setTimeout(render,120)});setTimeout(render,50);
 })();
