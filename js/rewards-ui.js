@@ -12,21 +12,42 @@
     var tab = g('tabLevels'); if (!tab || tab.classList.contains('pager-ghost') || tab.classList.contains('pager-active')) return;
     var st = loadState(), books = st.books || [], done = books.filter(function (b) { return b.status === 'done'; }).length, streak = calcStreak(st);
     var classicDone = books.filter(function (b) { return b.status === 'done' && (+b.level || 1) >= 3; }).length;
-    var badges = []; if (done >= 1) badges.push('🏅'); if (streak >= 7) badges.push('🔥'); if (classicDone >= 1) badges.push('📜'); if (done >= 10) badges.push('👑');
+    var items = [
+      { id: 'fundador', icon: '🏅', name: 'Fundador', desc: '1º livro concluído', ok: done >= 1, cur: Math.min(1, done), max: 1 },
+      { id: 'fogo', icon: '🔥', name: 'Chama 7d', desc: '7 dias seguidos', ok: streak >= 7, cur: Math.min(7, streak), max: 7 },
+      { id: 'escriba', icon: '📜', name: 'Escriba', desc: '1 clássico (N3/N4)', ok: classicDone >= 1, cur: Math.min(1, classicDone), max: 1 },
+      { id: 'mestre', icon: '👑', name: 'Mestre', desc: '10 livros lidos', ok: done >= 10, cur: Math.min(10, done), max: 10 }
+    ];
+    var unlocked = items.filter(function (x) { return x.ok; });
+    var badges = unlocked.map(function (x) { return x.icon; });
     var sig = done + ':' + streak + ':' + classicDone;
-    if (window.ExClub && ExClub.ses && ExClub.ses() && ExClub.saveStats && window._exRewSig !== sig) { window._exRewSig = sig; ExClub.saveStats({ done: done, streak: streak, classic: classicDone, badges: badges }).catch(function () {}); }
+    if (window.ExClub && ExClub.ses && ExClub.ses() && ExClub.saveStats && window._exRewSig !== sig) {
+      window._exRewSig = sig;
+      ExClub.saveStats({ done: done, streak: streak, classic: classicDone, badges: badges }).catch(function () {});
+    }
     var box = g('rewardsBox');
-    if (!box) { box = document.createElement('details'); box.id = 'rewardsBox'; box.className = 'rounded-2xl bg-parchment-50/85 dark:bg-mahogany-900/85 border border-gold-500/25 p-3.5 text-xs'; tab.appendChild(box); }
-    var row = function (lbl, ok, prog) {
-      return '<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-parchment-100/80 dark:bg-mahogany-950/80 border border-gold-500/20"><span>' + lbl + '</span><span class="font-bold shrink-0 ' + (ok ? 'text-gold-600 dark:text-gold-400' : 'opacity-70') + '">' + (ok ? 'Liberado' : prog) + '</span></div>';
-    };
-    box.innerHTML = '<summary class="font-display text-sm font-bold flex items-center justify-between select-none"><span class="flex items-center gap-2"><span class="chev text-gold-500">▸</span>Recompensas &amp; Desbloqueáveis</span><span class="font-sans text-xs text-gold-600 dark:text-gold-400 font-bold">' + ((done >= 1 ? 1 : 0) + (streak >= 7 ? 1 : 0) + (classicDone >= 1 ? 1 : 0) + (done >= 10 ? 1 : 0)) + '/4</span></summary>' +
-      '<div class="space-y-2 pt-3">' +
-      row('🏅 1º livro concluído → Selo Fundador', done >= 1, done + '/1') +
-      row('🔥 7 dias seguidos → Moldura Dourada', streak >= 7, Math.min(7, streak) + '/7') +
-      row('📜 1 clássico (N3/N4) → Escriba Clássico', classicDone >= 1, classicDone + '/1') +
-      row('👑 10 livros lidos → Mestre da Estante', done >= 10, Math.min(10, done) + '/10') +
-      '</div>';
+    if (!box) { box = document.createElement('section'); box.id = 'rewardsBox'; box.className = 'rounded-2xl bg-parchment-50/85 dark:bg-mahogany-900/85 border border-gold-500/35 p-3.5 space-y-3'; tab.appendChild(box); }
+    var pctAll = Math.round(unlocked.length / items.length * 100);
+    var grid = items.map(function (it) {
+      var pc = Math.min(100, Math.round(it.cur / it.max * 100));
+      var cardCls = it.ok
+        ? 'border-gold-400/70 bg-gradient-to-br from-gold-500/20 via-parchment-50/80 to-gold-500/10 dark:from-gold-500/20 dark:via-mahogany-950/90 dark:to-gold-500/5 shadow-md'
+        : 'border-gold-500/20 bg-parchment-100/70 dark:bg-mahogany-950/60 opacity-85';
+      var iconCls = it.ok
+        ? 'bg-gold-500/25 border-gold-400 shadow-inner'
+        : 'bg-black/10 dark:bg-white/5 border-white/15 grayscale';
+      return '<div class="rounded-2xl border p-3 flex flex-col items-center text-center gap-1.5 ' + cardCls + '">' +
+        '<div class="w-12 h-12 rounded-full border-2 flex items-center justify-center text-2xl ' + iconCls + '">' + it.icon + '</div>' +
+        '<div class="font-display text-sm font-bold leading-tight">' + it.name + '</div>' +
+        '<div class="text-xs opacity-75 leading-tight">' + it.desc + '</div>' +
+        (it.ok
+          ? '<span class="mt-0.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-gold-500/25 text-gold-700 dark:text-gold-300 border border-gold-400/40">Conquistado</span>'
+          : '<div class="w-full pt-1 space-y-0.5"><div class="h-1.5 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden"><div class="h-full bg-gold-500 rounded-full" style="width:' + pc + '%"></div></div><div class="text-xs font-semibold opacity-75">' + it.cur + '/' + it.max + '</div></div>') +
+        '</div>';
+    }).join('');
+    box.innerHTML = '<div class="flex items-center justify-between gap-2"><div><div class="font-display text-base font-bold">Medalheiro &amp; Conquistas</div><div class="text-xs opacity-75">' + unlocked.length + ' de ' + items.length + ' desbloqueadas (' + pctAll + '%)</div></div><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-gold-500/20 text-gold-700 dark:text-gold-300 border border-gold-400/35">' + (unlocked.length ? unlocked.length + ' ★' : 'Comece') + '</span></div>' +
+      '<div class="h-1.5 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden"><div class="h-full bg-gradient-to-r from-gold-500 to-amber-300 rounded-full" style="width:' + pctAll + '%"></div></div>' +
+      '<div class="grid grid-cols-2 gap-2.5">' + grid + '</div>';
   }
   window.ExRewards = { render: render };
   window.addEventListener('DOMContentLoaded', function () { setTimeout(render, 60); });
