@@ -8,11 +8,11 @@
   ];
   var TAB_PAN_X = { shelf: 0, read: 20, stats: 40, levels: 60, club: 80, cloud: 100 };
   var WORLD_BGS = {
-    classic: './assets/worlds/classic/bg-legacy.jpg',
-    tolkien: './assets/worlds/tolkien/bg-legacy.jpg',
-    lewis: './assets/worlds/lewis/bg-legacy.jpg',
-    potter: './assets/worlds/potter/bg-legacy.jpg',
-    noir: './assets/worlds/noir/bg-legacy.jpg'
+    classic: './assets/worlds/classic/bg-tall.webp',
+    tolkien: './assets/worlds/tolkien/bg-tall.webp',
+    lewis: './assets/worlds/lewis/bg-tall.webp',
+    potter: './assets/worlds/potter/bg-tall.webp',
+    noir: './assets/worlds/noir/bg-tall.webp'
   };
   function g(id) { return document.getElementById(id); }
   function getWorld(id) { return WORLDS.find(function (w) { return w.id === id; }) || WORLDS[0]; }

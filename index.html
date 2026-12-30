@@ -23,13 +23,84 @@ details[open] .chev{transform:rotate(90deg)}
 html.dark{color-scheme:dark}html.dark select,html.dark select option{background:#272B2E;color:#E6E4DF}html:not(.dark){color-scheme:light}html:not(.dark) select,html:not(.dark) select option{background:#FAF9F6;color:#2B2E31}.opacity-50,.opacity-60,.opacity-65,.opacity-70{opacity:.82!important}.text-\[10px\],.text-\[11px\]{font-size:12px!important;line-height:1.4!important}html.dark .text-muted{color:#CFC3B2}html:not(.dark) .text-muted{color:#52463A}body{-webkit-font-smoothing:antialiased}@media(max-width:640px){html,body{font-size:16px!important}.text-\[10px\],.text-\[11px\],.text-xs{font-size:13px!important;line-height:1.45!important}.text-sm{font-size:15px!important;line-height:1.45!important}#mobileBottomNav button{font-size:13px!important;padding-top:10px!important;padding-bottom:10px!important}}</style>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./css/core/worlds.css?v=88">
+<link rel="stylesheet" href="./css/pages/p0-splash.css?v=94">
+<link rel="icon" href="./icon-192.png">
 </head>
 <body class="bg-parchment-100 dark:bg-mahogany-950 text-[#2B2E31] dark:text-[#E6E4DF] min-h-screen pb-28 sm:pb-10">
 <div id="worldBgLayer" aria-hidden="true"><div id="worldBgMotion"></div><div id="worldBgNext"></div></div>
 <div id="worldAmbience" aria-hidden="true"></div>
 <div id="worldBgScrim" aria-hidden="true"></div>
 <div id="zenHint" aria-hidden="true">Toque na tela para voltar</div>
-<div id="splashCover" class="fixed inset-0 z-[90] flex flex-col items-center justify-center p-6 text-center"><div id="splashBg"><img class="splash-slide is-base" data-sw="classic" src="./assets/worlds/classic/bg-legacy.jpg" alt=""><img class="splash-slide" data-sw="tolkien" src="./assets/worlds/tolkien/bg-legacy.jpg" alt=""><img class="splash-slide" data-sw="lewis" src="./assets/worlds/lewis/bg-legacy.jpg" alt=""><img class="splash-slide" data-sw="potter" src="./assets/worlds/potter/bg-legacy.jpg" alt=""><img class="splash-slide" data-sw="noir" src="./assets/worlds/noir/bg-legacy.jpg" alt=""></div><div id="splashAmbience"></div><div id="splashScrim"></div><div class="relative z-10 max-w-sm space-y-5"><h1 class="font-display text-4xl font-bold text-[#F3EAD8] tracking-wide">Ex Libris</h1><p class="text-sm text-[#D4C8AE]">Estante Física &amp; Clube de Leitura</p><button id="btnSplashEnter" type="button" class="px-7 py-3 rounded-full bg-wine-600 text-white font-semibold border border-gold-500/40">Entrar na biblioteca</button></div></div>
+<div id="splash">
+  <div class="sp-bg on" id="spBg-tolkien" style="background-image:url('./assets/worlds/tolkien/bg-tall.webp')"></div>
+  <div class="sp-bg" id="spBg-lewis" style="background-image:url('./assets/worlds/lewis/bg-tall.webp')"></div>
+  <div class="sp-bg" id="spBg-potter" style="background-image:url('./assets/worlds/potter/bg-tall.webp')"></div>
+  <div class="sp-bg" id="spBg-classic" style="background-image:url('./assets/worlds/classic/bg-tall.webp')"></div>
+  <div class="sp-bg" id="spBg-noir" style="background-image:url('./assets/worlds/noir/bg-tall.webp')"></div>
+  <div class="sp-vignette"></div>
+  <canvas id="spFx" aria-hidden="true"></canvas>
+  <div class="sp-top">
+    <div class="sp-dots" id="spDots"></div>
+  </div>
+  <div class="sp-mid">
+    <h1 class="sp-title">EX LIBRIS</h1>
+    <div class="sp-world-line" id="spWorld">Terra-média</div>
+    <div class="sp-quote" id="spQuote">“Tudo o que temos de decidir é o que fazer com o tempo que nos é dado.”</div>
+    <div class="sp-hint">Deslize ou toque nos pontos</div>
+  </div>
+  <div class="sp-card">
+    <div id="spLogged" style="display:flex;flex-direction:column;gap:11px">
+      <div class="sp-welcome">
+        <small>Bem-vindo de volta</small>
+        <strong>davidlmteixeira</strong>
+      </div>
+      <button class="sp-cta" onclick="enterApp()">Entrar na Estante</button>
+      <div style="text-align:center"><button class="sp-link" onclick="toggleSpMode(false)">Entrar com outra conta</button></div>
+    </div>
+    <div id="spForm" style="display:none;flex-direction:column;gap:12px">
+      <div class="sp-tabs" role="tablist">
+        <button class="sp-tab on" role="tab" id="stLogin" onclick="setAuthTab('login')">Entrar</button>
+        <button class="sp-tab" role="tab" id="stReg" onclick="setAuthTab('reg')">Criar conta</button>
+      </div>
+      <div class="sp-field">
+        <svg class="sp-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        <input class="sp-inp" id="spEmail" type="email" inputmode="email" autocomplete="email" placeholder="Seu e-mail" oninput="clrSpMsg()">
+      </div>
+      <div class="sp-field">
+        <svg class="sp-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        <input class="sp-inp" id="spPass" type="password" autocomplete="current-password" enterkeyhint="done" placeholder="Sua senha (mín. 6 caracteres)" oninput="clrSpMsg()" onkeydown="if(event.key==='Enter')doSpAuth()">
+        <button class="sp-eye" type="button" id="spEye" aria-label="Mostrar senha" onclick="togglePass()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+      <div class="sp-row-r" id="spForgotWrap"><button class="sp-link" type="button" onclick="doSpReset()">Esqueci minha senha</button></div>
+      <div class="sp-err" id="spErr" role="alert"></div>
+      <div class="sp-ok" id="spOk" role="status"></div>
+      <button class="sp-cta" type="button" id="spSubmit" onclick="doSpAuth()">Entrar na Estante</button>
+      <div class="sp-div">ou continue com</div>
+      <div class="sp-oauth">
+        <button class="sp-obtn" type="button" onclick="doOAuth('Google')">
+          <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.6 3.8-5.5 3.8-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.2.8 3.9 1.5l2.7-2.6C16.9 3.2 14.7 2.2 12 2.2 6.6 2.2 2.2 6.6 2.2 12s4.4 9.8 9.8 9.8c5.7 0 9.4-4 9.4-9.6 0-.6-.1-1.1-.2-1.6H12z"/></svg>
+          Google
+        </button>
+        <button class="sp-obtn" type="button" onclick="doOAuth('Apple')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.7c0-2 1.6-3 1.7-3.1-.9-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.4 0-2.6.8-3.3 2-1.4 2.4-.4 6 1 8 .7 1 1.5 2.1 2.5 2 1 0 1.4-.6 2.6-.6 1.2 0 1.5.6 2.6.6 1.1 0 1.8-1 2.4-2 .8-1.1 1.1-2.2 1.1-2.3-.1-.1-2.1-.8-2.1-3zM14.4 6.6c.6-.7 1-1.7.9-2.6-.8 0-1.8.6-2.4 1.3-.5.6-1 1.6-.9 2.5.9.1 1.9-.5 2.4-1.2z"/></svg>
+          Apple
+        </button>
+      </div>
+      <button class="sp-ghost" type="button" onclick="enterApp()">Explorar sem conta</button>
+      <div style="text-align:center"><button class="sp-link" type="button" onclick="toggleSpMode(true)">← Voltar</button></div>
+    </div>
+  </div>
+  <div class="sp-legal">
+    <button type="button" onclick="openLegal('termos')">Termos</button>
+    <span>·</span>
+    <button type="button" onclick="openLegal('privacidade')">Privacidade</button>
+  </div>
+</div>
+</div>
+
+<div class="mural-note"></div>
 <header class="sticky top-0 z-30 bg-parchment-50/95 dark:bg-mahogany-900/95 backdrop-blur border-b border-[#DDD9D0] dark:border-gold-500/20">
 <div class="max-w-4xl mx-auto px-3 sm:px-5 py-2.5">
 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
@@ -60,8 +131,9 @@ html.dark{color-scheme:dark}html.dark select,html.dark select option{background:
 <div id="modalBg" class="hidden fixed inset-0 z-50 bg-black/70 flex items-end sm:items-center justify-center p-0 sm:p-4"><div id="modalCard" class="w-full sm:max-w-md max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-2xl bg-parchment-50 dark:bg-mahogany-900 border border-[#DDD9D0] dark:border-gold-500/25 p-4"><div class="flex justify-between items-center gap-2 pb-2 border-b border-[#DDD9D0] dark:border-gold-500/15"><h3 id="modalTitle" class="font-display text-lg font-bold"></h3><button id="btnCloseModal" type="button" class="w-8 h-8 rounded-full bg-parchment-200 dark:bg-mahogany-800 shrink-0">✕</button></div><div id="modalBody" class="pt-3 space-y-3"></div></div></div>
 <script src="./js/core/config.js?v=88"></script><script src="./js/core/db-cloud.js?v=88"></script><script src="./js/core/app.js?v=88"></script><script src="./js/pages/add-book.js?v=88"></script><script src="./js/features/ai-level.js?v=88"></script><script src="./js/pages/club-api.js?v=88"></script><script src="./js/pages/club-ui.js?v=88"></script><script src="./js/features/scan-cover.js?v=88"></script><script src="./js/features/covers-api.js?v=88"></script><script src="./js/features/isbn-diag.js?v=88"></script><script src="./js/core/modal-ui.js?v=88"></script><script src="./js/features/barcode-isbn.js?v=88"></script><script src="./js/features/auto-enrich.js?v=88"></script><script src="./js/features/ai-extras.js?v=88"></script><script src="./js/pages/club-extras.js?v=88"></script><script src="./js/pages/join-ui.js?v=88"></script><script src="./js/pages/challenges-ui.js?v=88"></script><script src="./js/pages/physical-ui.js?v=88"></script>
 <script>if("serviceWorker"in navigator)navigator.serviceWorker.register("./sw.js");</script>
-<script src="./js/pages/stats-extra.js?v=88"></script><script src="./js/features/ai-batch-level.js?v=88"></script><script src="./js/core/auto-update.js?v=88"></script><script src="./js/core/worlds-ui.js?v=88"></script><script src="./js/core/ambient-ui.js?v=88"></script><script src="./js/pages/splash-ui.js?v=88"></script><script src="./js/core/pager-ui.js?v=88"></script>
+<script src="./js/pages/stats-extra.js?v=88"></script><script src="./js/features/ai-batch-level.js?v=88"></script><script src="./js/core/auto-update.js?v=88"></script><script src="./js/core/worlds-ui.js?v=88"></script><script src="./js/core/ambient-ui.js?v=88"></script><script src="./js/core/pager-ui.js?v=88"></script>
 <script src="./js/pages/club-tab.js?v=88"></script>
 <script src="./js/pages/rewards-ui.js?v=88"></script>
+<script src="./js/pages/p0-splash.js?v=93"></script>
 </body>
 </html>
