@@ -1,0 +1,6 @@
+/* Ex Libris — Página 1 (Estante) */
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #E9CD74;outline-offset:2px}
+.w-thumb{width:40px;height:56px;border-radius:8px;background-size:cover;background-position:center;flex-shrink:0;border:1px solid rgba(233,205,116,.32)}
+.w-pick-btn{display:flex;align-items:center;gap:12px;width:100%;padding:8px 10px;border-radius:14px;border:1px solid rgba(233,205,116,.24);text-align:left;min-height:44px;transition:transform .14s ease,border-color .18s ease}
+.w-pick-btn:active{transform:scale(.98)}
+@media (prefers-reduced-motion:reduce){.w-pick-btn,#tabShelf button,#tabShelf details{transition:none!important;animation:none!important}}

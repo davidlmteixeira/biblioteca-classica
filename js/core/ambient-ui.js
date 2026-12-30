@@ -15,7 +15,7 @@
     if (bgM && uri) { bgM.style.backgroundImage = 'url("' + uri + '")'; }
     if (bgL) bgL.classList.toggle('has-img', !!uri);
     if (bgS) bgS.classList.toggle('has-img', !!uri);
-    var bw = g('btnWorld'); if (bw) bw.textContent = w.icon;
+    var bw = g('btnWorld'); if (bw) bw.title = 'Mundo: ' + w.name;
   }
   function panToTab(tab, dur) {
     var ew = EW(), bgM = g('worldBgMotion'); if (!ew || !bgM) return;

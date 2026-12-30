@@ -29,7 +29,7 @@
     var w = getWorld(id);
     wState.world = w.id;
     document.documentElement.setAttribute('data-world', w.id);
-    var bw = g('btnWorld'); if (bw) { bw.textContent = w.icon; bw.title = 'Mundo: ' + w.name; }
+    var bw = g('btnWorld'); if (bw) { bw.title = 'Mundo: ' + w.name; }
     var bgL = g('worldBgLayer'), bgM = g('worldBgMotion');
     if (bgM && WORLD_BGS[w.id]) {
       bgM.style.backgroundImage = 'url("' + WORLD_BGS[w.id] + '")';
@@ -43,6 +43,6 @@
     try { localStorage.setItem('exlibris_world', w.id); } catch (e) {}
     applyWorld(w.id);
   }
-  function wireBtn() { var bw = g('btnWorld'); if (!bw || bw.dataset.wired) return; bw.dataset.wired = '1'; bw.onclick = function () { var mt = g('modalTitle'), mb = g('modalBody'), mbg = g('modalBg'); if (!mt || !mb || !mbg) return; mt.textContent = 'Escolher Mundo'; mb.innerHTML = '<div class="grid grid-cols-1 gap-2">' + WORLDS.map(function (w) { var act = wState.world === w.id; return '<button type="button" data-pick-world="' + w.id + '" class="flex items-center justify-between px-4 py-3 rounded-xl border border-gold-500/25 bg-parchment-100 dark:bg-mahogany-800 font-semibold"><span>' + w.icon + ' ' + w.name + '</span><span class="text-xs opacity-65">' + (act ? 'Ativo' : 'Usar') + '</span></button>'; }).join('') + '</div>'; mbg.classList.remove('hidden'); mb.querySelectorAll('[data-pick-world]').forEach(function (b) { b.onclick = function () { setWorld(b.dataset.pickWorld); mbg.classList.add('hidden'); }; }); }; }
+  function wireBtn() { var bw = g('btnWorld'); if (!bw || bw.dataset.wired) return; bw.dataset.wired = '1'; bw.onclick = function () { var mt = g('modalTitle'), mb = g('modalBody'), mbg = g('modalBg'); if (!mt || !mb || !mbg) return; mt.textContent = 'Escolher Mundo'; mb.innerHTML = '<div class="grid grid-cols-1 gap-2">' + WORLDS.map(function (w) { var act = wState.world === w.id; return '<button type="button" data-pick-world="' + w.id + '" class="w-pick-btn bg-parchment-100 dark:bg-mahogany-800 font-semibold"><span class="w-thumb" style="background-image:url(./assets/worlds/' + w.id + '/bg-tall.webp)"></span><span class="flex-1 min-w-0">' + w.name + '</span><span class="text-xs opacity-65">' + (act ? 'Ativo' : 'Usar') + '</span></button>'; }).join('') + '</div>'; mbg.classList.remove('hidden'); mb.querySelectorAll('[data-pick-world]').forEach(function (b) { b.onclick = function () { setWorld(b.dataset.pickWorld); mbg.classList.add('hidden'); }; }); }; }
   window.addEventListener('DOMContentLoaded', function () { applyWorld(wState.world); wireBtn(); });
 })();
