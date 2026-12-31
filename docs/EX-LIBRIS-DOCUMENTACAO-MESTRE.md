@@ -320,3 +320,7 @@ Aprovada em `31/12/2026` para eliminar tom de gamificação infantil e **riscos 
 
 ### Pág. 1 · Estante — Faixa Editorial Removida (`p1-estante.css?v=26`)
 - Faixa `.p1-quote` (`EDIÇÃO CLÁSSICA` / citação) oculta para manter a Estante limpa: **Cabeçalho → Hero `Lendo agora` → Acordeões `I–IV`**.
+
+### Pág. 1 · Estante — Botão Minha Biblioteca & Capa Exclusiva do Hero (2026-12-31)
+- **Lista substituída por botão único (`app.js?v=113` + `p1-estante.css?v=27`):** `Minha biblioteca (n) ›` abaixo do Hero, abrindo `openLibraryModal()` no Padrão Único de Modais (sem teclado automático, filtros `Todos · I · II · III · IV`, `LIMIT = 20` + `Mostrar mais`).
+- **Regra de capa:** na **Pág. 1**, a capa do livro aparece **exclusivamente** no card Hero `Lendo agora` (futuramente usando a imagem real `coverUrl`).
