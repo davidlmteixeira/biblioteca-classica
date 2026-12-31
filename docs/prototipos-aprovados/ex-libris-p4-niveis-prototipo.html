@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-world="tolkien">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ex Libris — Protótipo Página 4 (Níveis &amp; Medalheiro · Etapa 3)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{
+  --bg1:#151d14;--bg2:#233421;--bg3:#0e140d;
+  --card:rgba(21,29,20,.88);--card2:rgba(14,20,13,.92);
+  --ink:#F3EAD8;--muted:#D4C8AE;--border:rgba(233,205,116,.24);
+  --gold:#FBDF7A;--wine:#3E6E58;--wine2:#5D8F78;
+  --cta-a:#f0d47e;--cta-b:#b8923f;--cta-ink:#141712;--cta-glow:rgba(233,205,116,.28);
+  --hdr:rgba(19,26,18,.95);--nav:#131A12;--row-line:rgba(255,255,255,.09);
+  --ok:#5bd39d;--locked:rgba(255,255,255,.16);
+}
+[data-world="lewis"]{--bg1:#0e1620;--bg2:#1f344d;--bg3:#091018;--card:rgba(16,25,36,.88);--card2:rgba(11,18,27,.92);--ink:#EEF4FB;--muted:#B8CBE0;--border:rgba(168,205,238,.26);--gold:#CFE6FF;--cta-a:#e2efff;--cta-b:#8eb2d8;--cta-ink:#0c141f;--cta-glow:rgba(168,205,238,.28);--hdr:rgba(14,22,32,.95);--nav:#0E1620}
+[data-world="potter"]{--bg1:#1d1015;--bg2:#361b23;--bg3:#12080c;--card:rgba(30,19,23,.88);--card2:rgba(20,12,15,.92);--ink:#F7ECE6;--muted:#D9BFB5;--border:rgba(225,180,120,.26);--gold:#F4CF7A;--cta-a:#f6cf7c;--cta-b:#bf8436;--cta-ink:#1a0f0a;--cta-glow:rgba(244,196,104,.28);--hdr:rgba(24,15,18,.95);--nav:#160C10}
+[data-world="classic"]{--bg1:#181a1d;--bg2:#282c31;--bg3:#121316;--card:rgba(30,33,36,.90);--card2:rgba(20,22,25,.94);--ink:#E6E4DF;--muted:#CFC3B2;--border:rgba(210,188,138,.24);--gold:#E9CD74;--cta-a:#ecd3a0;--cta-b:#a87f49;--cta-ink:#18120c;--cta-glow:rgba(220,185,120,.26);--hdr:rgba(23,26,29,.95);--nav:#141618}
+[data-world="noir"]{--bg1:#141518;--bg2:#24272f;--bg3:#0c0d10;--card:rgba(24,26,30,.90);--card2:rgba(16,17,21,.94);--ink:#E9E7E2;--muted:#ADAAB0;--border:rgba(195,190,175,.24);--gold:#D9CBA8;--cta-a:#e6dcc6;--cta-b:#9e9584;--cta-ink:#121316;--cta-glow:rgba(217,203,168,.22);--hdr:rgba(18,19,23,.95);--nav:#101115}
+
+html[data-theme="paper"]{
+  --bg1:#F4EDE0;--bg2:#FAF5E9;--bg3:#E9DFC9;
+  --card:rgba(255,251,242,.95);--card2:rgba(244,236,218,.98);
+  --ink:#231D15;--muted:#5E5242;--border:rgba(122,94,40,.24);
+  --gold:#6E4F0E;--wine:#2F5D48;--wine2:#43785F;
+  --hdr:rgba(246,240,226,.96);--nav:#F3EBDA;--row-line:rgba(35,29,21,.10);
+  --ok:#1E6B47;--locked:rgba(35,29,21,.12);
+}
+
+html[data-fs="lg"] .t-desc,html[data-fs="lg"] .banca-tx,html[data-fs="lg"] .m-name,html[data-fs="lg"] .hero-sub,html[data-fs="lg"] .banca-out span{font-size:13px}
+html[data-fs="lg"] .h-stat span,html[data-fs="lg"] .m-cat,html[data-fs="lg"] .tier-pill,html[data-fs="lg"] .cat-btn{font-size:11.5px}
+html[data-fs="xl"] .t-desc,html[data-fs="xl"] .banca-tx,html[data-fs="xl"] .m-name,html[data-fs="xl"] .hero-sub,html[data-fs="xl"] .banca-out span{font-size:14px}
+html[data-fs="xl"] .h-stat span,html[data-fs="xl"] .m-cat,html[data-fs="xl"] .tier-pill,html[data-fs="xl"] .cat-btn{font-size:12px}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;min-height:100%;font-family:'EB Garamond',Georgia,serif;color:var(--ink);background:radial-gradient(110% 75% at 50% 0%,var(--bg2),var(--bg1) 56%,var(--bg3));overflow-x:clip}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.font-d{font-family:'Cinzel',Georgia,serif}
+.font-s{font-family:'Inter',-apple-system,sans-serif}
+
+button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+header{position:sticky;top:0;z-index:30;background:var(--hdr);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
+.h-in{max-width:520px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.h-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.h-logo{width:38px;height:38px;border-radius:12px;background:var(--wine);border:1px solid var(--border);color:#FBDF7A;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.h-title{font-size:16.5px;font-weight:700;line-height:1.1;margin:0}
+.h-sub{font-family:'Inter',sans-serif;font-size:11px;color:var(--muted);margin:2px 0 0}
+.h-acts{display:flex;gap:6px;flex-shrink:0}
+.ico-btn{width:44px;height:44px;border-radius:999px;background:var(--card2);border:1px solid var(--border);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .14s ease}
+.ico-btn:active{transform:scale(.95)}
+.ico-btn svg{width:18px;height:18px}
+
+main{max-width:520px;margin:0 auto;padding:14px 14px 16px;display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:16px;box-shadow:0 10px 28px rgba(0,0,0,.22);animation:p4Rise .42s cubic-bezier(.22,1,.36,1) both}
+html[data-theme="paper"] .card{box-shadow:0 6px 20px rgba(35,29,21,.07)}
+@keyframes p4Rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.card-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.sec-lbl{font-family:'Inter',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--gold)}
+
+/* 1. Painel de Nível Atual */
+.hero-row{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.hero-seal{width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,var(--cta-a),var(--cta-b));color:var(--cta-ink);display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:20px;font-weight:700;flex-shrink:0;box-shadow:0 8px 20px var(--cta-glow)}
+.hero-title{font-family:'Cinzel',serif;font-size:20px;font-weight:700;line-height:1.15;margin:0}
+.hero-sub{font-family:'Inter',sans-serif;font-size:12px;color:var(--muted);margin:3px 0 0}
+.bar{height:8px;border-radius:999px;background:rgba(255,255,255,.11);overflow:hidden}
+html[data-theme="paper"] .bar{background:rgba(35,29,21,.12)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cta-b),var(--cta-a));border-radius:999px;transition:width .38s cubic-bezier(.22,1,.36,1)}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.h-stat{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:8px 6px;text-align:center}
+.h-stat b{display:block;font-family:'Cinzel',serif;font-size:16px;color:var(--gold)}
+.h-stat span{display:block;font-family:'Inter',sans-serif;font-size:10px;color:var(--muted);margin-top:2px;font-weight:600}
+
+/* 2. Trilha de Níveis (Acordeões) */
+.tier-acc{background:var(--card2);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.tier-acc + .tier-acc{margin-top:8px}
+.tier-sum{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:10px 12px;cursor:pointer;font-family:'Inter',sans-serif;font-size:12.5px;font-weight:700}
+.tier-sum::-webkit-details-marker{display:none}
+.tier-left{display:flex;align-items:center;gap:8px;min-width:0}
+.tier-pill{padding:2px 8px;border-radius:999px;background:rgba(233,205,116,.14);color:var(--gold);font-family:'Cinzel',serif;font-size:11px;font-weight:700;flex-shrink:0}
+.chev{width:16px;height:16px;color:var(--muted);transition:transform .2s ease;flex-shrink:0}
+.tier-acc[open] .chev{transform:rotate(90deg)}
+.tier-body{padding:0 12px 12px;border-top:1px solid var(--row-line)}
+.t-desc{font-family:'Inter',sans-serif;font-size:12px;color:var(--muted);line-height:1.4;margin:10px 0 8px}
+.t-books{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.t-chip{padding:4px 9px;border-radius:999px;background:var(--card);border:1px solid var(--border);font-family:'Inter',sans-serif;font-size:10.5px;color:var(--ink)}
+
+/* 3. Medalheiro (24 medalhas) */
+.filter-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:4px;border-radius:14px;background:var(--card2);border:1px solid var(--border);margin-bottom:12px}
+.f-btn{min-height:44px;border:none;border-radius:10px;background:transparent;color:var(--muted);font-family:'Inter',sans-serif;font-size:11.5px;font-weight:700;cursor:pointer;padding:0 4px}
+.f-btn.on{background:var(--wine);color:#fff}
+.medal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.m-card{min-height:92px;border:1px solid var(--border);border-radius:14px;background:var(--card2);color:var(--ink);padding:10px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;text-align:center;transition:transform .14s ease,border-color .18s ease}
+.m-card:active{transform:scale(.96)}
+.m-card.unlocked{background:linear-gradient(160deg,rgba(233,205,116,.14),var(--card2));border-color:var(--gold)}
+html[data-theme="paper"] .m-card.unlocked{background:linear-gradient(160deg,rgba(110,79,14,.10),var(--card2))}
+.cat-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.cat-btn{min-height:44px;padding:0 12px;border-radius:999px;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-family:'Inter',sans-serif;font-size:11px;font-weight:700;cursor:pointer;transition:background-color .16s ease,color .16s ease,border-color .16s ease}
+.cat-btn.on{background:rgba(233,205,116,.16);border-color:var(--gold);color:var(--gold)}
+html[data-theme="paper"] .cat-btn.on{background:rgba(47,93,72,.14);border-color:var(--wine);color:#214D39}
+.m-card.locked{opacity:.74}
+.m-card.near{opacity:1;border-color:rgba(233,205,116,.62)}
+html[data-theme="paper"] .m-card.near{border-color:rgba(110,79,14,.62)}
+html[data-theme="paper"] .m-card.locked{opacity:.86}
+html[data-theme="paper"] .m-card.locked .m-ico{background:rgba(35,29,21,.10);color:#4E4335}
+html[data-theme="paper"] .tier-pill{background:rgba(110,79,14,.12);color:#5A3F08}
+.m-prog{width:100%;height:4px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:2px}
+html[data-theme="paper"] .m-prog{background:rgba(35,29,21,.12)}
+.m-prog i{display:block;height:100%;background:linear-gradient(90deg,var(--cta-b),var(--cta-a));border-radius:999px}
+.m-pct{font-family:'Inter',sans-serif;font-size:9px;font-weight:700;color:var(--gold)}
+.m-ico{width:34px;height:34px;border-radius:999px;background:var(--locked);color:var(--muted);display:flex;align-items:center;justify-content:center}
+.m-card.unlocked .m-ico{background:linear-gradient(135deg,var(--cta-a),var(--cta-b));color:var(--cta-ink)}
+.m-ico svg{width:17px;height:17px}
+.m-name{font-family:'Inter',sans-serif;font-size:10.5px;font-weight:700;line-height:1.2}
+.m-cat{font-family:'Inter',sans-serif;font-size:9.5px;color:var(--muted)}
+
+/* 4. Banca IA */
+.banca-card{background:linear-gradient(145deg,var(--wine),var(--card2));border:1px solid var(--gold)}
+html[data-theme="paper"] .banca-card{background:linear-gradient(145deg,#2F5D48,#1F3D2F);color:#F6F0E2}
+html[data-theme="paper"] .banca-card .sec-lbl{color:#FBDF7A}
+html[data-theme="paper"] .banca-card .banca-tx{color:#E4DEC8}
+.banca-tx{font-size:15px;line-height:1.4;margin:0 0 12px}
+.banca-out{background:rgba(0,0,0,.22);border:1px solid rgba(233,205,116,.32);border-radius:14px;padding:12px;margin-bottom:12px;display:none}
+.banca-out.show{display:block}
+.banca-out b{display:block;font-family:'Cinzel',serif;font-size:15px;color:#FBDF7A;margin-bottom:4px}
+.banca-out span{font-family:'Inter',sans-serif;font-size:12px;line-height:1.4;color:#EFE7D3}
+.banca-badge{display:inline-block;padding:2px 8px;border-radius:999px;background:rgba(91,211,157,.2);color:#5bd39d;font-family:'Inter',sans-serif;font-size:10px;font-weight:700;margin-bottom:6px;text-transform:uppercase;letter-spacing:.08em}
+.banca-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.banca-acts .cta-gold,.banca-acts .sec-btn{margin-top:0;min-height:44px;font-size:12px}
+.banca-prog{height:6px;border-radius:999px;background:rgba(255,255,255,.16);overflow:hidden;margin-top:10px}
+.banca-prog i{display:block;height:100%;background:linear-gradient(90deg,var(--cta-b),var(--cta-a));border-radius:999px}
+.cta-gold{width:100%;min-height:48px;border:none;border-radius:14px;background:linear-gradient(135deg,var(--cta-a),var(--cta-b));color:var(--cta-ink);font-family:'Cinzel',serif;font-size:13.5px;font-weight:700;letter-spacing:.05em;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 20px var(--cta-glow);transition:transform .14s ease}
+.cta-gold:active{transform:scale(.98)}
+.sec-btn{width:100%;min-height:44px;border-radius:12px;background:transparent;border:1px solid rgba(233,205,116,.45);color:#F3EAD8;font-family:'Inter',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer;margin-top:8px}
+
+/* Modal Medalha */
+#medBg{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.76);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:18px}
+#medBg.open{display:flex}
+.med-modal{width:100%;max-width:340px;border-radius:24px;background:radial-gradient(100% 70% at 50% 0%,#283926,#101610 80%);border:1px solid #E9CD74;color:#F3EAD8;padding:22px 20px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.65);animation:p4Rise .28s cubic-bezier(.22,1,.36,1) both}
+.mm-ico{width:56px;height:56px;margin:0 auto 10px;border-radius:999px;background:linear-gradient(135deg,#f0d47e,#b8923f);color:#141712;display:flex;align-items:center;justify-content:center}
+.mm-ico.locked{background:rgba(255,255,255,.14);color:#CFC3B2}
+.mm-ico svg{width:26px;height:26px}
+.mm-status{display:inline-block;padding:3px 10px;border-radius:999px;font-family:'Inter',sans-serif;font-size:10.5px;font-weight:700;margin-bottom:10px}
+.mm-status.ok{background:rgba(91,211,157,.18);color:#5bd39d}
+.mm-status.lock{background:rgba(255,255,255,.12);color:#CFC3B2}
+
+/* Barra Inferior */
+nav#bnav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--nav);border-top:1px solid var(--border);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.b-in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);gap:2px}
+.bbtn{min-height:46px;border:none;border-radius:12px;background:transparent;color:var(--muted);font-family:'Inter',sans-serif;font-size:10.5px;font-weight:700;cursor:pointer;padding:0 2px}
+.bbtn.on{background:rgba(233,205,116,.14);color:var(--gold);border:1px solid var(--border)}
+html[data-theme="paper"] .bbtn.on{background:rgba(47,93,72,.14);color:#214D39;border-color:rgba(47,93,72,.30)}
+
+.toast{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:110;background:var(--wine);color:#fff;border:1px solid var(--gold);padding:9px 16px;border-radius:999px;font-family:'Inter',sans-serif;font-size:12px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .22s ease;white-space:nowrap}
+.toast.show{opacity:1}
+
+@media (prefers-reduced-motion:reduce){
+  .card,.bar i,.chev,.m-card,.cta-gold,.med-modal,.ico-btn,.toast{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="h-in">
+    <div class="h-brand">
+      <div class="h-logo" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M8.5 13 7 21l5-2.5L17 21l-1.5-8"/></svg>
+      </div>
+      <div>
+        <h1 class="h-title font-d">Níveis</h1>
+        <p class="h-sub">Medalheiro &amp; Banca IA</p>
+      </div>
+    </div>
+    <div class="h-acts">
+      <button type="button" class="ico-btn" aria-label="Trocar mundo" onclick="cycleWorld()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+      </button>
+      <button type="button" class="ico-btn" id="btnFont" aria-label="Tamanho da fonte: Padrão" onclick="cycleFont()">
+        <span class="font-d" id="fontLbl" style="font-size:12.5px;font-weight:700">A</span>
+      </button>
+      <button type="button" class="ico-btn" aria-label="Alternar tema Noite ou Papel" onclick="toggleTheme()">
+        <svg id="themeIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- 1. Painel de Nível Atual -->
+  <section class="card" id="lvlHero" aria-label="Nível atual do leitor">
+    <div class="card-hd">
+      <span class="sec-lbl">Seu Patamar</span>
+      <span class="font-s" style="font-size:11px;color:var(--muted)">Próximo: Nível III</span>
+    </div>
+    <div class="hero-row">
+      <div class="hero-seal" aria-hidden="true">II</div>
+      <div>
+        <h2 class="hero-title">Leitor Constante</h2>
+        <p class="hero-sub">Falta 1 clássico denso para alcançar o Nível III.</p>
+      </div>
+    </div>
+    <div class="bar" aria-label="Progresso para o próximo nível"><i style="width:68%"></i></div>
+    <div class="hero-stats">
+      <div class="h-stat"><b>11/20</b><span>Obras lidas</span></div>
+      <div class="h-stat"><b id="stMedals">6/24</b><span>Medalhas</span></div>
+      <div class="h-stat"><b>68%</b><span>Avanço II→III</span></div>
+    </div>
+  </section>
+
+  <!-- 2. Trilha de Níveis I–IV -->
+  <section class="card" aria-label="Trilha de níveis literários">
+    <div class="card-hd">
+      <span class="sec-lbl">Trilha de Níveis</span>
+      <span class="font-s" style="font-size:11px;color:var(--muted)">I – IV</span>
+    </div>
+    <div id="tiersBox"></div>
+  </section>
+
+  <!-- 3. Medalheiro (24 medalhas) -->
+  <section class="card" aria-label="Medalheiro com 24 medalhas">
+    <div class="card-hd">
+      <span class="sec-lbl">Medalheiro</span>
+      <span class="font-s" id="medalSub" style="font-size:11px;color:var(--muted)">Toque para detalhes</span>
+    </div>
+    <div class="filter-tabs" role="tablist" aria-label="Filtrar medalhas">
+      <button type="button" class="f-btn on" role="tab" aria-selected="true" onclick="setMedalFilter('all',this)">Todas (24)</button>
+      <button type="button" class="f-btn" role="tab" aria-selected="false" onclick="setMedalFilter('on',this)">Ganhas (6)</button>
+      <button type="button" class="f-btn" role="tab" aria-selected="false" onclick="setMedalFilter('off',this)">Faltam (18)</button>
+    </div>
+    <div class="cat-row" role="group" aria-label="Filtrar por categoria">
+      <button type="button" class="cat-btn on" aria-pressed="true" onclick="setCatFilter('all',this)">Todas</button>
+      <button type="button" class="cat-btn" aria-pressed="false" onclick="setCatFilter('Ritmo',this)">Ritmo</button>
+      <button type="button" class="cat-btn" aria-pressed="false" onclick="setCatFilter('Clássicos',this)">Clássicos</button>
+      <button type="button" class="cat-btn" aria-pressed="false" onclick="setCatFilter('Foco',this)">Foco</button>
+      <button type="button" class="cat-btn" aria-pressed="false" onclick="setCatFilter('Clube',this)">Clube</button>
+    </div>
+    <div class="medal-grid" id="medalGrid"></div>
+  </section>
+
+  <!-- 4. Banca IA -->
+  <section class="card banca-card" id="bancaCard" aria-label="Banca literária IA">
+    <div class="card-hd" style="margin-bottom:6px">
+      <span class="sec-lbl">Banca IA · Desafio de Nível</span>
+      <span class="font-s" style="font-size:11px;color:#FBDF7A">Ex Libris</span>
+    </div>
+    <p class="banca-tx">Receba uma recomendação curada para destravar sua próxima conquista e subir do Nível II ao III.</p>
+    <div class="banca-out" id="bancaOut" aria-live="polite">
+      <div id="bancaBadgeWrap" style="display:none"><span class="banca-badge">Desafio ativo</span></div>
+      <b id="bancaTitle"></b>
+      <span id="bancaDesc"></span>
+      <div id="bancaProgWrap" style="display:none">
+        <div class="banca-prog" aria-label="Progresso do desafio"><i style="width:12%"></i></div>
+        <span style="display:block;margin-top:5px;font-size:11px;color:#CFC3B2">Progresso inicial: 12% (pronto para sincronizar com sua estante)</span>
+      </div>
+      <div class="banca-acts" id="bancaActs"></div>
+    </div>
+    <button type="button" class="cta-gold" id="btnAskBanca" onclick="askBanca()">Consultar Banca IA</button>
+  </section>
+</main>
+
+<!-- Modal Detalhe da Medalha -->
+<div id="medBg" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Detalhes da medalha" onclick="if(event.target===this)closeMedal()">
+  <div class="med-modal">
+    <div class="mm-ico" id="mmIco"></div>
+    <div class="mm-status" id="mmStatus"></div>
+    <h2 class="font-d" id="mmTitle" style="font-size:21px;margin:0 0 6px"></h2>
+    <div class="font-s" id="mmCat" style="font-size:11px;color:#CFC3B2;text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px"></div>
+    <p id="mmDesc" style="font-size:15px;line-height:1.45;color:#EAE2CF;margin:0 0 12px"></p>
+    <div class="bar" style="margin-bottom:6px"><i id="mmBar" style="width:0%"></i></div>
+    <div class="font-s" id="mmProg" style="font-size:11.5px;color:#CFC3B2;margin-bottom:14px"></div>
+    <button type="button" class="cta-gold" id="mmCloseBtn" onclick="closeMedal()">Fechar</button>
+  </div>
+</div>
+
+<!-- Barra Inferior -->
+<nav id="bnav" aria-label="Navegação principal">
+  <div class="b-in">
+    <button type="button" class="bbtn" onclick="toast('Pág. 1 — Estante (em fechamento no PC)')">Estante</button>
+    <button type="button" class="bbtn" onclick="toast('Pág. 2 — Leitura (handover-p2.md pronto)')">Leitura</button>
+    <button type="button" class="bbtn" onclick="toast('Pág. 3 — Evolução (handover-p3.md pronto)')">Evolução</button>
+    <button type="button" class="bbtn on" aria-current="page">Níveis</button>
+    <button type="button" class="bbtn" onclick="toast('Próxima: Pág. 5 — Clube')">Clube</button>
+    <button type="button" class="bbtn" onclick="toast('Em breve: Pág. 6 — Nuvem')">Nuvem</button>
+  </div>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+var WORLDS = ['tolkien', 'lewis', 'potter', 'classic', 'noir'];
+var WNAMES = ['Terra-média', 'Nárnia', 'Hogwarts', 'Clássico', 'São Petersburgo'];
+var wi = 0;
+var MOON_SVG = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>';
+var SUN_SVG = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+var FS_LIST = [['md', 'Padrão', 'A'], ['lg', 'Grande', 'A+'], ['xl', 'Extra', 'A++']];
+var fsI = 0;
+
+var ICONS = {
+  flame: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2c1.5 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4.5 2.5-5.5.3 1.5 1.5 2 1.5 2C11.5 6.5 12 4 12 2Z"/></svg>',
+  book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v17H4.5A2.5 2.5 0 0 0 2 22V5.5Z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v17h7.5a2.5 2.5 0 0 1 2.5 2V5.5Z"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M3 19a6 6 0 0 1 12 0"/><path d="M16 5a3 3 0 0 1 0 6M21 19a5 5 0 0 0-4-4.9"/></svg>',
+  shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 5 6v6c0 4.5 3 8 7 9 4-1 7-4.5 7-9V6l-7-3Z"/></svg>',
+  star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.2 1 5.9L12 16.6 6.8 19.3l1-5.9-4.3-4.2 5.9-.9L12 3Z"/></svg>'
+};
+
+var TIERS = [
+  { id: 'I', name: 'Introdutório', done: 4, tot: 5, desc: 'Narrativas curtas e envolventes para firmar o hábito diário de 30 minutos.', books: ['O Hobbit', 'O Pequeno Príncipe', 'A Revolução dos Bichos'] },
+  { id: 'II', name: 'Intermediário', done: 4, tot: 6, desc: 'Obras de fôlego médio com riqueza simbólica e personagens complexos.', books: ['As Crônicas de Nárnia', 'O Alienista', 'O Médico e o Monstro'] },
+  { id: 'III', name: 'Clássico Denso', done: 2, tot: 5, desc: 'Grandes romances que exigem ritmo contínuo, atenção e anotações no caderno.', books: ['Dom Casmurro', 'Crime e Castigo', 'O Senhor dos Anéis'] },
+  { id: 'IV', name: 'Obra-Prima', done: 1, tot: 4, desc: 'Cumes da literatura universal. Exige constância comprovada nos níveis anteriores.', books: ['Os Irmãos Karamázov', 'A Divina Comédia', 'Guerra e Paz'] }
+];
+
+var MEDALS = [
+  { n: 'Primeira Chama', c: 'Ritmo', i: 'flame', on: true, d: 'Leia 3 dias seguidos.', p: '3/3 dias', pct: 100 },
+  { n: 'Semana Firme', c: 'Ritmo', i: 'flame', on: true, d: 'Complete 7 dias seguidos de leitura.', p: '7/7 dias', pct: 100 },
+  { n: 'Quinzena de Ouro', c: 'Ritmo', i: 'flame', on: false, d: 'Mantenha 15 dias de ofensiva.', p: '12/15 dias', pct: 80 },
+  { n: 'Mês Ininterrupto', c: 'Ritmo', i: 'flame', on: false, d: 'Alcance 30 dias seguidos.', p: '12/30 dias', pct: 40 },
+  { n: 'Escudo Sábio', c: 'Ritmo', i: 'shield', on: true, d: 'Use o escudo semanal para salvar sua ofensiva.', p: '1/1 uso', pct: 100 },
+  { n: 'Madrugador', c: 'Ritmo', i: 'clock', on: false, d: 'Registre 5 sessões antes das 7h.', p: '2/5 sessões', pct: 40 },
+
+  { n: 'Primeiro Clássico', c: 'Clássicos', i: 'book', on: true, d: 'Conclua seu primeiro livro da estante.', p: '1/1 obra', pct: 100 },
+  { n: 'Cinco Obras', c: 'Clássicos', i: 'book', on: true, d: 'Conclua 5 livros físicos.', p: '5/5 obras', pct: 100 },
+  { n: 'Dez Obras', c: 'Clássicos', i: 'book', on: true, d: 'Conclua 10 livros registrados.', p: '10/10 obras', pct: 100 },
+  { n: 'Vinte Obras', c: 'Clássicos', i: 'book', on: false, d: 'Conclua 20 livros na estante.', p: '11/20 obras', pct: 55 },
+  { n: 'Mestre Nível III', c: 'Clássicos', i: 'star', on: false, d: 'Termine 5 clássicos densos.', p: '2/5 obras', pct: 40 },
+  { n: 'Guardião Nível IV', c: 'Clássicos', i: 'star', on: false, d: 'Conclua 4 obras-primas.', p: '1/4 obras', pct: 25 },
+
+  { n: 'Meia Hora Pura', c: 'Foco', i: 'clock', on: false, d: 'Use o Modo Foco por 30 min sem sair.', p: '22/30 min', pct: 73 },
+  { n: 'Hora Dourada', c: 'Foco', i: 'clock', on: false, d: 'Complete uma sessão de 60 min.', p: '0/1 sessão', pct: 0 },
+  { n: '10h em Foco', c: 'Foco', i: 'clock', on: false, d: 'Acumule 10h no cronômetro do app.', p: '6/10 h', pct: 60 },
+  { n: '50h em Foco', c: 'Foco', i: 'clock', on: false, d: 'Acumule 50h de leitura focada.', p: '6/50 h', pct: 12 },
+  { n: 'Caderno Vivo', c: 'Foco', i: 'book', on: false, d: 'Salve 15 anotações de sessão.', p: '8/15 notas', pct: 53 },
+  { n: 'Trilha Clássica', c: 'Foco', i: 'star', on: false, d: 'Abra a trilha do Spotify em 3 mundos.', p: '1/3 mundos', pct: 33 },
+
+  { n: 'Voz no Clube', c: 'Clube', i: 'users', on: false, d: 'Compartilhe 1 reflexão no clube.', p: '0/1 nota', pct: 0 },
+  { n: 'Companheiro', c: 'Clube', i: 'users', on: false, d: 'Convide 1 amigo para o clube.', p: '0/1 amigo', pct: 0 },
+  { n: 'Mesa Redonda', c: 'Clube', i: 'users', on: false, d: 'Participe de 3 leituras conjuntas.', p: '0/3 livros', pct: 0 },
+  { n: 'Colecionador', c: 'Clube', i: 'shield', on: false, d: 'Visite os 5 mundos literários.', p: '3/5 mundos', pct: 60 },
+  { n: 'Banca Aprovada', c: 'Clube', i: 'star', on: false, d: 'Aceite e conclua 1 desafio da Banca IA.', p: '0/1 desafio', pct: 0 },
+  { n: 'Ex Libris Ouro', c: 'Clube', i: 'star', on: false, d: 'Conquiste todas as demais medalhas.', p: '6/23 medalhas', pct: 26 }
+];
+
+var BANCA_PICKS = [
+  { t: 'Crime e Castigo — Dostoiévski (Nível III)', d: 'Ideal para seu ritmo atual de 36 min/dia: divida em 20 páginas diárias com a trilha Noir.' },
+  { t: 'A Sociedade do Anel — Tolkien (Nível III)', d: 'Aproveita sua afinidade com Terra-média e destrava progresso duplo em Clássicos Densos.' },
+  { t: 'Dom Casmurro — Machado de Assis (Nível III)', d: 'Curto, irônico e perfeito para retomar o foco com anotações curtas no caderno.' }
+];
+var bIdx = 0;
+var curBanca = null;
+var bancaAccepted = false;
+var lastMedalBtn = null;
+var medFilter = 'all';
+var catFilter = 'all';
+
+function toast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._tm);
+  t._tm = setTimeout(function () { t.classList.remove('show'); }, 2200);
+}
+
+function renderTiers() {
+  var chev = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>';
+  document.getElementById('tiersBox').innerHTML = TIERS.map(function (t, idx) {
+    var pct = Math.round(t.done / t.tot * 100);
+    var chips = t.books.map(function (b) { return '<span class="t-chip">' + esc(b) + '</span>'; }).join('');
+    return '<details class="tier-acc"' + (idx === 1 ? ' open' : '') + '>'
+      + '<summary class="tier-sum"><span class="tier-left"><span class="tier-pill">Nível ' + esc(t.id) + '</span><span>' + esc(t.name) + '</span></span>'
+      + '<span style="display:flex;align-items:center;gap:6px;color:var(--muted);font-size:11px">' + esc(t.done + '/' + t.tot) + chev + '</span></summary>'
+      + '<div class="tier-body"><p class="t-desc">' + esc(t.desc) + '</p><div class="bar"><i style="width:' + pct + '%"></i></div><div class="t-books">' + chips + '</div></div></details>';
+  }).join('');
+}
+
+function setMedalFilter(f, btn) {
+  medFilter = f;
+  var bs = document.querySelectorAll('.f-btn');
+  for (var i = 0; i < bs.length; i++) {
+    bs[i].classList.remove('on');
+    bs[i].setAttribute('aria-selected', 'false');
+  }
+  if (btn) {
+    btn.classList.add('on');
+    btn.setAttribute('aria-selected', 'true');
+  }
+  renderMedals();
+}
+
+function setCatFilter(c, btn) {
+  catFilter = c;
+  var bs = document.querySelectorAll('.cat-btn');
+  for (var i = 0; i < bs.length; i++) {
+    bs[i].classList.remove('on');
+    bs[i].setAttribute('aria-pressed', 'false');
+  }
+  if (btn) {
+    btn.classList.add('on');
+    btn.setAttribute('aria-pressed', 'true');
+  }
+  renderMedals();
+}
+
+function renderMedals() {
+  var list = [];
+  for (var i = 0; i < MEDALS.length; i++) {
+    var m = MEDALS[i];
+    if (medFilter === 'on' && !m.on) continue;
+    if (medFilter === 'off' && m.on) continue;
+    if (catFilter !== 'all' && m.c !== catFilter) continue;
+    list.push({ idx: i, m: m });
+  }
+  document.getElementById('medalSub').textContent = list.length + (list.length === 1 ? ' medalha' : ' medalhas');
+  if (!list.length) {
+    document.getElementById('medalGrid').innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:18px 8px;color:var(--muted);font-family:Inter,sans-serif;font-size:12px">Nenhuma medalha neste filtro.</div>';
+    return;
+  }
+  document.getElementById('medalGrid').innerHTML = list.map(function (x) {
+    var m = x.m;
+    var near = !m.on && m.pct >= 70;
+    var cls = m.on ? 'unlocked' : ('locked' + (near ? ' near' : ''));
+    var progHtml = (!m.on && m.pct > 0)
+      ? '<span class="m-prog" aria-hidden="true"><i style="width:' + m.pct + '%"></i></span>'
+        + (near ? '<span class="m-pct">Quase: ' + m.pct + '%</span>' : '')
+      : '';
+    var ariaSt = m.on ? ' (conquistada)' : (' (' + m.pct + '% concluída)');
+    return '<button type="button" class="m-card ' + cls + '" onclick="openMedal(' + x.idx + ')" aria-label="' + esc(m.n + ariaSt) + '">'
+      + '<span class="m-ico" aria-hidden="true">' + ICONS[m.i] + '</span>'
+      + '<span class="m-name">' + esc(m.n) + '</span>'
+      + '<span class="m-cat">' + esc(m.c) + '</span>'
+      + progHtml + '</button>';
+  }).join('');
+}
+
+function openMedal(idx) {
+  var m = MEDALS[idx];
+  if (!m) return;
+  lastMedalBtn = document.activeElement;
+  var ico = document.getElementById('mmIco');
+  ico.className = 'mm-ico' + (m.on ? '' : ' locked');
+  ico.innerHTML = ICONS[m.i];
+  var st = document.getElementById('mmStatus');
+  st.className = 'mm-status ' + (m.on ? 'ok' : 'lock');
+  st.textContent = m.on ? 'Conquistada' : 'Em progresso';
+  document.getElementById('mmTitle').textContent = m.n;
+  document.getElementById('mmCat').textContent = 'Categoria: ' + m.c;
+  document.getElementById('mmDesc').textContent = m.d;
+  document.getElementById('mmBar').style.width = m.pct + '%';
+  document.getElementById('mmProg').textContent = 'Progresso: ' + m.p + ' (' + m.pct + '%)';
+  var bg = document.getElementById('medBg');
+  bg.classList.add('open');
+  bg.setAttribute('aria-hidden', 'false');
+  var cb = document.getElementById('mmCloseBtn');
+  if (cb) cb.focus();
+}
+
+function closeMedal() {
+  var bg = document.getElementById('medBg');
+  if (!bg.classList.contains('open')) return;
+  bg.classList.remove('open');
+  bg.setAttribute('aria-hidden', 'true');
+  if (lastMedalBtn && lastMedalBtn.focus) lastMedalBtn.focus();
+}
+
+function renderBanca() {
+  var out = document.getElementById('bancaOut');
+  var askBtn = document.getElementById('btnAskBanca');
+  if (!curBanca) {
+    out.classList.remove('show');
+    askBtn.style.display = 'flex';
+    return;
+  }
+  out.classList.add('show');
+  document.getElementById('bancaTitle').textContent = curBanca.t;
+  document.getElementById('bancaDesc').textContent = curBanca.d;
+  document.getElementById('bancaBadgeWrap').style.display = bancaAccepted ? 'block' : 'none';
+  document.getElementById('bancaProgWrap').style.display = bancaAccepted ? 'block' : 'none';
+  var acts = document.getElementById('bancaActs');
+  if (bancaAccepted) {
+    askBtn.style.display = 'none';
+    acts.innerHTML = '<button type="button" class="sec-btn" onclick="askBanca()">Trocar desafio</button>'
+      + '<button type="button" class="sec-btn" onclick="cancelBanca()">Desistir</button>';
+  } else {
+    askBtn.style.display = 'none';
+    acts.innerHTML = '<button type="button" class="cta-gold" onclick="acceptBanca()">Aceitar desafio</button>'
+      + '<button type="button" class="sec-btn" onclick="askBanca()">Outra opção</button>';
+  }
+}
+
+function askBanca() {
+  curBanca = BANCA_PICKS[bIdx % BANCA_PICKS.length];
+  bIdx++;
+  bancaAccepted = false;
+  renderBanca();
+  toast('Sugestão atualizada pela Banca IA');
+}
+
+function acceptBanca() {
+  if (!curBanca) return;
+  bancaAccepted = true;
+  renderBanca();
+  toast('Desafio aceito!');
+}
+
+function cancelBanca() {
+  curBanca = null;
+  bancaAccepted = false;
+  renderBanca();
+  toast('Desafio removido');
+}
+
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') closeMedal();
+});
+
+function cycleWorld() {
+  wi = (wi + 1) % WORLDS.length;
+  document.documentElement.setAttribute('data-world', WORLDS[wi]);
+  toast('Mundo: ' + WNAMES[wi]);
+}
+function cycleFont() {
+  fsI = (fsI + 1) % FS_LIST.length;
+  var m = FS_LIST[fsI];
+  if (m[0] === 'md') document.documentElement.removeAttribute('data-fs');
+  else document.documentElement.setAttribute('data-fs', m[0]);
+  document.getElementById('fontLbl').textContent = m[2];
+  document.getElementById('btnFont').setAttribute('aria-label', 'Tamanho da fonte: ' + m[1]);
+  toast('Fonte: ' + m[1]);
+}
+function toggleTheme() {
+  var isPaper = document.documentElement.getAttribute('data-theme') === 'paper';
+  if (isPaper) document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', 'paper');
+  document.getElementById('themeIco').innerHTML = isPaper ? MOON_SVG : SUN_SVG;
+  toast('Tema: ' + (isPaper ? 'Noite' : 'Papel'));
+}
+
+renderTiers();
+renderMedals();
+</script>
+</body>
+</html>

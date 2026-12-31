@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-world="tolkien">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ex Libris — Protótipo Página 3 (Evolução · Etapa 2)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{
+  --bg1:#151d14;--bg2:#233421;--bg3:#0e140d;
+  --card:rgba(21,29,20,.88);--card2:rgba(14,20,13,.92);
+  --ink:#F3EAD8;--muted:#D4C8AE;--border:rgba(233,205,116,.24);
+  --gold:#FBDF7A;--wine:#3E6E58;--wine2:#5D8F78;
+  --cta-a:#f0d47e;--cta-b:#b8923f;--cta-ink:#141712;--cta-glow:rgba(233,205,116,.28);
+  --hdr:rgba(19,26,18,.95);--nav:#131A12;--row-line:rgba(255,255,255,.09);
+  --ok:#5bd39d;--warn:#E8B86D;
+}
+[data-world="lewis"]{--bg1:#0e1620;--bg2:#1f344d;--bg3:#091018;--card:rgba(16,25,36,.88);--card2:rgba(11,18,27,.92);--ink:#EEF4FB;--muted:#B8CBE0;--border:rgba(168,205,238,.26);--gold:#CFE6FF;--cta-a:#e2efff;--cta-b:#8eb2d8;--cta-ink:#0c141f;--cta-glow:rgba(168,205,238,.28);--hdr:rgba(14,22,32,.95);--nav:#0E1620}
+[data-world="potter"]{--bg1:#1d1015;--bg2:#361b23;--bg3:#12080c;--card:rgba(30,19,23,.88);--card2:rgba(20,12,15,.92);--ink:#F7ECE6;--muted:#D9BFB5;--border:rgba(225,180,120,.26);--gold:#F4CF7A;--cta-a:#f6cf7c;--cta-b:#bf8436;--cta-ink:#1a0f0a;--cta-glow:rgba(244,196,104,.28);--hdr:rgba(24,15,18,.95);--nav:#160C10}
+[data-world="classic"]{--bg1:#181a1d;--bg2:#282c31;--bg3:#121316;--card:rgba(30,33,36,.90);--card2:rgba(20,22,25,.94);--ink:#E6E4DF;--muted:#CFC3B2;--border:rgba(210,188,138,.24);--gold:#E9CD74;--cta-a:#ecd3a0;--cta-b:#a87f49;--cta-ink:#18120c;--cta-glow:rgba(220,185,120,.26);--hdr:rgba(23,26,29,.95);--nav:#141618}
+[data-world="noir"]{--bg1:#141518;--bg2:#24272f;--bg3:#0c0d10;--card:rgba(24,26,30,.90);--card2:rgba(16,17,21,.94);--ink:#E9E7E2;--muted:#ADAAB0;--border:rgba(195,190,175,.24);--gold:#D9CBA8;--cta-a:#e6dcc6;--cta-b:#9e9584;--cta-ink:#121316;--cta-glow:rgba(217,203,168,.22);--hdr:rgba(18,19,23,.95);--nav:#101115}
+
+html[data-theme="paper"]{
+  --bg1:#F4EDE0;--bg2:#FAF5E9;--bg3:#E9DFC9;
+  --card:rgba(255,251,242,.95);--card2:rgba(244,236,218,.98);
+  --ink:#231D15;--muted:#5E5242;--border:rgba(122,94,40,.24);
+  --gold:#6E4F0E;--wine:#2F5D48;--wine2:#43785F;
+  --hdr:rgba(246,240,226,.96);--nav:#F3EBDA;--row-line:rgba(35,29,21,.10);
+  --ok:#1E6B47;--warn:#8A5A10;
+}
+
+html[data-fs="lg"] .kpi-lbl,html[data-fs="lg"] .lv-lbl,html[data-fs="lg"] .streak-sub,html[data-fs="lg"] .shield-tx,html[data-fs="lg"] .chart-readout{font-size:13px}
+html[data-fs="lg"] .kpi-delta,html[data-fs="lg"] .bar-lbl{font-size:11.5px}
+html[data-fs="xl"] .kpi-lbl,html[data-fs="xl"] .lv-lbl,html[data-fs="xl"] .streak-sub,html[data-fs="xl"] .shield-tx,html[data-fs="xl"] .chart-readout{font-size:14px}
+html[data-fs="xl"] .kpi-delta,html[data-fs="xl"] .bar-lbl{font-size:12px}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;min-height:100%;font-family:'EB Garamond',Georgia,serif;color:var(--ink);background:radial-gradient(110% 75% at 50% 0%,var(--bg2),var(--bg1) 56%,var(--bg3));overflow-x:clip}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.font-d{font-family:'Cinzel',Georgia,serif}
+.font-s{font-family:'Inter',-apple-system,sans-serif}
+
+button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+header{position:sticky;top:0;z-index:30;background:var(--hdr);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
+.h-in{max-width:520px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.h-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.h-logo{width:38px;height:38px;border-radius:12px;background:var(--wine);border:1px solid var(--border);color:#FBDF7A;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.h-title{font-size:16.5px;font-weight:700;line-height:1.1;margin:0}
+.h-sub{font-family:'Inter',sans-serif;font-size:11px;color:var(--muted);margin:2px 0 0}
+.h-acts{display:flex;gap:6px;flex-shrink:0}
+.ico-btn{width:44px;height:44px;border-radius:999px;background:var(--card2);border:1px solid var(--border);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .14s ease}
+.ico-btn:active{transform:scale(.95)}
+.ico-btn svg{width:18px;height:18px}
+
+main{max-width:520px;margin:0 auto;padding:14px 14px 16px;display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:16px;box-shadow:0 10px 28px rgba(0,0,0,.22);animation:p3Rise .45s cubic-bezier(.22,1,.36,1) both}
+html[data-theme="paper"] .card{box-shadow:0 6px 20px rgba(35,29,21,.07)}
+@keyframes p3Rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.card-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.sec-lbl{font-family:'Inter',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--gold)}
+
+/* 1. Seletor de Período */
+.period-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:4px;border-radius:14px;background:var(--card2);border:1px solid var(--border)}
+.per-btn{min-height:44px;border:none;border-radius:10px;background:transparent;color:var(--muted);font-family:'Inter',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer;transition:background-color .18s ease,color .18s ease,transform .12s ease}
+.per-btn:active{transform:scale(.97)}
+.per-btn.on{background:var(--wine);color:#fff}
+
+/* 2. Grade de KPIs */
+.kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:4px;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+html[data-theme="paper"] .kpi{box-shadow:0 4px 14px rgba(35,29,21,.06)}
+.kpi-top{display:flex;align-items:center;justify-content:space-between;color:var(--gold)}
+.kpi-top svg{width:17px;height:17px;flex-shrink:0}
+.kpi-val{font-family:'Cinzel',serif;font-size:24px;font-weight:700;line-height:1.1;margin-top:4px}
+.kpi-lbl{font-family:'Inter',sans-serif;font-size:11px;color:var(--muted);font-weight:600}
+.kpi-delta{font-family:'Inter',sans-serif;font-size:10.5px;color:var(--ok);font-weight:700}
+.kpi-delta.neutral{color:var(--muted)}
+
+/* 3. Ofensiva & Escudo Semanal */
+.streak-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.streak-badge{width:50px;height:50px;border-radius:14px;background:linear-gradient(135deg,var(--cta-a),var(--cta-b));color:var(--cta-ink);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 6px 18px var(--cta-glow)}
+.streak-num{font-family:'Cinzel',serif;font-size:22px;font-weight:700;line-height:1.1}
+.streak-sub{font-family:'Inter',sans-serif;font-size:12px;color:var(--muted);margin-top:2px}
+.week-row{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:12px}
+.w-day{display:flex;flex-direction:column;align-items:center;gap:5px;font-family:'Inter',sans-serif;font-size:10.5px;font-weight:700;color:var(--muted)}
+.w-dot{width:34px;height:34px;border-radius:999px;background:var(--card2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:transparent}
+.w-dot.on{background:var(--wine);border-color:var(--gold);color:#fff}
+.w-dot.shield{background:rgba(233,205,116,.16);border-color:var(--gold);color:var(--gold)}
+html[data-theme="paper"] .w-dot.shield{background:rgba(110,79,14,.12)}
+.shield-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:14px;background:var(--card2);border:1px solid var(--border)}
+.shield-tx{font-family:'Inter',sans-serif;font-size:12px;line-height:1.35}
+.shield-btn{min-height:44px;padding:0 12px;border-radius:12px;background:transparent;border:1px solid var(--gold);color:var(--gold);font-family:'Inter',sans-serif;font-size:11.5px;font-weight:700;cursor:pointer;flex-shrink:0}
+.shield-btn:disabled{opacity:.55;cursor:default}
+
+/* 4. Gráfico de Ritmo */
+.chart-box{width:100%;height:180px;display:flex;align-items:flex-end;justify-content:space-between;gap:4px;padding:24px 2px 6px;border-bottom:1px solid var(--row-line);position:relative}
+.goal-line{position:absolute;left:0;right:0;border-top:1px dashed var(--gold);opacity:.6;pointer-events:none;z-index:1}
+.goal-tag{position:absolute;right:2px;top:-16px;font-family:'Inter',sans-serif;font-size:9.5px;color:var(--gold);font-weight:700;background:var(--card);padding:0 4px;border-radius:4px}
+.bar-col{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;cursor:pointer;border:none;background:transparent;padding:0;min-height:44px;position:relative;z-index:2}
+.bar-val{font-family:'Inter',sans-serif;font-size:9.5px;font-weight:700;color:var(--gold);min-height:12px;opacity:0;transition:opacity .18s ease}
+.bar-col.on .bar-val{opacity:1}
+.bar-fill{width:100%;max-width:30px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--cta-a),var(--cta-b));opacity:.75;transition:height .35s cubic-bezier(.22,1,.36,1),opacity .18s ease}
+.bar-col.on .bar-fill{opacity:1;box-shadow:0 0 12px var(--cta-glow)}
+.bar-lbl{font-family:'Inter',sans-serif;font-size:10.5px;font-weight:600;color:var(--muted)}
+.bar-col.on .bar-lbl{color:var(--ink)}
+.chart-readout{font-family:'Inter',sans-serif;font-size:12px;color:var(--muted);margin-top:10px;text-align:center;line-height:1.4}
+.chart-readout strong{color:var(--ink)}
+.goal-pill{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:700}
+.goal-pill.ok{background:rgba(91,211,157,.16);color:var(--ok)}
+.goal-pill.low{background:rgba(232,184,109,.16);color:var(--warn)}
+
+/* 5. Níveis */
+.lv-row{display:flex;flex-direction:column;gap:5px}
+.lv-row + .lv-row{margin-top:10px}
+.lv-hd{display:flex;justify-content:space-between;font-family:'Inter',sans-serif;font-size:11.5px;font-weight:600}
+.bar{height:7px;border-radius:999px;background:rgba(255,255,255,.11);overflow:hidden}
+html[data-theme="paper"] .bar{background:rgba(35,29,21,.12)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cta-b),var(--cta-a));border-radius:999px;transition:width .38s cubic-bezier(.22,1,.36,1)}
+
+/* 6. Wrapped 2026 */
+.wrap-card{background:linear-gradient(145deg,var(--wine),var(--card2));border:1px solid var(--gold)}
+html[data-theme="paper"] .wrap-card{background:linear-gradient(145deg,#2F5D48,#1F3D2F);color:#F6F0E2}
+html[data-theme="paper"] .wrap-card .sec-lbl{color:#FBDF7A}
+html[data-theme="paper"] .wrap-card p{color:#E4DEC8}
+.cta-gold{width:100%;min-height:48px;border:none;border-radius:14px;background:linear-gradient(135deg,var(--cta-a),var(--cta-b));color:var(--cta-ink);font-family:'Cinzel',serif;font-size:13.5px;font-weight:700;letter-spacing:.05em;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 20px var(--cta-glow);transition:transform .14s ease}
+.cta-gold:active{transform:scale(.98)}
+.sec-btn{width:100%;min-height:44px;border-radius:12px;background:transparent;border:1px solid rgba(233,205,116,.45);color:#F3EAD8;font-family:'Inter',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer;margin-top:8px}
+
+/* Modal Wrapped */
+#wrapBg{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.76);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:18px}
+#wrapBg.open{display:flex}
+.wrap-modal{width:100%;max-width:360px;border-radius:24px;background:radial-gradient(100% 70% at 50% 0%,#283926,#101610 80%);border:1px solid #E9CD74;color:#F3EAD8;padding:22px 20px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.65);animation:p3Rise .3s cubic-bezier(.22,1,.36,1) both}
+.wm-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.wm-box{background:rgba(255,255,255,.06);border:1px solid rgba(233,205,116,.24);border-radius:14px;padding:12px 8px}
+.wm-v{font-family:'Cinzel',serif;font-size:20px;font-weight:700;color:#FBDF7A}
+.wm-l{font-family:'Inter',sans-serif;font-size:10px;color:#CFC3B2;margin-top:3px;text-transform:uppercase;letter-spacing:.08em}
+
+/* Barra Inferior */
+nav#bnav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--nav);border-top:1px solid var(--border);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.b-in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);gap:2px}
+.bbtn{min-height:46px;border:none;border-radius:12px;background:transparent;color:var(--muted);font-family:'Inter',sans-serif;font-size:10.5px;font-weight:700;cursor:pointer;padding:0 2px}
+.bbtn.on{background:rgba(233,205,116,.14);color:var(--gold);border:1px solid var(--border)}
+html[data-theme="paper"] .bbtn.on{background:rgba(47,93,72,.14);color:#214D39;border-color:rgba(47,93,72,.30)}
+
+.toast{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:110;background:var(--wine);color:#fff;border:1px solid var(--gold);padding:9px 16px;border-radius:999px;font-family:'Inter',sans-serif;font-size:12px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .22s ease;white-space:nowrap}
+.toast.show{opacity:1}
+
+@media (prefers-reduced-motion:reduce){
+  .card,.bar-fill,.bar i,.wrap-modal,.ico-btn,.per-btn,.cta-gold,.toast,.bar-val{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="h-in">
+    <div class="h-brand">
+      <div class="h-logo" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+      </div>
+      <div>
+        <h1 class="h-title font-d">Evolução</h1>
+        <p class="h-sub">Seu ritmo &amp; constância</p>
+      </div>
+    </div>
+    <div class="h-acts">
+      <button type="button" class="ico-btn" aria-label="Trocar mundo" onclick="cycleWorld()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+      </button>
+      <button type="button" class="ico-btn" id="btnFont" aria-label="Tamanho da fonte: Padrão" onclick="cycleFont()">
+        <span class="font-d" id="fontLbl" style="font-size:12.5px;font-weight:700">A</span>
+      </button>
+      <button type="button" class="ico-btn" aria-label="Alternar tema Noite ou Papel" onclick="toggleTheme()">
+        <svg id="themeIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- 1. Seletor de Período -->
+  <div class="period-tabs" role="tablist" aria-label="Período de análise">
+    <button type="button" class="per-btn on" role="tab" aria-selected="true" data-p="7d" onclick="setPeriod('7d',this)">7 dias</button>
+    <button type="button" class="per-btn" role="tab" aria-selected="false" data-p="30d" onclick="setPeriod('30d',this)">30 dias</button>
+    <button type="button" class="per-btn" role="tab" aria-selected="false" data-p="ano" onclick="setPeriod('ano',this)">Ano</button>
+  </div>
+
+  <!-- 2. Grade de KPIs -->
+  <section class="kpi-grid" aria-label="Indicadores principais">
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-lbl">Páginas lidas</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v17H4.5A2.5 2.5 0 0 0 2 22V5.5Z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v17h7.5a2.5 2.5 0 0 1 2.5 2V5.5Z"/></svg></div>
+      <div class="kpi-val" id="kPages">108</div>
+      <div class="kpi-delta" id="kPagesD">+14% vs. anterior</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-lbl">Tempo de leitura</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+      <div class="kpi-val" id="kTime">4h 12m</div>
+      <div class="kpi-delta" id="kTimeD">36 min/dia</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-lbl">Livros concluídos</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <div class="kpi-val" id="kBooks">1</div>
+      <div class="kpi-delta neutral" id="kBooksD">2 em andamento</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-lbl">Ritmo médio</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M13 2 3 14h8l-1 8 10-12h-8l1-8Z"/></svg></div>
+      <div class="kpi-val" id="kRate">15 p.</div>
+      <div class="kpi-delta neutral" id="kRateD">por dia</div>
+    </div>
+  </section>
+
+  <!-- 3. Ofensiva & Escudo Semanal -->
+  <section class="card" aria-label="Ofensiva e escudo semanal">
+    <div class="card-hd">
+      <span class="sec-lbl">Ofensiva &amp; Escudo Semanal</span>
+      <span class="font-s" style="font-size:11px;color:var(--muted)">Recorde: 21 dias</span>
+    </div>
+    <div class="streak-top">
+      <div class="streak-badge" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1.5 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4.5 2.5-5.5.3 1.5 1.5 2 1.5 2C11.5 6.5 12 4 12 2Z"/></svg>
+      </div>
+      <div>
+        <div class="streak-num" id="streakNum">12 dias seguidos</div>
+        <div class="streak-sub" id="streakSub">Constância ativa nesta semana</div>
+      </div>
+    </div>
+    <div class="week-row" id="weekRow" role="list" aria-label="Dias da semana"></div>
+    <div class="shield-row">
+      <div class="shield-tx" id="shieldTx"><strong>Escudo Semanal:</strong> 1 disponível para proteger um dia sem leitura.</div>
+      <button type="button" class="shield-btn" id="btnShield" onclick="useShield()">Usar escudo</button>
+    </div>
+  </section>
+
+  <!-- 4. Gráfico de Ritmo -->
+  <section class="card" aria-label="Gráfico de ritmo de leitura">
+    <div class="card-hd">
+      <span class="sec-lbl">Ritmo por Período</span>
+      <span class="font-s" id="chartSub" style="font-size:11px;color:var(--muted)">Últimos 7 dias</span>
+    </div>
+    <div class="chart-box" id="chartBox"></div>
+    <div class="chart-readout" id="chartReadout"></div>
+  </section>
+
+  <!-- 5. Evolução por Nível -->
+  <section class="card" aria-label="Livros concluídos por nível">
+    <div class="card-hd">
+      <span class="sec-lbl">Evolução por Nível</span>
+      <span class="font-s" id="lvTot" style="font-size:11px;color:var(--muted)">11 de 20 obras</span>
+    </div>
+    <div id="lvBox"></div>
+  </section>
+
+  <!-- 6. Retrospectiva 2026 -->
+  <section class="card wrap-card" aria-label="Retrospectiva anual">
+    <div class="card-hd" style="margin-bottom:6px">
+      <span class="sec-lbl">Retrospectiva 2026</span>
+      <span class="font-s" style="font-size:11px;color:#FBDF7A">Pronta</span>
+    </div>
+    <p style="font-size:15px;line-height:1.4;margin:0 0 12px">Veja seu resumo anual em páginas, horas de foco e obra mais marcante.</p>
+    <button type="button" class="cta-gold" onclick="openWrapped()">Abrir Retrospectiva 2026</button>
+  </section>
+</main>
+
+<!-- Modal Wrapped 2026 -->
+<div id="wrapBg" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Retrospectiva 2026" onclick="if(event.target===this)closeWrapped()">
+  <div class="wrap-modal">
+    <div class="sec-lbl" style="color:#FBDF7A">Ex Libris · Wrapped</div>
+    <h2 class="font-d" style="font-size:24px;margin:8px 0 4px">Seu Ano em Páginas</h2>
+    <div class="font-s" style="font-size:12px;color:#CFC3B2">2026 · Leitor Constante</div>
+    <div class="wm-grid">
+      <div class="wm-box"><div class="wm-v">3.420</div><div class="wm-l">Páginas</div></div>
+      <div class="wm-box"><div class="wm-v">126h</div><div class="wm-l">Em foco</div></div>
+      <div class="wm-box"><div class="wm-v">11</div><div class="wm-l">Obras lidas</div></div>
+      <div class="wm-box"><div class="wm-v">21d</div><div class="wm-l">Maior ofensiva</div></div>
+    </div>
+    <div style="font-style:italic;font-size:15px;color:#E6DECC;margin-bottom:14px">“O Hobbit” foi sua leitura mais rápida (11 dias).</div>
+    <button type="button" class="cta-gold" onclick="copyWrapped()">Copiar resumo</button>
+    <button type="button" class="sec-btn" onclick="closeWrapped()">Fechar retrospectiva</button>
+  </div>
+</div>
+
+<!-- Barra Inferior -->
+<nav id="bnav" aria-label="Navegação principal">
+  <div class="b-in">
+    <button type="button" class="bbtn" onclick="toast('Pág. 1 — Estante (em fechamento no PC)')">Estante</button>
+    <button type="button" class="bbtn" onclick="toast('Pág. 2 — Leitura (handover-p2.md pronto)')">Leitura</button>
+    <button type="button" class="bbtn on" aria-current="page">Evolução</button>
+    <button type="button" class="bbtn" onclick="toast('Próxima: Pág. 4 — Níveis & Medalheiro')">Níveis</button>
+    <button type="button" class="bbtn" onclick="toast('Em breve: Pág. 5 — Clube')">Clube</button>
+    <button type="button" class="bbtn" onclick="toast('Em breve: Pág. 6 — Nuvem')">Nuvem</button>
+  </div>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+var WORLDS = ['tolkien', 'lewis', 'potter', 'classic', 'noir'];
+var WNAMES = ['Terra-média', 'Nárnia', 'Hogwarts', 'Clássico', 'São Petersburgo'];
+var wi = 0;
+var MOON_SVG = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>';
+var SUN_SVG = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+var FS_LIST = [['md', 'Padrão', 'A'], ['lg', 'Grande', 'A+'], ['xl', 'Extra', 'A++']];
+var fsI = 0;
+
+var DATA = {
+  '7d': {
+    sub: 'Últimos 7 dias',
+    pages: '108', pagesD: '+14% vs. anterior', pagesNeutral: false,
+    time: '4h 12m', timeD: '36 min/dia',
+    books: '1', booksD: '2 em andamento',
+    rate: '15 p.', rateD: 'por dia',
+    goal: 15,
+    bars: [
+      { l: 'Seg', p: 18, m: 38 }, { l: 'Ter', p: 12, m: 28 }, { l: 'Qua', p: 22, m: 46 },
+      { l: 'Qui', p: 10, m: 24 }, { l: 'Sex', p: 16, m: 34 }, { l: 'Sáb', p: 14, m: 32 }, { l: 'Dom', p: 16, m: 50 }
+    ]
+  },
+  '30d': {
+    sub: 'Últimas 4 semanas',
+    pages: '462', pagesD: '+22% vs. mês ant.', pagesNeutral: false,
+    time: '18h 40m', timeD: '37 min/dia',
+    books: '2', booksD: '1 clássico denso',
+    rate: '15 p.', rateD: 'média diária',
+    goal: 110,
+    bars: [
+      { l: 'Sem 1', p: 98, m: 210 }, { l: 'Sem 2', p: 124, m: 290 }, { l: 'Sem 3', p: 112, m: 260 }, { l: 'Sem 4', p: 128, m: 360 }
+    ]
+  },
+  'ano': {
+    sub: '2º semestre · 2026',
+    pages: '3.420', pagesD: 'Meta anual: 4.000 p.', pagesNeutral: true,
+    time: '126h', timeD: '11 obras concluídas',
+    books: '11', booksD: 'recorde pessoal',
+    rate: '12 p.', rateD: 'média no ano',
+    goal: 300,
+    bars: [
+      { l: 'Jul', p: 280, m: 620 }, { l: 'Ago', p: 310, m: 690 }, { l: 'Set', p: 240, m: 540 },
+      { l: 'Out', p: 360, m: 790 }, { l: 'Nov', p: 410, m: 910 }, { l: 'Dez', p: 462, m: 1120 }
+    ]
+  }
+};
+
+var curPeriod = '7d';
+var selBar = 0;
+var shieldUsed = false;
+var WEEK = [
+  { l: 'S', n: 'Segunda', s: 'on' },
+  { l: 'T', n: 'Terça', s: 'on' },
+  { l: 'Q', n: 'Quarta', s: 'on' },
+  { l: 'Q', n: 'Quinta', s: 'on' },
+  { l: 'S', n: 'Sexta', s: 'on' },
+  { l: 'S', n: 'Sábado', s: 'off' },
+  { l: 'D', n: 'Domingo', s: 'on' }
+];
+var LEVELS = [
+  { n: 'I · Introdutório', done: 4, tot: 5 },
+  { n: 'II · Intermediário', done: 4, tot: 6 },
+  { n: 'III · Clássico Denso', done: 2, tot: 5 },
+  { n: 'IV · Obra-Prima', done: 1, tot: 4 }
+];
+
+function toast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._tm);
+  t._tm = setTimeout(function () { t.classList.remove('show'); }, 2200);
+}
+
+function setPeriod(p, btn) {
+  curPeriod = p;
+  selBar = 0;
+  var bs = document.querySelectorAll('.per-btn');
+  for (var i = 0; i < bs.length; i++) {
+    bs[i].classList.remove('on');
+    bs[i].setAttribute('aria-selected', 'false');
+  }
+  if (btn) {
+    btn.classList.add('on');
+    btn.setAttribute('aria-selected', 'true');
+  }
+  renderPeriod();
+}
+
+function renderPeriod() {
+  var d = DATA[curPeriod];
+  document.getElementById('chartSub').textContent = d.sub;
+  document.getElementById('kPages').textContent = d.pages;
+  var kpd = document.getElementById('kPagesD');
+  kpd.textContent = d.pagesD;
+  kpd.className = 'kpi-delta' + (d.pagesNeutral ? ' neutral' : '');
+  document.getElementById('kTime').textContent = d.time;
+  document.getElementById('kTimeD').textContent = d.timeD;
+  document.getElementById('kBooks').textContent = d.books;
+  document.getElementById('kBooksD').textContent = d.booksD;
+  document.getElementById('kRate').textContent = d.rate;
+  document.getElementById('kRateD').textContent = d.rateD;
+
+  var maxP = d.goal;
+  d.bars.forEach(function (b) { if (b.p > maxP) maxP = b.p; });
+  var usablePct = 70;
+  var gPct = Math.round((d.goal / maxP) * usablePct);
+  var html = '<div class="goal-line" style="bottom:' + (gPct + 20) + '%"><span class="goal-tag">Meta ' + esc(d.goal) + ' p.</span></div>';
+  html += d.bars.map(function (b, idx) {
+    var h = Math.max(10, Math.round((b.p / maxP) * usablePct));
+    var on = idx === selBar;
+    return '<button type="button" class="bar-col' + (on ? ' on' : '') + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(b.l + ': ' + b.p + ' páginas, ' + b.m + ' minutos') + '" onclick="pickBar(' + idx + ')">'
+      + '<span class="bar-val">' + esc(b.p) + '</span>'
+      + '<span class="bar-fill" style="height:' + h + '%"></span>'
+      + '<span class="bar-lbl">' + esc(b.l) + '</span></button>';
+  }).join('');
+  document.getElementById('chartBox').innerHTML = html;
+
+  var cur = d.bars[selBar] || d.bars[0];
+  var hit = cur.p >= d.goal;
+  document.getElementById('chartReadout').innerHTML =
+    '<strong>' + esc(cur.l) + ':</strong> ' + esc(cur.p) + ' p. · ' + esc(cur.m) + ' min'
+    + '<span class="goal-pill ' + (hit ? 'ok' : 'low') + '">' + (hit ? 'Meta batida' : 'Abaixo da meta') + '</span>';
+}
+
+function pickBar(idx) {
+  selBar = idx;
+  renderPeriod();
+}
+
+function renderWeek() {
+  var check = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>';
+  var shIco = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 5 6v6c0 4.5 3 8 7 9 4-1 7-4.5 7-9V6l-7-3Z"/></svg>';
+  document.getElementById('weekRow').innerHTML = WEEK.map(function (d) {
+    var cls = d.s === 'on' ? ' on' : (d.s === 'shield' ? ' shield' : '');
+    var ico = d.s === 'on' ? check : (d.s === 'shield' ? shIco : '');
+    var stTxt = d.s === 'on' ? 'leitura concluída' : (d.s === 'shield' ? 'protegido por escudo' : 'sem leitura');
+    return '<div class="w-day" role="listitem" aria-label="' + esc(d.n + ': ' + stTxt) + '"><span class="w-dot' + cls + '" aria-hidden="true">' + ico + '</span><span>' + esc(d.l) + '</span></div>';
+  }).join('');
+}
+
+function useShield() {
+  if (shieldUsed) return;
+  shieldUsed = true;
+  WEEK[5].s = 'shield';
+  renderWeek();
+  document.getElementById('streakNum').textContent = '13 dias seguidos';
+  document.getElementById('streakSub').textContent = 'Sábado protegido · semana completa';
+  document.getElementById('shieldTx').innerHTML = '<strong>Escudo ativado:</strong> seu sábado foi protegido. Próximo escudo na segunda.';
+  var btn = document.getElementById('btnShield');
+  btn.textContent = 'Ativo';
+  btn.disabled = true;
+  toast('Escudo semanal ativado!');
+}
+
+function renderLevels() {
+  var doneTot = 0, allTot = 0;
+  document.getElementById('lvBox').innerHTML = LEVELS.map(function (lv) {
+    doneTot += lv.done;
+    allTot += lv.tot;
+    var pct = Math.round(lv.done / lv.tot * 100);
+    return '<div class="lv-row"><div class="lv-hd"><span class="lv-lbl">' + esc(lv.n) + '</span><span style="color:var(--muted)">' + esc(lv.done + '/' + lv.tot + ' (' + pct + '%)') + '</span></div><div class="bar"><i style="width:' + pct + '%"></i></div></div>';
+  }).join('');
+  document.getElementById('lvTot').textContent = doneTot + ' de ' + allTot + ' obras';
+}
+
+function openWrapped() {
+  var bg = document.getElementById('wrapBg');
+  bg.classList.add('open');
+  bg.setAttribute('aria-hidden', 'false');
+}
+function closeWrapped() {
+  var bg = document.getElementById('wrapBg');
+  bg.classList.remove('open');
+  bg.setAttribute('aria-hidden', 'true');
+}
+function copyWrapped() {
+  var txt = 'Ex Libris — Minha Retrospectiva 2026: 3.420 páginas, 126h em foco, 11 obras lidas e maior ofensiva de 21 dias. Leitura mais rápida: O Hobbit (11 dias).';
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(function () {
+      toast('Resumo copiado!');
+    }, function () {
+      toast('Resumo pronto para compartilhar');
+    });
+  } else {
+    toast('Resumo pronto para compartilhar');
+  }
+}
+
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') closeWrapped();
+});
+
+function cycleWorld() {
+  wi = (wi + 1) % WORLDS.length;
+  document.documentElement.setAttribute('data-world', WORLDS[wi]);
+  toast('Mundo: ' + WNAMES[wi]);
+}
+function cycleFont() {
+  fsI = (fsI + 1) % FS_LIST.length;
+  var m = FS_LIST[fsI];
+  if (m[0] === 'md') document.documentElement.removeAttribute('data-fs');
+  else document.documentElement.setAttribute('data-fs', m[0]);
+  document.getElementById('fontLbl').textContent = m[2];
+  document.getElementById('btnFont').setAttribute('aria-label', 'Tamanho da fonte: ' + m[1]);
+  toast('Fonte: ' + m[1]);
+}
+function toggleTheme() {
+  var isPaper = document.documentElement.getAttribute('data-theme') === 'paper';
+  if (isPaper) document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', 'paper');
+  document.getElementById('themeIco').innerHTML = isPaper ? MOON_SVG : SUN_SVG;
+  toast('Tema: ' + (isPaper ? 'Noite' : 'Papel'));
+}
+
+renderPeriod();
+renderWeek();
+renderLevels();
+</script>
+</body>
+</html>

@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-world="tolkien">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ex Libris — Protótipo Página 5 (Clube · Etapa 3)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{
+  --bg1:#151d14;--bg2:#233421;--bg3:#0e140d;
+  --card:rgba(21,29,20,.88);--card2:rgba(14,20,13,.92);
+  --ink:#F3EAD8;--muted:#D4C8AE;--border:rgba(233,205,116,.24);
+  --gold:#FBDF7A;--wine:#3E6E58;--wine2:#5D8F78;
+  --cta-a:#f0d47e;--cta-b:#b8923f;--cta-ink:#141712;--cta-glow:rgba(233,205,116,.28);
+  --hdr:rgba(19,26,18,.95);--nav:#131A12;--row-line:rgba(255,255,255,.09);
+  --ok:#5bd39d;
+}
+[data-world="lewis"]{--bg1:#0e1620;--bg2:#1f344d;--bg3:#091018;--card:rgba(16,25,36,.88);--card2:rgba(11,18,27,.92);--ink:#EEF4FB;--muted:#B8CBE0;--border:rgba(168,205,238,.26);--gold:#CFE6FF;--cta-a:#e2efff;--cta-b:#8eb2d8;--cta-ink:#0c141f;--cta-glow:rgba(168,205,238,.28);--hdr:rgba(14,22,32,.95);--nav:#0E1620}
+[data-world="potter"]{--bg1:#1d1015;--bg2:#361b23;--bg3:#12080c;--card:rgba(30,19,23,.88);--card2:rgba(20,12,15,.92);--ink:#F7ECE6;--muted:#D9BFB5;--border:rgba(225,180,120,.26);--gold:#F4CF7A;--cta-a:#f6cf7c;--cta-b:#bf8436;--cta-ink:#1a0f0a;--cta-glow:rgba(244,196,104,.28);--hdr:rgba(24,15,18,.95);--nav:#160C10}
+[data-world="classic"]{--bg1:#181a1d;--bg2:#282c31;--bg3:#121316;--card:rgba(30,33,36,.90);--card2:rgba(20,22,25,.94);--ink:#E6E4DF;--muted:#CFC3B2;--border:rgba(210,188,138,.24);--gold:#E9CD74;--cta-a:#ecd3a0;--cta-b:#a87f49;--cta-ink:#18120c;--cta-glow:rgba(220,185,120,.26);--hdr:rgba(23,26,29,.95);--nav:#141618}
+[data-world="noir"]{--bg1:#141518;--bg2:#24272f;--bg3:#0c0d10;--card:rgba(24,26,30,.90);--card2:rgba(16,17,21,.94);--ink:#E9E7E2;--muted:#ADAAB0;--border:rgba(195,190,175,.24);--gold:#D9CBA8;--cta-a:#e6dcc6;--cta-b:#9e9584;--cta-ink:#121316;--cta-glow:rgba(217,203,168,.22);--hdr:rgba(18,19,23,.95);--nav:#101115}
+
+html[data-theme="paper"]{
+  --bg1:#F4EDE0;--bg2:#FAF5E9;--bg3:#E9DFC9;
+  --card:rgba(255,251,242,.95);--card2:rgba(244,236,218,.98);
+  --ink:#231D15;--muted:#5E5242;--border:rgba(122,94,40,.24);
+  --gold:#6E4F0E;--wine:#2F5D48;--wine2:#43785F;
+  --hdr:rgba(246,240,226,.96);--nav:#F3EBDA;--row-line:rgba(35,29,21,.10);
+  --ok:#1E6B47;
+}
+
+html[data-fs="lg"] .post-tx,html[data-fs="lg"] .grp-sub{font-size:16px}
+html[data-fs="lg"] .p-name,html[data-fs="lg"] .comp-in,html[data-fs="lg"] .blocked-bar{font-size:13.5px}
+html[data-fs="lg"] .p-meta,html[data-fs="lg"] .inv-sub,html[data-fs="lg"] .grp-meta,html[data-fs="lg"] .mod-btn{font-size:12px}
+html[data-fs="xl"] .post-tx,html[data-fs="xl"] .grp-sub{font-size:17.5px}
+html[data-fs="xl"] .p-name,html[data-fs="xl"] .comp-in,html[data-fs="xl"] .blocked-bar{font-size:14.5px}
+html[data-fs="xl"] .p-meta,html[data-fs="xl"] .inv-sub,html[data-fs="xl"] .grp-meta,html[data-fs="xl"] .mod-btn{font-size:12.5px}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;min-height:100%;font-family:'EB Garamond',Georgia,serif;color:var(--ink);background:radial-gradient(110% 75% at 50% 0%,var(--bg2),var(--bg1) 56%,var(--bg3));overflow-x:clip}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.font-d{font-family:'Cinzel',Georgia,serif}
+.font-s{font-family:'Inter',-apple-system,sans-serif}
+
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+header{position:sticky;top:0;z-index:30;background:var(--hdr);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
+.h-in{max-width:520px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.h-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.h-logo{width:38px;height:38px;border-radius:12px;background:var(--wine);border:1px solid var(--border);color:#FBDF7A;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.h-title{font-size:16.5px;font-weight:700;line-height:1.1;margin:0}
+.h-sub{font-family:'Inter',sans-serif;font-size:11px;color:var(--muted);margin:2px 0 0}
+.h-acts{display:flex;gap:6px;flex-shrink:0}
+.ico-btn{width:44px;height:44px;border-radius:999px;background:var(--card2);border:1px solid var(--border);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .14s ease}
+.ico-btn:active{transform:scale(.95)}
+.ico-btn svg{width:18px;height:18px}
+
+main{max-width:520px;margin:0 auto;padding:14px 14px 16px;display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:16px;box-shadow:0 10px 28px rgba(0,0,0,.22);animation:p5Rise .42s cubic-bezier(.22,1,.36,1) both}
+html[data-theme="paper"] .card{box-shadow:0 6px 20px rgba(35,29,21,.07)}
+@keyframes p5Rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.card-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.sec-lbl{font-family:'Inter',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--gold)}
+
+/* 1. Leitura Conjunta Atual */
+.grp-row{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.grp-cover{width:52px;height:74px;border-radius:10px;background:linear-gradient(160deg,var(--wine),var(--card2));border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;font-family:'Cinzel',serif;font-size:9px;font-weight:700;color:#FBDF7A;flex-shrink:0}
+.grp-title{font-family:'Cinzel',serif;font-size:18px;font-weight:700;line-height:1.15;margin:0}
+.grp-sub{font-family:'Inter',sans-serif;font-size:12px;color:var(--muted);margin:3px 0 0}
+.bar{height:8px;border-radius:999px;background:rgba(255,255,255,.11);overflow:hidden}
+html[data-theme="paper"] .bar{background:rgba(35,29,21,.12)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cta-b),var(--cta-a));border-radius:999px}
+.grp-meta{display:flex;justify-content:space-between;font-family:'Inter',sans-serif;font-size:11px;color:var(--muted);margin-top:6px}
+
+/* 2. Convite de Amigos */
+.inv-box{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:14px;background:var(--card2);border:1px solid var(--border)}
+.inv-code{font-family:'Cinzel',serif;font-size:15px;font-weight:700;letter-spacing:.1em;color:var(--gold)}
+.inv-sub{font-family:'Inter',sans-serif;font-size:11px;color:var(--muted);margin-top:2px}
+.sec-btn{min-height:44px;padding:0 14px;border-radius:12px;background:transparent;border:1px solid var(--gold);color:var(--gold);font-family:'Inter',sans-serif;font-size:12px;font-weight:700;cursor:pointer;flex-shrink:0}
+
+/* 3. Nova Reflexão */
+.comp-row{display:grid;grid-template-columns:1fr;gap:8px}
+.comp-in{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--border);background:var(--card2);color:var(--ink);padding:10px 12px;font-family:'Inter',sans-serif;font-size:13px}
+textarea.comp-in{min-height:68px;resize:vertical}
+.cta-gold{width:100%;min-height:46px;border:none;border-radius:14px;background:linear-gradient(135deg,var(--cta-a),var(--cta-b));color:var(--cta-ink);font-family:'Cinzel',serif;font-size:13px;font-weight:700;letter-spacing:.05em;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 20px var(--cta-glow)}
+.cta-gold:active{transform:scale(.98)}
+
+/* 4. Feed de Reflexões */
+.post{background:var(--card2);border:1px solid var(--border);border-radius:16px;padding:13px}
+.post + .post{margin-top:10px}
+.post-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.post-who{display:flex;align-items:center;gap:9px;min-width:0}
+.av{width:34px;height:34px;border-radius:999px;background:var(--wine);border:1px solid var(--gold);color:#FBDF7A;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:12px;font-weight:700;flex-shrink:0}
+.p-name{font-family:'Inter',sans-serif;font-size:12.5px;font-weight:700}
+.p-meta{font-family:'Inter',sans-serif;font-size:10.5px;color:var(--muted)}
+.post-tx{font-size:15.5px;line-height:1.45;margin:0 0 10px}
+.post-ft{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--row-line);padding-top:6px}
+.like-btn{min-height:44px;padding:0 12px;border-radius:10px;border:none;background:transparent;color:var(--muted);font-family:'Inter',sans-serif;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.like-btn.on{color:var(--gold)}
+.like-btn svg{width:16px;height:16px}
+.mod-acts{display:flex;gap:4px}
+.mod-btn{min-height:44px;padding:0 10px;border-radius:10px;border:none;background:transparent;color:var(--muted);font-family:'Inter',sans-serif;font-size:11.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.mod-btn.warn{color:#E8B86D}
+html[data-theme="paper"] .mod-btn.warn{color:#8A5A10}
+.mod-btn.danger{color:#F29B9B}
+html[data-theme="paper"] .mod-btn.danger{color:#9E2A2B}
+html[data-theme="paper"] .grp-cover{background:linear-gradient(160deg,#2F5D48,#1F3D2F);color:#FBDF7A}
+.comp-in::placeholder{color:var(--muted);opacity:.85}
+.mod-btn.confirm-del{background:rgba(242,155,155,.16);border:1px solid #F29B9B}
+.mod-btn svg{width:15px;height:15px}
+.blocked-bar{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--card2);border:1px solid var(--border);display:none;align-items:center;justify-content:space-between;gap:8px;font-family:'Inter',sans-serif;font-size:12px;color:var(--muted)}
+.blocked-bar.show{display:flex}
+.unblock-btn{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--gold);background:transparent;color:var(--gold);font-family:'Inter',sans-serif;font-size:11.5px;font-weight:700;cursor:pointer;flex-shrink:0}
+#modBg{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.76);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:18px}
+#modBg.open{display:flex}
+.mod-modal{width:100%;max-width:360px;border-radius:24px;background:radial-gradient(100% 70% at 50% 0%,#283926,#101610 80%);border:1px solid #E9CD74;color:#F3EAD8;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.65);animation:p5Rise .28s cubic-bezier(.22,1,.36,1) both}
+.reason-list{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.r-opt{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid rgba(233,205,116,.28);background:rgba(255,255,255,.06);cursor:pointer;font-family:'Inter',sans-serif;font-size:12.5px;color:#F3EAD8}
+.r-opt input{accent-color:#FBDF7A;width:18px;height:18px}
+.mod-modal .sec-btn{width:100%;margin-top:8px;border-color:rgba(233,205,116,.45);color:#F3EAD8}
+
+/* Barra Inferior */
+nav#bnav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--nav);border-top:1px solid var(--border);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.b-in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);gap:2px}
+.bbtn{min-height:46px;border:none;border-radius:12px;background:transparent;color:var(--muted);font-family:'Inter',sans-serif;font-size:10.5px;font-weight:700;cursor:pointer;padding:0 2px}
+.bbtn.on{background:rgba(233,205,116,.14);color:var(--gold);border:1px solid var(--border)}
+html[data-theme="paper"] .bbtn.on{background:rgba(47,93,72,.14);color:#214D39;border-color:rgba(47,93,72,.30)}
+
+.toast{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:110;background:var(--wine);color:#fff;border:1px solid var(--gold);padding:9px 16px;border-radius:999px;font-family:'Inter',sans-serif;font-size:12px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .22s ease;white-space:nowrap}
+.toast.show{opacity:1}
+
+@media (prefers-reduced-motion:reduce){
+  .card,.ico-btn,.cta-gold,.toast{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="h-in">
+    <div class="h-brand">
+      <div class="h-logo" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 19a6 6 0 0 1 12 0"/><path d="M16 5a3 3 0 0 1 0 6M21 19a5 5 0 0 0-4-4.9"/></svg>
+      </div>
+      <div>
+        <h1 class="h-title font-d">Clube</h1>
+        <p class="h-sub">Leitura conjunta &amp; notas</p>
+      </div>
+    </div>
+    <div class="h-acts">
+      <button type="button" class="ico-btn" aria-label="Trocar mundo" onclick="cycleWorld()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+      </button>
+      <button type="button" class="ico-btn" id="btnFont" aria-label="Tamanho da fonte: Padrão" onclick="cycleFont()">
+        <span class="font-d" id="fontLbl" style="font-size:12.5px;font-weight:700">A</span>
+      </button>
+      <button type="button" class="ico-btn" aria-label="Alternar tema Noite ou Papel" onclick="toggleTheme()">
+        <svg id="themeIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- 1. Leitura Conjunta Atual -->
+  <section class="card" aria-label="Leitura conjunta atual">
+    <div class="card-hd">
+      <span class="sec-lbl">Leitura Conjunta</span>
+      <span class="font-s" style="font-size:11px;color:var(--muted)">4 participantes</span>
+    </div>
+    <div class="grp-row">
+      <div class="grp-cover">DOM<br>CASMURRO</div>
+      <div>
+        <h2 class="grp-title">Dom Casmurro</h2>
+        <p class="grp-sub">Machado de Assis · Meta da semana: cap. 60</p>
+      </div>
+    </div>
+    <div class="bar" aria-label="Progresso do grupo"><i style="width:48%"></i></div>
+    <div class="grp-meta"><span>Progresso médio do clube</span><strong>48%</strong></div>
+  </section>
+
+  <!-- 2. Convite de Amigos -->
+  <section class="card" aria-label="Convite para o clube">
+    <div class="card-hd">
+      <span class="sec-lbl">Convidar Amigos</span>
+      <span class="font-s" style="font-size:11px;color:var(--muted)">Link seguro</span>
+    </div>
+    <div class="inv-box">
+      <div>
+        <div class="inv-code">EXL-4821</div>
+        <div class="inv-sub">Pronto para integrar com exlibris-join</div>
+      </div>
+      <button type="button" class="sec-btn" onclick="copyInvite()">Copiar convite</button>
+    </div>
+  </section>
+
+  <!-- 3. Nova Reflexão -->
+  <section class="card" aria-label="Publicar reflexão">
+    <div class="card-hd">
+      <span class="sec-lbl">Compartilhar Reflexão</span>
+      <span class="font-s" style="font-size:11px;color:var(--muted)">Sem spoilers</span>
+    </div>
+    <div class="comp-row">
+      <input type="text" class="comp-in" id="inRef" placeholder="Capítulo ou página (ex.: Cap. 32 · p. 94)">
+      <textarea class="comp-in" id="inTxt" placeholder="Escreva uma nota curta do seu caderno para o grupo..."></textarea>
+      <button type="button" class="cta-gold" onclick="addPost()">Publicar no clube</button>
+    </div>
+  </section>
+
+  <!-- 4. Feed de Reflexões -->
+  <section class="card" aria-label="Feed de reflexões do clube">
+    <div class="card-hd">
+      <span class="sec-lbl">Mural do Clube</span>
+      <span class="font-s" id="feedCount" style="font-size:11px;color:var(--muted)">3 notas</span>
+    </div>
+    <div id="feedBox"></div>
+    <div class="blocked-bar" id="blockedBar" role="status">
+      <span id="blockedTx"></span>
+      <button type="button" class="unblock-btn" onclick="unblockAll()">Desbloquear</button>
+    </div>
+  </section>
+</main>
+
+<!-- Modal Denúncia -->
+<div id="modBg" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Denunciar reflexão" onclick="if(event.target===this)closeReport()">
+  <div class="mod-modal">
+    <div class="sec-lbl" style="color:#FBDF7A">Moderação · Ex Libris</div>
+    <h2 class="font-d" style="font-size:20px;margin:6px 0 4px">Denunciar reflexão</h2>
+    <div class="font-s" id="repWho" style="font-size:12px;color:#CFC3B2"></div>
+    <div class="reason-list" role="radiogroup" aria-label="Motivo da denúncia">
+      <label class="r-opt"><input type="radio" name="repR" value="Spoiler sem aviso" checked>Spoiler sem aviso</label>
+      <label class="r-opt"><input type="radio" name="repR" value="Ofensa ou assédio">Ofensa ou assédio</label>
+      <label class="r-opt"><input type="radio" name="repR" value="Spam ou propaganda">Spam ou propaganda</label>
+      <label class="r-opt"><input type="radio" name="repR" value="Outro motivo">Outro motivo</label>
+    </div>
+    <button type="button" class="cta-gold" onclick="submitReport()">Enviar denúncia</button>
+    <button type="button" class="sec-btn" onclick="closeReport()">Cancelar</button>
+  </div>
+</div>
+
+<!-- Barra Inferior -->
+<nav id="bnav" aria-label="Navegação principal">
+  <div class="b-in">
+    <button type="button" class="bbtn" onclick="toast('Pág. 1 — Estante (em fechamento no PC)')">Estante</button>
+    <button type="button" class="bbtn" onclick="toast('Pág. 2 — Leitura (handover-p2.md pronto)')">Leitura</button>
+    <button type="button" class="bbtn" onclick="toast('Pág. 3 — Evolução (handover-p3.md pronto)')">Evolução</button>
+    <button type="button" class="bbtn" onclick="toast('Pág. 4 — Níveis (handover-p4.md pronto)')">Níveis</button>
+    <button type="button" class="bbtn on" aria-current="page">Clube</button>
+    <button type="button" class="bbtn" onclick="toast('Em breve: Pág. 6 — Nuvem')">Nuvem</button>
+  </div>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+var WORLDS = ['tolkien', 'lewis', 'potter', 'classic', 'noir'];
+var WNAMES = ['Terra-média', 'Nárnia', 'Hogwarts', 'Clássico', 'São Petersburgo'];
+var wi = 0;
+var MOON_SVG = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>';
+var SUN_SVG = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+var FS_LIST = [['md', 'Padrão', 'A'], ['lg', 'Grande', 'A+'], ['xl', 'Extra', 'A++']];
+var fsI = 0;
+
+var POSTS = [
+  { id: 1, who: 'Rafael M.', av: 'RM', ref: 'Cap. 18 · p. 62', when: 'Hoje, 08:15', tx: 'A ironia sutil de Bentinho já aparece na forma como ele escolhe o que contar ao leitor.', likes: 3, liked: false },
+  { id: 2, who: 'Camila S.', av: 'CS', ref: 'Cap. 32 · p. 94', when: 'Ontem', tx: 'A metáfora dos olhos de ressaca muda tudo quando relida com calma.', likes: 5, liked: true },
+  { id: 3, who: 'Henrique P.', av: 'HP', ref: 'Cap. 41 · p. 118', when: '2 dias atrás', tx: 'O ritmo de 20 minutos à noite com música clássica está funcionando muito bem para este livro.', likes: 2, liked: false }
+];
+var blockedUsers = [];
+var reportedIds = [];
+var repTargetId = null;
+var lastRepBtn = null;
+var confirmDelId = null;
+
+function toast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._tm);
+  t._tm = setTimeout(function () { t.classList.remove('show'); }, 2200);
+}
+
+function renderFeed() {
+  var heart = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-4 5 5 0 0 1 9 4c-2 4.6-9 9-9 9Z"/></svg>';
+  var flag = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 4v16M5 4h11l-2 4 2 4H5"/></svg>';
+  var ban = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M6.5 6.5l11 11"/></svg>';
+  var trash = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M9 7V5h6v2M7 7l1 12h8l1-12"/></svg>';
+
+  var vis = [];
+  for (var i = 0; i < POSTS.length; i++) {
+    if (blockedUsers.indexOf(POSTS[i].who) === -1) vis.push(POSTS[i]);
+  }
+  document.getElementById('feedCount').textContent = vis.length + (vis.length === 1 ? ' nota' : ' notas');
+  if (!vis.length) {
+    document.getElementById('feedBox').innerHTML = '<div style="text-align:center;padding:16px 8px;font-family:Inter,sans-serif;font-size:12.5px;color:var(--muted)">Nenhuma reflexão visível no mural.</div>';
+  } else {
+    document.getElementById('feedBox').innerHTML = vis.map(function (p) {
+      var isOwn = p.who === 'Você';
+      var isRep = reportedIds.indexOf(p.id) !== -1;
+      var right = isOwn
+        ? '<button type="button" class="mod-btn danger' + (confirmDelId === p.id ? ' confirm-del' : '') + '" onclick="delPost(' + p.id + ')">' + trash + '<span>' + (confirmDelId === p.id ? 'Confirmar?' : 'Excluir') + '</span></button>'
+        : '<div class="mod-acts">'
+          + '<button type="button" class="mod-btn warn" onclick="openReport(' + p.id + ')"' + (isRep ? ' disabled style="opacity:.6"' : '') + '>' + flag + '<span>' + (isRep ? 'Denunciada' : 'Denunciar') + '</span></button>'
+          + '<button type="button" class="mod-btn danger" onclick="blockUser(' + p.id + ')">' + ban + '<span>Bloquear</span></button>'
+          + '</div>';
+      return '<article class="post">'
+        + '<div class="post-hd"><div class="post-who"><span class="av" aria-hidden="true">' + esc(p.av) + '</span>'
+        + '<div><div class="p-name">' + esc(p.who) + '</div><div class="p-meta">' + esc(p.ref + ' · ' + p.when) + '</div></div></div></div>'
+        + '<p class="post-tx">' + esc(p.tx) + '</p>'
+        + '<div class="post-ft">'
+        + '<button type="button" class="like-btn' + (p.liked ? ' on' : '') + '" aria-pressed="' + (p.liked ? 'true' : 'false') + '" onclick="toggleLike(' + p.id + ')">' + heart + '<span>' + esc(p.likes) + '</span></button>'
+        + right
+        + '</div></article>';
+    }).join('');
+  }
+  var bBar = document.getElementById('blockedBar');
+  if (blockedUsers.length) {
+    document.getElementById('blockedTx').textContent = blockedUsers.length + (blockedUsers.length === 1 ? ' pessoa bloqueada ocultada' : ' pessoas bloqueadas ocultadas');
+    bBar.classList.add('show');
+  } else {
+    bBar.classList.remove('show');
+  }
+}
+
+function delPost(id) {
+  if (confirmDelId !== id) {
+    confirmDelId = id;
+    renderFeed();
+    toast('Toque em Confirmar? para excluir.');
+    return;
+  }
+  confirmDelId = null;
+  POSTS = POSTS.filter(function (p) { return p.id !== id; });
+  renderFeed();
+  toast('Reflexão removida.');
+}
+
+function openReport(id) {
+  var target = null;
+  for (var i = 0; i < POSTS.length; i++) {
+    if (POSTS[i].id === id) { target = POSTS[i]; break; }
+  }
+  if (!target) return;
+  lastRepBtn = document.activeElement;
+  repTargetId = id;
+  document.getElementById('repWho').textContent = 'Publicação de ' + target.who + ' (' + target.ref + ')';
+  var bg = document.getElementById('modBg');
+  bg.classList.add('open');
+  bg.setAttribute('aria-hidden', 'false');
+  var firstR = bg.querySelector('input[name="repR"]');
+  if (firstR) firstR.focus();
+}
+
+function closeReport() {
+  var bg = document.getElementById('modBg');
+  if (!bg.classList.contains('open')) return;
+  bg.classList.remove('open');
+  bg.setAttribute('aria-hidden', 'true');
+  repTargetId = null;
+  if (lastRepBtn && lastRepBtn.focus) lastRepBtn.focus();
+}
+
+function submitReport() {
+  if (repTargetId == null) return;
+  var chosen = document.querySelector('input[name="repR"]:checked');
+  var reason = chosen ? chosen.value : 'Outro motivo';
+  if (reportedIds.indexOf(repTargetId) === -1) reportedIds.push(repTargetId);
+  closeReport();
+  renderFeed();
+  toast('Denúncia registrada: ' + reason);
+}
+
+function blockUser(id) {
+  var target = null;
+  for (var i = 0; i < POSTS.length; i++) {
+    if (POSTS[i].id === id) { target = POSTS[i]; break; }
+  }
+  if (!target) return;
+  if (blockedUsers.indexOf(target.who) === -1) blockedUsers.push(target.who);
+  renderFeed();
+  toast(target.who + ' bloqueado(a) do seu mural.');
+}
+
+function unblockAll() {
+  blockedUsers = [];
+  renderFeed();
+  toast('Bloqueios removidos.');
+}
+
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') closeReport();
+});
+
+function toggleLike(id) {
+  for (var i = 0; i < POSTS.length; i++) {
+    if (POSTS[i].id === id) {
+      POSTS[i].liked = !POSTS[i].liked;
+      POSTS[i].likes += POSTS[i].liked ? 1 : -1;
+      break;
+    }
+  }
+  renderFeed();
+}
+
+function addPost() {
+  var ref = (document.getElementById('inRef').value || '').trim();
+  var tx = (document.getElementById('inTxt').value || '').trim();
+  if (!tx) {
+    toast('Escreva uma reflexão antes de publicar.');
+    return;
+  }
+  POSTS.unshift({ id: Date.now(), who: 'Você', av: 'EU', ref: ref || 'Nota livre', when: 'Agora', tx: tx, likes: 0, liked: false });
+  document.getElementById('inRef').value = '';
+  document.getElementById('inTxt').value = '';
+  renderFeed();
+  toast('Reflexão publicada no clube!');
+}
+
+function copyInvite() {
+  var txt = 'Entre no meu clube no Ex Libris com o código EXL-4821.';
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(function () { toast('Convite copiado!'); }, function () { toast('Código: EXL-4821'); });
+  } else {
+    toast('Código: EXL-4821');
+  }
+}
+
+function cycleWorld() {
+  wi = (wi + 1) % WORLDS.length;
+  document.documentElement.setAttribute('data-world', WORLDS[wi]);
+  toast('Mundo: ' + WNAMES[wi]);
+}
+function cycleFont() {
+  fsI = (fsI + 1) % FS_LIST.length;
+  var m = FS_LIST[fsI];
+  if (m[0] === 'md') document.documentElement.removeAttribute('data-fs');
+  else document.documentElement.setAttribute('data-fs', m[0]);
+  document.getElementById('fontLbl').textContent = m[2];
+  document.getElementById('btnFont').setAttribute('aria-label', 'Tamanho da fonte: ' + m[1]);
+  toast('Fonte: ' + m[1]);
+}
+function toggleTheme() {
+  var isPaper = document.documentElement.getAttribute('data-theme') === 'paper';
+  if (isPaper) document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', 'paper');
+  document.getElementById('themeIco').innerHTML = isPaper ? MOON_SVG : SUN_SVG;
+  toast('Tema: ' + (isPaper ? 'Noite' : 'Papel'));
+}
+
+renderFeed();
+</script>
+</body>
+</html>

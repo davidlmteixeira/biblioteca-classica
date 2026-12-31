@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-world="tolkien">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ex Libris — Protótipo Página 2 (Leitura)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{
+  --bg1:#151d14;--bg2:#233421;--bg3:#0e140d;
+  --card:rgba(21,29,20,.88);--card2:rgba(14,20,13,.92);
+  --ink:#F3EAD8;--muted:#D4C8AE;--border:rgba(233,205,116,.24);
+  --gold:#FBDF7A;--gold-mid:#E9CD74;--wine:#3E6E58;--wine2:#5D8F78;
+  --cta-a:#f0d47e;--cta-b:#b8923f;--cta-ink:#141712;--cta-glow:rgba(233,205,116,.28);
+  --hdr:rgba(19,26,18,.95);--nav:#131A12;--row-line:rgba(255,255,255,.09);
+  --focus-bg:radial-gradient(100% 90% at 50% 25%,#1e2c1c,#0c110b 75%);
+}
+[data-world="lewis"]{--bg1:#0e1620;--bg2:#1f344d;--bg3:#091018;--card:rgba(16,25,36,.88);--card2:rgba(11,18,27,.92);--ink:#EEF4FB;--muted:#B8CBE0;--border:rgba(168,205,238,.26);--gold:#CFE6FF;--cta-a:#e2efff;--cta-b:#8eb2d8;--cta-ink:#0c141f;--cta-glow:rgba(168,205,238,.28);--hdr:rgba(14,22,32,.95);--nav:#0E1620;--focus-bg:radial-gradient(100% 90% at 50% 25%,#1c3048,#090f17 75%)}
+[data-world="potter"]{--bg1:#1d1015;--bg2:#361b23;--bg3:#12080c;--card:rgba(30,19,23,.88);--card2:rgba(20,12,15,.92);--ink:#F7ECE6;--muted:#D9BFB5;--border:rgba(225,180,120,.26);--gold:#F4CF7A;--cta-a:#f6cf7c;--cta-b:#bf8436;--cta-ink:#1a0f0a;--cta-glow:rgba(244,196,104,.28);--hdr:rgba(24,15,18,.95);--nav:#160C10;--focus-bg:radial-gradient(100% 90% at 50% 25%,#321922,#11080c 75%)}
+[data-world="classic"]{--bg1:#181a1d;--bg2:#282c31;--bg3:#121316;--card:rgba(30,33,36,.90);--card2:rgba(20,22,25,.94);--ink:#E6E4DF;--muted:#CFC3B2;--border:rgba(210,188,138,.24);--gold:#E9CD74;--cta-a:#ecd3a0;--cta-b:#a87f49;--cta-ink:#18120c;--cta-glow:rgba(220,185,120,.26);--hdr:rgba(23,26,29,.95);--nav:#141618;--focus-bg:radial-gradient(100% 90% at 50% 25%,#262a2f,#101114 75%)}
+[data-world="noir"]{--bg1:#141518;--bg2:#24272f;--bg3:#0c0d10;--card:rgba(24,26,30,.90);--card2:rgba(16,17,21,.94);--ink:#E9E7E2;--muted:#ADAAB0;--border:rgba(195,190,175,.24);--gold:#D9CBA8;--cta-a:#e6dcc6;--cta-b:#9e9584;--cta-ink:#121316;--cta-glow:rgba(217,203,168,.22);--hdr:rgba(18,19,23,.95);--nav:#101115;--focus-bg:radial-gradient(100% 90% at 50% 25%,#23262d,#0c0d10 75%)}
+
+html[data-theme="paper"]{
+  --bg1:#F4EDE0;--bg2:#FAF5E9;--bg3:#E9DFC9;
+  --card:rgba(255,251,242,.95);--card2:rgba(244,236,218,.98);
+  --ink:#231D15;--muted:#5E5242;--border:rgba(122,94,40,.24);
+  --gold:#6E4F0E;--gold-mid:#8A6414;--wine:#2F5D48;--wine2:#43785F;
+  --hdr:rgba(246,240,226,.96);--nav:#F3EBDA;--row-line:rgba(35,29,21,.10);
+  --focus-bg:radial-gradient(100% 90% at 50% 25%,#FAF5E9,#E9DFC9 80%);
+}
+html[data-fs="lg"] .note-text,html[data-fs="lg"] .hist-row{font-size:14.5px}
+html[data-fs="xl"] .note-text,html[data-fs="xl"] .hist-row{font-size:16px}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;min-height:100%;font-family:'EB Garamond',Georgia,serif;color:var(--ink);background:radial-gradient(110% 75% at 50% 0%,var(--bg2),var(--bg1) 56%,var(--bg3));overflow-x:clip}
+body{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+.font-d{font-family:'Cinzel',Georgia,serif}
+.font-s{font-family:'Inter',-apple-system,sans-serif}
+
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* Cabeçalho */
+header{position:sticky;top:0;z-index:30;background:var(--hdr);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
+.h-in{max-width:520px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.h-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.h-logo{width:38px;height:38px;border-radius:12px;background:var(--wine);border:1px solid var(--border);color:#FBDF7A;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.h-title{font-size:16.5px;font-weight:700;line-height:1.1;margin:0}
+.h-sub{font-family:'Inter',sans-serif;font-size:11px;color:var(--muted);margin:2px 0 0}
+.h-acts{display:flex;gap:6px;flex-shrink:0}
+.ico-btn{width:44px;height:44px;border-radius:999px;background:var(--card2);border:1px solid var(--border);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .14s ease,border-color .18s ease}
+.ico-btn:active{transform:scale(.95)}
+.ico-btn svg{width:18px;height:18px}
+
+/* Layout principal */
+main{max-width:520px;margin:0 auto;padding:14px 14px 16px;display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:16px;box-shadow:0 10px 28px rgba(0,0,0,.22);animation:p2Rise .45s cubic-bezier(.22,1,.36,1) both}
+html[data-theme="paper"] .card{box-shadow:0 6px 20px rgba(35,29,21,.07)}
+@keyframes p2Rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.card-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.sec-lbl{font-family:'Inter',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--gold)}
+
+/* 1. Livro Ativo */
+.book-sel{width:100%;min-height:44px;border-radius:12px;background:var(--card2);border:1px solid var(--border);color:var(--ink);font-family:'Inter',sans-serif;font-size:12.5px;font-weight:600;padding:0 12px;margin-bottom:12px}
+.active-wrap{display:flex;gap:14px;align-items:center}
+.mini-cov{width:68px;height:98px;border-radius:10px;background:linear-gradient(155deg,#253323,#131b12);border:1px solid var(--border);padding:8px 6px;display:flex;flex-direction:column;justify-content:space-between;text-align:center;flex-shrink:0;box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.mini-cov .lv{font-family:'Inter',sans-serif;font-size:8px;font-weight:700;letter-spacing:.08em;color:#FBDF7A}
+.mini-cov .tt{font-family:'Cinzel',serif;font-size:9.5px;font-weight:700;color:#fff;line-height:1.15}
+.mini-cov .au{font-family:'Inter',sans-serif;font-size:8px;color:#CFC3B2}
+.act-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
+.act-title{font-family:'Cinzel',serif;font-size:16px;font-weight:700;line-height:1.2;margin:0}
+.act-meta{font-family:'Inter',sans-serif;font-size:12px;color:var(--muted)}
+.bar{height:7px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}
+html[data-theme="paper"] .bar{background:rgba(35,29,21,.13)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cta-b),var(--cta-a));border-radius:999px;transition:width .32s cubic-bezier(.22,1,.36,1)}
+.q-pgs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:2px}
+.q-btn{min-height:44px;border-radius:12px;background:var(--card2);border:1px solid var(--border);color:var(--ink);font-family:'Inter',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer;transition:transform .12s ease,background-color .18s ease}
+.q-btn:active{transform:scale(.96)}
+.q-btn.pri{background:linear-gradient(135deg,var(--cta-a),var(--cta-b));color:var(--cta-ink);border:none;box-shadow:0 5px 14px var(--cta-glow)}
+
+/* 2. Timer & Anel SVG */
+.ring-wrap{position:relative;width:196px;height:196px;margin:4px auto 14px;display:flex;align-items:center;justify-content:center}
+.ring-svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:rgba(255,255,255,.11);stroke-width:7}
+html[data-theme="paper"] .ring-bg{stroke:rgba(35,29,21,.12)}
+.ring-fg{fill:none;stroke:var(--gold);stroke-width:7;stroke-linecap:round;transition:stroke-dashoffset .45s linear}
+.ring-center{text-align:center;z-index:1}
+.t-val{font-family:'Inter',sans-serif;font-variant-numeric:tabular-nums;font-size:32px;font-weight:700;letter-spacing:.03em;line-height:1.1}
+.t-sub{font-family:'Inter',sans-serif;font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:.06em;text-transform:uppercase}
+
+.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.p-btn{min-height:44px;border-radius:12px;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-family:'Inter',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer;transition:transform .12s ease,background-color .18s ease,color .18s ease,border-color .18s ease}
+.p-btn:active{transform:scale(.96)}
+.p-btn.on{background:var(--wine);color:#fff;border-color:var(--gold)}
+
+.t-ctrls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cta-main{grid-column:span 2;min-height:50px;border:none;border-radius:14px;background:linear-gradient(135deg,var(--cta-a),var(--cta-b));color:var(--cta-ink);font-family:'Cinzel',serif;font-size:14px;font-weight:700;letter-spacing:.06em;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 22px var(--cta-glow);transition:transform .14s ease}
+.cta-main:active{transform:scale(.98)}
+.sec-btn{min-height:44px;border-radius:12px;background:var(--card2);border:1px solid var(--border);color:var(--ink);font-family:'Inter',sans-serif;font-size:12.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:transform .12s ease}
+.sec-btn:active{transform:scale(.97)}
+.sec-btn svg,.cta-main svg{width:17px;height:17px;flex-shrink:0}
+
+/* 3. Caderno da Sessão */
+.note-row{display:grid;grid-template-columns:104px 1fr;gap:8px;margin-bottom:8px}
+.inp,.ta{width:100%;border-radius:12px;background:var(--card2);border:1px solid var(--border);color:var(--ink);font-family:'Inter',sans-serif;font-size:13px;padding:10px 12px}
+.inp{min-height:44px}
+.ta{resize:vertical;min-height:68px;line-height:1.4}
+.inp::placeholder,.ta::placeholder{color:var(--muted);opacity:.72}
+
+/* 4. Histórico */
+details.hist-acc{border:1px solid var(--border);border-radius:14px;background:var(--card2);padding:4px 12px}
+details.hist-acc + details.hist-acc{margin-top:8px}
+details.hist-acc summary{list-style:none;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;font-family:'Inter',sans-serif;font-size:12.5px;font-weight:700}
+details.hist-acc summary::-webkit-details-marker{display:none}
+.chev{width:16px;height:16px;color:var(--gold);transition:transform .2s ease;flex-shrink:0}
+details[open] .chev{transform:rotate(90deg)}
+.hist-list{padding-bottom:8px}
+.hist-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--row-line);font-family:'Inter',sans-serif;font-size:12px}
+.hist-note{font-family:'EB Garamond',serif;font-style:italic;font-size:13.5px;color:var(--muted);margin-top:2px}
+.del-btn{width:44px;height:44px;border-radius:10px;border:none;background:transparent;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.del-btn:active{background:rgba(220,70,80,.18);color:#ff8f99}
+
+/* Modo Foco Fullscreen */
+#focusOv{position:fixed;inset:0;z-index:90;background:var(--focus-bg);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(28px + env(safe-area-inset-top)) 22px calc(32px + env(safe-area-inset-bottom));opacity:0;pointer-events:none;transform:scale(1.03);transition:opacity .32s cubic-bezier(.22,1,.36,1),transform .32s cubic-bezier(.22,1,.36,1)}
+#focusOv.open{opacity:1;pointer-events:auto;transform:scale(1)}
+.f-top{text-align:center}
+.f-book{font-family:'Cinzel',serif;font-size:20px;font-weight:700;margin:6px 0 2px}
+.f-auth{font-family:'Inter',sans-serif;font-size:12px;color:var(--muted)}
+.f-time{font-family:'Inter',sans-serif;font-variant-numeric:tabular-nums;font-size:clamp(52px,15vw,76px);font-weight:700;letter-spacing:.04em;color:var(--gold);line-height:1}
+.f-hint{font-family:'EB Garamond',serif;font-style:italic;font-size:16px;color:var(--muted);margin-top:12px;text-align:center;max-width:290px}
+.f-btns{display:flex;gap:12px;width:100%;max-width:340px}
+.f-btns button{flex:1;min-height:50px}
+
+/* Barra Inferior */
+nav#bnav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--nav);border-top:1px solid var(--border);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.b-in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);gap:2px}
+.bbtn{min-height:46px;border:none;border-radius:12px;background:transparent;color:var(--muted);font-family:'Inter',sans-serif;font-size:10.5px;font-weight:700;cursor:pointer;padding:0 2px}
+.bbtn.on{background:rgba(233,205,116,.14);color:var(--gold);border:1px solid var(--border)}
+html[data-theme="paper"] .bbtn.on{background:rgba(47,93,72,.14);color:#214D39;border-color:rgba(47,93,72,.30)}
+
+/* Toast */
+.toast{position:fixed;bottom:calc(82px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:110;background:var(--wine);color:#fff;border:1px solid var(--gold);padding:9px 16px;border-radius:999px;font-family:'Inter',sans-serif;font-size:12px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .22s ease;white-space:nowrap}
+.toast.show{opacity:1}
+
+@media (prefers-reduced-motion:reduce){
+  .card,.ring-fg,.bar i,.chev,#focusOv,.ico-btn,.q-btn,.p-btn,.cta-main,.sec-btn,.toast{transition:none!important;animation:none!important}
+}
+
+.goal-ok{color:#5bd39d!important;font-weight:700}
+html[data-theme="paper"] .goal-ok{color:#214D39!important}
+.f-wake{font-family:'Inter',sans-serif;font-size:10.5px;color:var(--muted);opacity:.78;margin-top:10px;letter-spacing:.06em;text-transform:uppercase}
+
+/* Trilha Clássica Spotify no Modo Foco */
+.f-music{width:100%;max-width:340px;display:flex;align-items:center;gap:10px;padding:8px 10px 8px 12px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid var(--border);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+html[data-theme="paper"] .f-music{background:rgba(35,29,21,.06)}
+.f-music-ico{width:34px;height:34px;border-radius:999px;background:rgba(30,215,96,.14);color:#1ED760;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+html[data-theme="paper"] .f-music-ico{background:rgba(22,138,63,.14);color:#157A39}
+.f-music-tx{flex:1;min-width:0}
+.f-music-lbl{font-family:'Inter',sans-serif;font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.f-music-name{font-family:'Inter',sans-serif;font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.f-music-btn{min-height:44px;padding:0 12px;border-radius:12px;background:#1DB954;color:#0A140D;font-family:'Inter',sans-serif;font-size:11.5px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .12s ease}
+.f-music-btn:active{transform:scale(.96)}
+@media (prefers-reduced-motion:reduce){.f-music-btn{transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- 1. Cabeçalho / Topo -->
+<header>
+  <div class="h-in">
+    <div class="h-brand">
+      <div class="h-logo" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v17H4.5A2.5 2.5 0 0 0 2 22V5.5Z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v17h7.5a2.5 2.5 0 0 1 2.5 2V5.5Z"/></svg>
+      </div>
+      <div>
+        <h1 class="h-title font-d">Leitura</h1>
+        <p class="h-sub">Ritual diário · 30 min</p>
+      </div>
+    </div>
+    <div class="h-acts">
+      <button type="button" class="ico-btn" id="btnWorld" aria-label="Trocar mundo" title="Mundo" onclick="cycleWorld()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+      </button>
+      <button type="button" class="ico-btn" id="btnFont" aria-label="Tamanho da fonte: Padrão" onclick="cycleFont()">
+        <span class="font-d" id="fontLbl" style="font-size:12.5px;font-weight:700">A</span>
+      </button>
+      <button type="button" class="ico-btn" id="btnTheme" aria-label="Alternar tema Noite ou Papel" onclick="toggleTheme()">
+        <svg id="themeIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- 2. Card Livro Ativo -->
+  <section class="card" aria-label="Livro em leitura">
+    <div class="card-hd">
+      <span class="sec-lbl">Lendo agora</span>
+      <span class="font-s" id="metaDaily" style="font-size:11px;color:var(--muted)">Meta: 30 min/dia</span>
+    </div>
+    <select class="book-sel" id="bookSel" aria-label="Escolher livro ativo" onchange="selectBook(this.value)"></select>
+    <div class="active-wrap">
+      <div class="mini-cov">
+        <span class="lv" id="covLv">NÍVEL I</span>
+        <span class="tt" id="covTitle">A Ilha do Tesouro</span>
+        <span class="au" id="covAuth">Stevenson</span>
+      </div>
+      <div class="act-info">
+        <h2 class="act-title" id="actTitle">A Ilha do Tesouro</h2>
+        <div class="act-meta" id="actMeta">226 / 272 p. (83%) · ~5d</div>
+        <div class="bar"><i id="actBar" style="width:83%"></i></div>
+        <div class="q-pgs">
+          <button type="button" class="q-btn" onclick="quickAdd(5)">+5 p.</button>
+          <button type="button" class="q-btn pri" onclick="quickAdd(10)">+10 p.</button>
+          <button type="button" class="q-btn" onclick="quickAdd(25)">+25 p.</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Card Timer & Modo Foco -->
+  <section class="card" aria-label="Timer e Modo Foco">
+    <div class="card-hd">
+      <span class="sec-lbl">Timer &amp; Modo Foco</span>
+      <span class="font-s" id="modeBadge" style="font-size:11px;color:var(--muted)">Regressivo · 30m</span>
+    </div>
+
+    <div class="ring-wrap">
+      <svg class="ring-svg" viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="ring-bg" cx="60" cy="60" r="52"/>
+        <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52" stroke-dasharray="326.72" stroke-dashoffset="0"/>
+      </svg>
+      <div class="ring-center">
+        <div class="t-val" id="tVal">30:00</div>
+        <div class="t-sub" id="tState">Pronto</div>
+      </div>
+    </div>
+
+    <div class="presets" role="group" aria-label="Duração da sessão">
+      <button type="button" class="p-btn" data-min="15" onclick="setPreset(15,this)">15m</button>
+      <button type="button" class="p-btn on" data-min="30" onclick="setPreset(30,this)">30m</button>
+      <button type="button" class="p-btn" data-min="60" onclick="setPreset(60,this)">1h</button>
+      <button type="button" class="p-btn" data-min="90" onclick="setPreset(90,this)">1h30</button>
+      <button type="button" class="p-btn" data-min="120" onclick="setPreset(120,this)">2h</button>
+      <button type="button" class="p-btn" data-min="0" onclick="setPreset(0,this)">Livre ↑</button>
+    </div>
+
+    <div class="t-ctrls">
+      <button type="button" class="cta-main" id="btnStart" onclick="toggleTimer()">
+        <svg id="playIco" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        <span id="playLbl">Iniciar sessão</span>
+      </button>
+      <button type="button" class="sec-btn" onclick="resetTimer()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        Zerar
+      </button>
+      <button type="button" class="sec-btn" onclick="openFocus()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+        Modo Foco
+      </button>
+    </div>
+  </section>
+
+  <!-- 4. Card Caderno da Sessão -->
+  <section class="card" aria-label="Registro e caderno da sessão">
+    <div class="card-hd">
+      <span class="sec-lbl">Registrar Sessão &amp; Nota</span>
+      <span class="font-s" style="font-size:11px;color:var(--muted)">Caderno único</span>
+    </div>
+    <div class="note-row">
+      <input class="inp" id="inPages" type="number" min="1" max="500" inputmode="numeric" placeholder="+ Págs." value="12">
+      <input class="inp" id="inPageAt" type="number" min="0" max="2000" inputmode="numeric" placeholder="Parei na pág.">
+    </div>
+    <textarea class="ta" id="inNote" placeholder="Ideia central, citação ou dúvida desta leitura (opcional)…"></textarea>
+    <button type="button" class="cta-main" style="width:100%;margin-top:10px" onclick="logSession()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      Salvar sessão no histórico
+    </button>
+  </section>
+
+  <!-- 5. Card Histórico de Sessões -->
+  <section class="card" aria-label="Histórico recente de leitura">
+    <div class="card-hd">
+      <span class="sec-lbl">Histórico de Leituras</span>
+      <span class="font-s" id="histTotal" style="font-size:11px;color:var(--muted)">0 sessões</span>
+    </div>
+    <div id="histBox"></div>
+  </section>
+</main>
+
+<!-- 6. Overlay Modo Foco Fullscreen -->
+<div id="focusOv" role="dialog" aria-modal="true" aria-label="Modo Foco">
+  <div class="f-top">
+    <div class="sec-lbl" id="fWorld">Terra-média</div>
+    <div class="f-book" id="fBook">A Ilha do Tesouro</div>
+    <div class="f-auth" id="fAuth">Robert Louis Stevenson</div>
+  </div>
+  <div style="text-align:center">
+    <div class="f-time" id="fTime">30:00</div>
+    <div class="f-hint" id="fHint">“Livro físico na mão, caderno ao lado. Sem pressa.”</div>
+    <div class="f-wake" id="fWake"></div>
+  </div>
+  <div style="width:100%;display:flex;flex-direction:column;align-items:center;gap:12px">
+    <div class="f-music" aria-label="Trilha clássica no Spotify">
+      <div class="f-music-ico" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      </div>
+      <div class="f-music-tx">
+        <div class="f-music-lbl">Trilha Clássica · Spotify</div>
+        <div class="f-music-name" id="fMusicName">Sibelius &amp; Vaughan Williams</div>
+      </div>
+      <a class="f-music-btn" id="fMusicLink" href="https://open.spotify.com/search/Sibelius%20Vaughan%20Williams%20classical" target="_blank" rel="noopener noreferrer">Abrir</a>
+    </div>
+    <div class="f-btns">
+      <button type="button" class="sec-btn" onclick="closeFocus()">Sair</button>
+      <button type="button" class="cta-main" style="grid-column:auto" onclick="toggleTimer()"><span id="fPlayLbl">Iniciar</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- 7. Barra de Navegação Inferior -->
+<nav id="bnav" aria-label="Navegação principal">
+  <div class="b-in">
+    <button type="button" class="bbtn" onclick="toast('Protótipo focado na Pág. 2 — Leitura')">Estante</button>
+    <button type="button" class="bbtn on" aria-current="page">Leitura</button>
+    <button type="button" class="bbtn" onclick="toast('Próxima revisão: Pág. 3 — Evolução')">Evolução</button>
+    <button type="button" class="bbtn" onclick="toast('Em breve: Pág. 4 — Níveis')">Níveis</button>
+    <button type="button" class="bbtn" onclick="toast('Em breve: Pág. 5 — Clube')">Clube</button>
+    <button type="button" class="bbtn" onclick="toast('Em breve: Pág. 6 — Nuvem')">Nuvem</button>
+  </div>
+</nav>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var WORLDS = [
+  { id: 'tolkien', name: 'Terra-média', music: 'Sibelius & Vaughan Williams', q: 'Sibelius Vaughan Williams classical' },
+  { id: 'lewis', name: 'Nárnia', music: 'Debussy & Tchaikovsky', q: 'Debussy Tchaikovsky winter classical' },
+  { id: 'potter', name: 'Hogwarts', music: 'Dvořák & Saint-Saëns', q: 'Dvorak Saint-Saens nocturnal classical' },
+  { id: 'classic', name: 'Clássico', music: 'Bach & Chopin · Piano', q: 'Bach Chopin piano study classical' },
+  { id: 'noir', name: 'São Petersburgo', music: 'Rachmaninoff & Shostakovich', q: 'Rachmaninoff Shostakovich classical' }
+];
+var wi = 0;
+
+var BOOKS = [
+  { id: 'b1', title: 'A Ilha do Tesouro', author: 'Robert Louis Stevenson', shortAuth: 'Stevenson', lv: 'NÍVEL I', cur: 226, tot: 272, rate: 9 },
+  { id: 'b2', title: 'A Sociedade do Anel', author: 'J. R. R. Tolkien', shortAuth: 'Tolkien', lv: 'NÍVEL II', cur: 140, tot: 576, rate: 14 }
+];
+var activeId = 'b1';
+
+var TODAY = (function(){var d=new Date();return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');})();
+var DAILY_GOAL = 30;
+var wakeLock = null;
+var lastDeleted = null;
+var LOGS = [
+  { id: 'l1', bookId: 'b1', date: TODAY, pages: 12, mins: 30, note: 'A entrada na ilha e a tensão da tripulação.' },
+  { id: 'l2', bookId: 'b1', date: '29/12', pages: 10, mins: 26, note: 'Mapa de Flint analisado com calma.' },
+  { id: 'l3', bookId: 'b2', date: '28/12', pages: 18, mins: 45, note: 'A sombra do passado em Bolsão.' }
+];
+
+var CIRC = 326.72;
+var presetMin = 30;
+var secs = 1800;
+var freeMode = false;
+var running = false;
+var iv = null;
+
+var MOON_SVG = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>';
+var SUN_SVG = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+var PLAY_SVG = '<path d="M8 5v14l11-7z"/>';
+var PAUSE_SVG = '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>';
+var FS_LIST = [['md', 'Padrão', 'A'], ['lg', 'Grande', 'A+'], ['xl', 'Extra', 'A++']];
+var fsI = 0;
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function toast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._tm);
+  t._tm = setTimeout(function () { t.classList.remove('show'); }, 2200);
+}
+
+function getBook() {
+  for (var i = 0; i < BOOKS.length; i++) if (BOOKS[i].id === activeId) return BOOKS[i];
+  return BOOKS[0];
+}
+
+function renderBook() {
+  var sel = document.getElementById('bookSel');
+  sel.innerHTML = BOOKS.map(function (b) {
+    return '<option value="' + b.id + '"' + (b.id === activeId ? ' selected' : '') + '>' + esc(b.title) + ' — ' + esc(b.shortAuth) + '</option>';
+  }).join('');
+  var b = getBook();
+  var pct = b.tot ? Math.min(100, Math.round(b.cur / b.tot * 100)) : 0;
+  var left = Math.max(0, b.tot - b.cur);
+  var days = left ? Math.ceil(left / b.rate) : 0;
+  document.getElementById('covLv').textContent = b.lv;
+  document.getElementById('covTitle').textContent = b.title;
+  document.getElementById('covAuth').textContent = b.shortAuth;
+  document.getElementById('actTitle').textContent = b.title;
+  document.getElementById('actMeta').textContent = b.cur + ' / ' + b.tot + ' p. (' + pct + '%)' + (days ? ' · ~' + days + 'd' : ' · Concluído');
+  document.getElementById('actBar').style.width = pct + '%';
+  document.getElementById('fBook').textContent = b.title;
+  document.getElementById('fAuth').textContent = b.author;
+  document.getElementById('fWorld').textContent = WORLDS[wi].name;
+  document.getElementById('inPageAt').placeholder = 'Parei na pág. (' + b.cur + ')';
+}
+
+function selectBook(id) {
+  activeId = id;
+  renderBook();
+  toast('Livro ativo atualizado');
+}
+
+function quickAdd(n) {
+  var b = getBook();
+  b.cur = Math.min(b.tot, b.cur + n);
+  renderBook();
+  toast(b.cur >= b.tot ? 'Parabéns! Livro concluído!' : ('+' + n + ' páginas em ' + b.title));
+}
+
+function fmt(s) {
+  var h = Math.floor(s / 3600);
+  var m = Math.floor((s % 3600) / 60);
+  var sc = s % 60;
+  var mm = String(m).padStart(2, '0');
+  var ss = String(sc).padStart(2, '0');
+  return h > 0 ? (h + ':' + mm + ':' + ss) : (mm + ':' + ss);
+}
+
+function renderTimer() {
+  var str = fmt(secs);
+  document.getElementById('tVal').textContent = str;
+  document.getElementById('fTime').textContent = str;
+  document.getElementById('tState').textContent = running ? (freeMode ? 'Lendo (livre)' : 'Em foco') : 'Pronto';
+  document.getElementById('playIco').innerHTML = running ? PAUSE_SVG : PLAY_SVG;
+  document.getElementById('playLbl').textContent = running ? 'Pausar sessão' : 'Iniciar sessão';
+  document.getElementById('fPlayLbl').textContent = running ? 'Pausar' : 'Continuar';
+  var fg = document.getElementById('ringFg');
+  if (freeMode) {
+    fg.style.strokeDashoffset = String(CIRC * ((60 - (secs % 60)) / 60));
+  } else {
+    var total = presetMin * 60 || 1;
+    var done = Math.max(0, Math.min(1, (total - secs) / total));
+    fg.style.strokeDashoffset = String(CIRC * done);
+  }
+}
+
+function setPreset(min, btn) {
+  clearInterval(iv); running = false;
+  var btns = document.querySelectorAll('.p-btn');
+  for (var i = 0; i < btns.length; i++) btns[i].classList.remove('on');
+  if (btn) btn.classList.add('on');
+  freeMode = (min === 0);
+  presetMin = min;
+  secs = freeMode ? 0 : min * 60;
+  document.getElementById('modeBadge').textContent = freeMode ? 'Cronômetro livre ↑' : ('Regressivo · ' + (min >= 60 ? (min % 60 ? (Math.floor(min / 60) + 'h' + (min % 60)) : (min / 60 + 'h')) : (min + 'm')));
+  renderTimer();
+}
+
+function toggleTimer() {
+  if (running) {
+    clearInterval(iv); running = false;
+    renderTimer();
+    return;
+  }
+  running = true;
+  iv = setInterval(function () {
+    if (freeMode) {
+      secs++;
+    } else if (secs > 0) {
+      secs--;
+      if (secs === 0) {
+        clearInterval(iv); running = false;
+        toast('Sessão concluída! Registre suas páginas.');
+      }
+    }
+    renderTimer();
+  }, 1000);
+  renderTimer();
+}
+
+function resetTimer() {
+  clearInterval(iv); running = false;
+  secs = freeMode ? 0 : presetMin * 60;
+  renderTimer();
+  toast('Timer zerado');
+}
+
+
+function syncFocusMusic() {
+  var w = WORLDS[wi];
+  var nm = document.getElementById('fMusicName');
+  var lk = document.getElementById('fMusicLink');
+  if (nm) nm.textContent = w.music;
+  if (lk) lk.href = 'https://open.spotify.com/search/' + encodeURIComponent(w.q);
+}
+
+function openFocus() {
+  document.getElementById('fWorld').textContent = WORLDS[wi].name;
+  syncFocusMusic();
+  document.getElementById('focusOv').classList.add('open');
+  var fw = document.getElementById('fWake');
+  if (navigator.wakeLock && navigator.wakeLock.request) {
+    navigator.wakeLock.request('screen').then(function (wl) {
+      wakeLock = wl;
+      if (fw) fw.textContent = 'Tela mantida acesa durante o foco';
+    }).catch(function () { if (fw) fw.textContent = ''; });
+  } else if (fw) { fw.textContent = ''; }
+}
+
+function closeFocus() {
+  document.getElementById('focusOv').classList.remove('open');
+  if (wakeLock && wakeLock.release) {
+    try { wakeLock.release(); } catch (e) {}
+    wakeLock = null;
+  }
+}
+
+function logSession() {
+  var b = getBook();
+  var pAdd = parseInt(document.getElementById('inPages').value, 10) || 0;
+  var pAt = parseInt(document.getElementById('inPageAt').value, 10) || 0;
+  var note = (document.getElementById('inNote').value || '').trim();
+  if (pAt > 0 && pAt <= b.cur) { toast('“Parei na pág.” deve ser maior que ' + b.cur); return; }
+  var added = pAt > b.cur ? (pAt - b.cur) : pAdd;
+  if (added < 1) { toast('Informe quantas páginas você leu'); return; }
+  b.cur = Math.min(b.tot, pAt > 0 ? pAt : (b.cur + added));
+  var elapsed = freeMode ? Math.max(1, Math.round(secs / 60)) : Math.max(1, Math.round((presetMin * 60 - secs) / 60)) || presetMin;
+  var d = new Date();
+  var dt = String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0');
+  LOGS.unshift({ id: 'l' + Date.now(), bookId: b.id, date: dt, pages: added, mins: elapsed, note: note });
+  document.getElementById('inNote').value = '';
+  document.getElementById('inPageAt').value = '';
+  renderBook();
+  renderHist();
+syncFocusMusic();
+  toast('Sessão salva (+' + added + ' p. · ' + elapsed + ' min)');
+}
+
+function delLog(id) {
+  if (!confirm('Remover este registro do histórico?')) return;
+  LOGS = LOGS.filter(function (l) { return l.id !== id; });
+  renderHist();
+  toast('Registro removido');
+}
+
+function renderHist() {
+  var box = document.getElementById('histBox');
+  document.getElementById('histTotal').textContent = LOGS.length + (LOGS.length === 1 ? ' sessão' : ' sessões');
+  var minsToday = LOGS.filter(function (l) { return l.date === TODAY; }).reduce(function (a, l) { return a + (l.mins || 0); }, 0);
+  var md = document.getElementById('metaDaily');
+  if (md) {
+    if (minsToday >= DAILY_GOAL) {
+      md.textContent = 'Hoje: ' + minsToday + '/' + DAILY_GOAL + ' min · Meta batida';
+      md.classList.add('goal-ok');
+    } else {
+      md.textContent = 'Hoje: ' + minsToday + '/' + DAILY_GOAL + ' min';
+      md.classList.remove('goal-ok');
+    }
+  }
+  if (!LOGS.length) {
+    box.innerHTML = '<div class="font-s" style="font-size:12px;color:var(--muted);text-align:center;padding:12px 0">Nenhuma sessão registrada ainda.</div>';
+    return;
+  }
+  var out = '';
+  BOOKS.forEach(function (b, idx) {
+    var rows = LOGS.filter(function (l) { return l.bookId === b.id; });
+    if (!rows.length) return;
+    var totP = rows.reduce(function (a, r) { return a + r.pages; }, 0);
+    var items = rows.map(function (r) {
+      return '<div class="hist-row"><div><div><strong>' + esc(r.date) + '</strong> · +' + r.pages + ' p. · ' + r.mins + ' min</div>' +
+        (r.note ? '<div class="hist-note">“' + esc(r.note) + '”</div>' : '') +
+        '</div><button type="button" class="del-btn" aria-label="Excluir registro" onclick="delLog(\'' + r.id + '\')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>';
+    }).join('');
+    out += '<details class="hist-acc"' + (idx === 0 ? ' open' : '') + '><summary><span style="display:flex;align-items:center;gap:6px;min-width:0"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(b.title) + '</span></span><span style="color:var(--muted);font-size:11px;flex-shrink:0">' + rows.length + ' reg. · ' + totP + ' p.</span></summary><div class="hist-list">' + items + '</div></details>';
+  });
+  box.innerHTML = out;
+}
+
+function cycleWorld() {
+  wi = (wi + 1) % WORLDS.length;
+  var w = WORLDS[wi];
+  document.documentElement.setAttribute('data-world', w.id);
+  document.getElementById('fWorld').textContent = w.name;
+  syncFocusMusic();
+  toast('Mundo: ' + w.name);
+}
+
+function cycleFont() {
+  fsI = (fsI + 1) % FS_LIST.length;
+  var m = FS_LIST[fsI];
+  if (m[0] === 'md') document.documentElement.removeAttribute('data-fs');
+  else document.documentElement.setAttribute('data-fs', m[0]);
+  document.getElementById('fontLbl').textContent = m[2];
+  document.getElementById('btnFont').setAttribute('aria-label', 'Tamanho da fonte: ' + m[1]);
+  toast('Fonte: ' + m[1]);
+}
+
+function toggleTheme() {
+  var isPaper = document.documentElement.getAttribute('data-theme') === 'paper';
+  if (isPaper) document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', 'paper');
+  document.getElementById('themeIco').innerHTML = isPaper ? MOON_SVG : SUN_SVG;
+  toast('Tema: ' + (isPaper ? 'Noite' : 'Papel'));
+}
+
+renderBook();
+renderTimer();
+renderHist();
+</script>
+</body>
+</html>

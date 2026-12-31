@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-world="tolkien">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ex Libris — Protótipo Página 6 (Nuvem &amp; Conta · Etapa 3)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{
+  --bg1:#151d14;--bg2:#233421;--bg3:#0e140d;
+  --card:rgba(21,29,20,.88);--card2:rgba(14,20,13,.92);
+  --ink:#F3EAD8;--muted:#D4C8AE;--border:rgba(233,205,116,.24);
+  --gold:#FBDF7A;--wine:#3E6E58;--wine2:#5D8F78;
+  --cta-a:#f0d47e;--cta-b:#b8923f;--cta-ink:#141712;--cta-glow:rgba(233,205,116,.28);
+  --hdr:rgba(19,26,18,.95);--nav:#131A12;--row-line:rgba(255,255,255,.09);
+  --ok:#5bd39d;--danger:#F29B9B;
+}
+[data-world="lewis"]{--bg1:#0e1620;--bg2:#1f344d;--bg3:#091018;--card:rgba(16,25,36,.88);--card2:rgba(11,18,27,.92);--ink:#EEF4FB;--muted:#B8CBE0;--border:rgba(168,205,238,.26);--gold:#CFE6FF;--cta-a:#e2efff;--cta-b:#8eb2d8;--cta-ink:#0c141f;--cta-glow:rgba(168,205,238,.28);--hdr:rgba(14,22,32,.95);--nav:#0E1620}
+[data-world="potter"]{--bg1:#1d1015;--bg2:#361b23;--bg3:#12080c;--card:rgba(30,19,23,.88);--card2:rgba(20,12,15,.92);--ink:#F7ECE6;--muted:#D9BFB5;--border:rgba(225,180,120,.26);--gold:#F4CF7A;--cta-a:#f6cf7c;--cta-b:#bf8436;--cta-ink:#1a0f0a;--cta-glow:rgba(244,196,104,.28);--hdr:rgba(24,15,18,.95);--nav:#160C10}
+[data-world="classic"]{--bg1:#181a1d;--bg2:#282c31;--bg3:#121316;--card:rgba(30,33,36,.90);--card2:rgba(20,22,25,.94);--ink:#E6E4DF;--muted:#CFC3B2;--border:rgba(210,188,138,.24);--gold:#E9CD74;--cta-a:#ecd3a0;--cta-b:#a87f49;--cta-ink:#18120c;--cta-glow:rgba(220,185,120,.26);--hdr:rgba(23,26,29,.95);--nav:#141618}
+[data-world="noir"]{--bg1:#141518;--bg2:#24272f;--bg3:#0c0d10;--card:rgba(24,26,30,.90);--card2:rgba(16,17,21,.94);--ink:#E9E7E2;--muted:#ADAAB0;--border:rgba(195,190,175,.24);--gold:#D9CBA8;--cta-a:#e6dcc6;--cta-b:#9e9584;--cta-ink:#121316;--cta-glow:rgba(217,203,168,.22);--hdr:rgba(18,19,23,.95);--nav:#101115}
+
+html[data-theme="paper"]{
+  --bg1:#F4EDE0;--bg2:#FAF5E9;--bg3:#E9DFC9;
+  --card:rgba(255,251,242,.95);--card2:rgba(244,236,218,.98);
+  --ink:#231D15;--muted:#5E5242;--border:rgba(122,94,40,.24);
+  --gold:#6E4F0E;--wine:#2F5D48;--wine2:#43785F;
+  --hdr:rgba(246,240,226,.96);--nav:#F3EBDA;--row-line:rgba(35,29,21,.10);
+  --ok:#1E6B47;--danger:#9E2A2B;
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;min-height:100%;font-family:'EB Garamond',Georgia,serif;color:var(--ink);background:radial-gradient(110% 75% at 50% 0%,var(--bg2),var(--bg1) 56%,var(--bg3));overflow-x:clip}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.font-d{font-family:'Cinzel',Georgia,serif}
+.font-s{font-family:'Inter',-apple-system,sans-serif}
+
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+header{position:sticky;top:0;z-index:30;background:var(--hdr);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
+.h-in{max-width:520px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.h-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.h-logo{width:38px;height:38px;border-radius:12px;background:var(--wine);border:1px solid var(--border);color:#FBDF7A;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.h-title{font-size:16.5px;font-weight:700;line-height:1.1;margin:0}
+.h-sub{font-family:'Inter',sans-serif;font-size:11px;color:var(--muted);margin:2px 0 0}
+.h-acts{display:flex;gap:6px;flex-shrink:0}
+.ico-btn{width:44px;height:44px;border-radius:999px;background:var(--card2);border:1px solid var(--border);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .14s ease}
+.ico-btn:active{transform:scale(.95)}
+.ico-btn svg{width:18px;height:18px}
+
+main{max-width:520px;margin:0 auto;padding:14px 14px 16px;display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:16px;box-shadow:0 10px 28px rgba(0,0,0,.22);animation:p6Rise .42s cubic-bezier(.22,1,.36,1) both}
+html[data-theme="paper"] .card{box-shadow:0 6px 20px rgba(35,29,21,.07)}
+@keyframes p6Rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.card-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.sec-lbl{font-family:'Inter',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--gold)}
+
+.sync-row{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.sync-dot{width:42px;height:42px;border-radius:12px;background:rgba(91,211,157,.16);border:1px solid var(--ok);color:var(--ok);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sync-dot svg{width:20px;height:20px}
+.sync-title{font-family:'Cinzel',serif;font-size:16.5px;font-weight:700;margin:0}
+.sync-sub{font-family:'Inter',sans-serif;font-size:12px;color:var(--muted);margin:2px 0 0}
+.meta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.m-box{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:9px 6px;text-align:center}
+.m-box b{display:block;font-family:'Cinzel',serif;font-size:16px;color:var(--gold)}
+.m-box span{display:block;font-family:'Inter',sans-serif;font-size:10px;color:var(--muted);margin-top:2px;font-weight:600}
+
+.cta-gold{width:100%;min-height:46px;border:none;border-radius:14px;background:linear-gradient(135deg,var(--cta-a),var(--cta-b));color:var(--cta-ink);font-family:'Cinzel',serif;font-size:13px;font-weight:700;letter-spacing:.05em;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 20px var(--cta-glow)}
+.cta-gold:active{transform:scale(.98)}
+.sec-btn{width:100%;min-height:44px;border-radius:12px;background:transparent;border:1px solid var(--gold);color:var(--gold);font-family:'Inter',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pro-card{background:linear-gradient(145deg,var(--wine),var(--card2));border:1px solid var(--gold)}
+html[data-theme="paper"] .pro-card{background:linear-gradient(145deg,#2F5D48,#1F3D2F);color:#F6F0E2}
+html[data-theme="paper"] .pro-card .sec-lbl{color:#FBDF7A}
+html[data-theme="paper"] .pro-card .pro-desc{color:#E4DEC8}
+.plan-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border-radius:12px;background:rgba(0,0,0,.22);border:1px solid rgba(233,205,116,.3);margin:10px 0}
+.plan-btn{min-height:44px;border:none;border-radius:9px;background:transparent;color:#E6DECC;font-family:'Inter',sans-serif;font-size:12px;font-weight:700;cursor:pointer}
+.plan-btn.on{background:linear-gradient(135deg,#f0d47e,#b8923f);color:#141712}
+.pro-price{font-family:'Cinzel',serif;font-size:24px;font-weight:700;color:#FBDF7A;margin:4px 0 8px}
+.pro-list{list-style:none;padding:0;margin:0 0 12px;font-family:'Inter',sans-serif;font-size:12.5px;line-height:1.65;color:#EFE7D3}
+.acc-links{display:flex;flex-direction:column;gap:8px}
+html[data-fs="lg"] .sync-sub,html[data-fs="lg"] .pref-d,html[data-fs="lg"] .pro-list,html[data-fs="lg"] .link-row{font-size:13.5px}
+html[data-fs="lg"] .pref-t{font-size:14px}
+html[data-fs="lg"] .m-box span{font-size:11px}
+html[data-fs="xl"] .sync-sub,html[data-fs="xl"] .pref-d,html[data-fs="xl"] .pro-list,html[data-fs="xl"] .link-row{font-size:14.5px}
+html[data-fs="xl"] .pref-t{font-size:15px}
+html[data-fs="xl"] .m-box span{font-size:11.5px}
+.danger-btn{width:100%;min-height:44px;border-radius:12px;background:transparent;border:1px solid var(--danger);color:var(--danger);font-family:'Inter',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer}
+.danger-solid{width:100%;min-height:46px;border-radius:12px;border:none;background:#B33A3A;color:#fff;font-family:'Inter',sans-serif;font-size:13px;font-weight:700;cursor:pointer}
+.danger-solid:disabled{opacity:.45;cursor:not-allowed}
+#delAccBg{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.78);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:18px}
+#delAccBg.open{display:flex}
+.del-modal{width:100%;max-width:360px;border-radius:24px;background:radial-gradient(100% 70% at 50% 0%,#361d1d,#120b0b 80%);border:1px solid #F29B9B;color:#F6ECEC;padding:22px 20px;box-shadow:0 24px 60px rgba(0,0,0,.65);animation:p6Rise .28s cubic-bezier(.22,1,.36,1) both}
+.del-in{width:100%;min-height:44px;border-radius:12px;border:1px solid rgba(242,155,155,.5);background:rgba(0,0,0,.3);color:#fff;padding:0 12px;font-family:'Inter',sans-serif;font-size:13px;margin:10px 0 12px}
+.del-modal .sec-btn{margin-top:8px;border-color:rgba(255,255,255,.35);color:#F6ECEC}
+.link-row{min-height:44px;width:100%;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-radius:12px;border:1px solid var(--border);background:var(--card2);color:var(--ink);font-family:'Inter',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer}
+
+.pref-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--row-line)}
+.pref-row:last-child{border-bottom:none;padding-bottom:0}
+.pref-t{font-family:'Inter',sans-serif;font-size:13px;font-weight:700}
+.pref-d{font-family:'Inter',sans-serif;font-size:11.5px;color:var(--muted);margin-top:2px}
+.sw{min-width:52px;min-height:44px;border:none;background:transparent;padding:0;display:inline-flex;align-items:center;justify-content:flex-end;cursor:pointer}
+.sw-track{width:46px;height:26px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid var(--border);position:relative;transition:background-color .18s ease}
+html[data-theme="paper"] .sw-track{background:rgba(35,29,21,.16)}
+.sw-track::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:999px;background:#fff;transition:transform .18s ease}
+.sw[aria-checked="true"] .sw-track{background:var(--wine);border-color:var(--gold)}
+.sw[aria-checked="true"] .sw-track::after{transform:translateX(20px)}
+
+nav#bnav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--nav);border-top:1px solid var(--border);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.b-in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);gap:2px}
+.bbtn{min-height:46px;border:none;border-radius:12px;background:transparent;color:var(--muted);font-family:'Inter',sans-serif;font-size:10.5px;font-weight:700;cursor:pointer;padding:0 2px}
+.bbtn.on{background:rgba(233,205,116,.14);color:var(--gold);border:1px solid var(--border)}
+html[data-theme="paper"] .bbtn.on{background:rgba(47,93,72,.14);color:#214D39;border-color:rgba(47,93,72,.30)}
+
+.toast{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:110;background:var(--wine);color:#fff;border:1px solid var(--gold);padding:9px 16px;border-radius:999px;font-family:'Inter',sans-serif;font-size:12px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .22s ease;white-space:nowrap}
+.toast.show{opacity:1}
+
+@media (prefers-reduced-motion:reduce){
+  .card,.ico-btn,.cta-gold,.sw-track,.sw-track::after,.toast{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="h-in">
+    <div class="h-brand">
+      <div class="h-logo" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10Z"/></svg>
+      </div>
+      <div>
+        <h1 class="h-title font-d">Nuvem</h1>
+        <p class="h-sub">Backup, plano &amp; conta</p>
+      </div>
+    </div>
+    <div class="h-acts">
+      <button type="button" class="ico-btn" aria-label="Trocar mundo" onclick="cycleWorld()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+      </button>
+      <button type="button" class="ico-btn" id="btnFont" aria-label="Tamanho da fonte: Padrão" onclick="cycleFont()">
+        <span class="font-d" id="fontLbl" style="font-size:12.5px;font-weight:700">A</span>
+      </button>
+      <button type="button" class="ico-btn" aria-label="Alternar tema Noite ou Papel" onclick="toggleTheme()">
+        <svg id="themeIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- 1. Status de Sincronização -->
+  <section class="card" aria-label="Status da sincronização na nuvem">
+    <div class="card-hd">
+      <span class="sec-lbl">Sincronização Supabase</span>
+      <span class="font-s" style="font-size:11px;color:var(--ok);font-weight:700">Online</span>
+    </div>
+    <div class="sync-row">
+      <div class="sync-dot" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>
+      </div>
+      <div>
+        <h2 class="sync-title">Tudo sincronizado</h2>
+        <p class="sync-sub" id="lastSync">Último envio: hoje às 05:40</p>
+      </div>
+    </div>
+    <div class="meta-grid">
+      <div class="m-box"><b>20</b><span>Livros</span></div>
+      <div class="m-box"><b>42</b><span>Sessões</span></div>
+      <div class="m-box"><b>6</b><span>Medalhas</span></div>
+    </div>
+    <button type="button" class="cta-gold" id="btnSync" onclick="syncNow()">Sincronizar agora</button>
+  </section>
+
+  <!-- 2. Backup Local -->
+  <section class="card" aria-label="Backup local em JSON">
+    <div class="card-hd">
+      <span class="sec-lbl">Backup Local</span>
+      <span class="font-s" style="font-size:11px;color:var(--muted)">Arquivo .json</span>
+    </div>
+    <p style="font-size:15px;line-height:1.4;margin:0 0 12px">Baixe uma cópia da sua estante e histórico para guardar fora da nuvem quando quiser.</p>
+    <div class="btn-row">
+      <button type="button" class="sec-btn" onclick="exportBackup()">Exportar JSON</button>
+      <button type="button" class="sec-btn" onclick="toast('Importação conectada no PC (v2-modular)')">Restaurar</button>
+    </div>
+  </section>
+
+  <!-- 3. Preferências Rápidas -->
+  <section class="card" aria-label="Preferências do aplicativo">
+    <div class="card-hd" style="margin-bottom:4px">
+      <span class="sec-lbl">Preferências</span>
+      <span class="font-s" style="font-size:11px;color:var(--muted)">No aparelho</span>
+    </div>
+    <div class="pref-row">
+      <div><div class="pref-t">Sincronização automática</div><div class="pref-d">Enviar ao salvar sessão ou livro</div></div>
+      <button type="button" class="sw" role="switch" aria-checked="true" aria-label="Sincronização automática" onclick="toggleSw(this,'Sincronização automática')"><span class="sw-track"></span></button>
+    </div>
+    <div class="pref-row">
+      <div><div class="pref-t">Lembrete diário (30 min)</div><div class="pref-d">Aviso suave no horário de leitura</div></div>
+      <button type="button" class="sw" role="switch" aria-checked="true" aria-label="Lembrete diário" onclick="toggleSw(this,'Lembrete diário')"><span class="sw-track"></span></button>
+    </div>
+    <div class="pref-row">
+      <div><div class="pref-t">Reduzir animações</div><div class="pref-d">Transições instantâneas para bateria</div></div>
+      <button type="button" class="sw" role="switch" aria-checked="false" aria-label="Reduzir animações" onclick="toggleSw(this,'Reduzir animações')"><span class="sw-track"></span></button>
+    </div>
+  </section>
+
+  <!-- 4. Ex Libris Pro -->
+  <section class="card pro-card" aria-label="Plano Ex Libris Pro">
+    <div class="card-hd" style="margin-bottom:4px">
+      <span class="sec-lbl">Ex Libris Pro</span>
+      <span class="font-s" style="font-size:11px;color:#FBDF7A;font-weight:700">RevenueCat</span>
+    </div>
+    <p class="pro-desc" style="font-size:14.5px;line-height:1.4;margin:0 0 6px">Desbloqueie todos os mundos exclusivos, Banca IA ilimitada e backups automáticos.</p>
+    <div class="plan-tabs" role="tablist" aria-label="Ciclo de assinatura">
+      <button type="button" class="plan-btn on" role="tab" aria-selected="true" onclick="setPlan('anual',this)">Anual · Economize</button>
+      <button type="button" class="plan-btn" role="tab" aria-selected="false" onclick="setPlan('mensal',this)">Mensal</button>
+    </div>
+    <div class="pro-price" id="proPrice">R$ 9,90/mês · anual</div>
+    <ul class="pro-list">
+      <li>• Todos os 5 mundos e futuros pacotes de arte</li>
+      <li>• Banca IA ilimitada e retrospectiva completa</li>
+      <li>• Restaurar compras e gestão pela loja</li>
+    </ul>
+    <button type="button" class="cta-gold" onclick="toast('Assinatura conectada via RevenueCat na versão loja')">Assinar Ex Libris Pro</button>
+  </section>
+
+  <!-- 5. Conta & Legal -->
+  <section class="card" aria-label="Conta e documentos legais">
+    <div class="card-hd">
+      <span class="sec-lbl">Conta &amp; Legal</span>
+      <span class="font-s" style="font-size:11px;color:var(--muted)">Sessão ativa</span>
+    </div>
+    <div class="acc-links">
+      <button type="button" class="link-row" onclick="toast('Termos de Uso exibidos no app real')"><span>Termos de Uso</span><span style="color:var(--muted)">&rsaquo;</span></button>
+      <button type="button" class="link-row" onclick="toast('Política de Privacidade exibida no app real')"><span>Política de Privacidade</span><span style="color:var(--muted)">&rsaquo;</span></button>
+      <button type="button" class="sec-btn" onclick="toast('Logout conectado ao Supabase Auth no PC')">Sair da conta</button>
+      <button type="button" class="danger-btn" id="btnOpenDel" onclick="openDelAcc()">Excluir minha conta</button>
+    </div>
+  </section>
+</main>
+
+<div id="delAccBg" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Excluir conta" onclick="if(event.target===this)closeDelAcc()">
+  <div class="del-modal">
+    <div class="sec-lbl" style="color:#F29B9B">Ação irreversível</div>
+    <h2 class="font-d" style="font-size:20px;margin:6px 0 8px">Excluir minha conta</h2>
+    <p style="font-family:Inter,sans-serif;font-size:12.5px;line-height:1.45;color:#E6D5D5;margin:0">Isso apaga seus livros, histórico de leitura, medalhas e dados sincronizados no Supabase. Para confirmar, digite <strong>EXCLUIR</strong> abaixo.</p>
+    <input type="text" class="del-in" id="delConfirmIn" placeholder="Digite EXCLUIR" autocomplete="off" oninput="checkDelInput()">
+    <button type="button" class="danger-solid" id="btnConfirmDel" disabled onclick="confirmDelAcc()">Confirmar exclusão definitiva</button>
+    <button type="button" class="sec-btn" onclick="closeDelAcc()">Cancelar</button>
+  </div>
+</div>
+
+<nav id="bnav" aria-label="Navegação principal">
+  <div class="b-in">
+    <button type="button" class="bbtn" onclick="toast('Pág. 1 — Estante (em fechamento no PC)')">Estante</button>
+    <button type="button" class="bbtn" onclick="toast('Pág. 2 — Leitura (handover-p2.md pronto)')">Leitura</button>
+    <button type="button" class="bbtn" onclick="toast('Pág. 3 — Evolução (handover-p3.md pronto)')">Evolução</button>
+    <button type="button" class="bbtn" onclick="toast('Pág. 4 — Níveis (handover-p4.md pronto)')">Níveis</button>
+    <button type="button" class="bbtn" onclick="toast('Pág. 5 — Clube (handover-p5.md pronto)')">Clube</button>
+    <button type="button" class="bbtn on" aria-current="page">Nuvem</button>
+  </div>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+var WORLDS = ['tolkien', 'lewis', 'potter', 'classic', 'noir'];
+var WNAMES = ['Terra-média', 'Nárnia', 'Hogwarts', 'Clássico', 'São Petersburgo'];
+var wi = 0;
+var MOON_SVG = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>';
+var SUN_SVG = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+var FS_LIST = [['md', 'Padrão', 'A'], ['lg', 'Grande', 'A+'], ['xl', 'Extra', 'A++']];
+var fsI = 0;
+
+function toast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._tm);
+  t._tm = setTimeout(function () { t.classList.remove('show'); }, 2200);
+}
+
+function syncNow() {
+  var now = new Date();
+  var hh = String(now.getHours()).padStart(2, '0');
+  var mm = String(now.getMinutes()).padStart(2, '0');
+  document.getElementById('lastSync').textContent = 'Último envio: hoje às ' + hh + ':' + mm;
+  toast('Sincronização concluída!');
+}
+
+function exportBackup() {
+  var sample = JSON.stringify({ app: 'ex-libris', livros: 20, sessoes: 42, medalhas: 6 }, null, 2);
+  var blob = new Blob([sample], { type: 'application/json' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'ex-libris-backup-demo.json';
+  a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 800);
+  toast('Backup JSON gerado!');
+}
+
+var lastDelBtn = null;
+function openDelAcc() {
+  lastDelBtn = document.activeElement;
+  var inp = document.getElementById('delConfirmIn');
+  inp.value = '';
+  document.getElementById('btnConfirmDel').disabled = true;
+  var bg = document.getElementById('delAccBg');
+  bg.classList.add('open');
+  bg.setAttribute('aria-hidden', 'false');
+  inp.focus();
+}
+function closeDelAcc() {
+  var bg = document.getElementById('delAccBg');
+  if (!bg.classList.contains('open')) return;
+  bg.classList.remove('open');
+  bg.setAttribute('aria-hidden', 'true');
+  if (lastDelBtn && lastDelBtn.focus) lastDelBtn.focus();
+}
+function checkDelInput() {
+  var val = (document.getElementById('delConfirmIn').value || '').trim().toUpperCase();
+  document.getElementById('btnConfirmDel').disabled = (val !== 'EXCLUIR');
+}
+function confirmDelAcc() {
+  closeDelAcc();
+  toast('Exclusão simulada (conectada ao Supabase Auth no PC).');
+}
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') closeDelAcc();
+});
+
+function setPlan(plan, btn) {
+  var bs = document.querySelectorAll('.plan-btn');
+  for (var i = 0; i < bs.length; i++) {
+    bs[i].classList.remove('on');
+    bs[i].setAttribute('aria-selected', 'false');
+  }
+  if (btn) {
+    btn.classList.add('on');
+    btn.setAttribute('aria-selected', 'true');
+  }
+  document.getElementById('proPrice').textContent = plan === 'anual' ? 'R$ 9,90/mês · anual' : 'R$ 14,90/mês';
+}
+
+function toggleSw(btn, label) {
+  var on = btn.getAttribute('aria-checked') === 'true';
+  btn.setAttribute('aria-checked', on ? 'false' : 'true');
+  toast(label + (on ? ': desativado' : ': ativado'));
+}
+
+function cycleWorld() {
+  wi = (wi + 1) % WORLDS.length;
+  document.documentElement.setAttribute('data-world', WORLDS[wi]);
+  toast('Mundo: ' + WNAMES[wi]);
+}
+function cycleFont() {
+  fsI = (fsI + 1) % FS_LIST.length;
+  var m = FS_LIST[fsI];
+  if (m[0] === 'md') document.documentElement.removeAttribute('data-fs');
+  else document.documentElement.setAttribute('data-fs', m[0]);
+  document.getElementById('fontLbl').textContent = m[2];
+  document.getElementById('btnFont').setAttribute('aria-label', 'Tamanho da fonte: ' + m[1]);
+  toast('Fonte: ' + m[1]);
+}
+function toggleTheme() {
+  var isPaper = document.documentElement.getAttribute('data-theme') === 'paper';
+  if (isPaper) document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', 'paper');
+  document.getElementById('themeIco').innerHTML = isPaper ? MOON_SVG : SUN_SVG;
+  toast('Tema: ' + (isPaper ? 'Noite' : 'Papel'));
+}
+</script>
+</body>
+</html>
