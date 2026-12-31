@@ -22,10 +22,11 @@ details[open] .chev{transform:rotate(90deg)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 html.dark{color-scheme:dark}html.dark select,html.dark select option{background:#272B2E;color:#E6E4DF}html:not(.dark){color-scheme:light}html:not(.dark) select,html:not(.dark) select option{background:#FAF9F6;color:#2B2E31}.opacity-50,.opacity-60,.opacity-65,.opacity-70{opacity:.82!important}.text-\[10px\],.text-\[11px\]{font-size:12px!important;line-height:1.4!important}html.dark .text-muted{color:#CFC3B2}html:not(.dark) .text-muted{color:#52463A}body{-webkit-font-smoothing:antialiased}@media(max-width:640px){html,body{font-size:16px!important}.text-\[10px\],.text-\[11px\],.text-xs{font-size:13px!important;line-height:1.45!important}.text-sm{font-size:15px!important;line-height:1.45!important}#mobileBottomNav button{font-size:13px!important;padding-top:10px!important;padding-bottom:10px!important}}</style>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./css/core/worlds.css?v=105">
+<link rel="stylesheet" href="./css/core/worlds.css?v=106">
 <link rel="stylesheet" href="./css/pages/p0-splash.css?v=94">
-<link rel="stylesheet" href="./css/pages/p1-estante.css?v=15">
+<link rel="stylesheet" href="./css/pages/p1-estante.css?v=17">
 <link rel="icon" href="./icon-192.png">
+<script>document.documentElement.classList.add("dark");try{localStorage.setItem("theme","dark");localStorage.setItem("exlibris_theme","dark")}catch(e){}</script>
 </head>
 <body class="bg-parchment-100 dark:bg-mahogany-950 text-[#2B2E31] dark:text-[#E6E4DF] min-h-screen pb-28 sm:pb-10">
 <div id="worldBgLayer" aria-hidden="true"><div id="worldBgMotion"></div><div id="worldBgNext"></div></div>
@@ -111,7 +112,7 @@ html.dark{color-scheme:dark}html.dark select,html.dark select option{background:
 <div class="p1-hdr-acts">
 <span id="cloudDot" class="hidden sm:inline-flex px-2 py-1 rounded-full text-[11px] font-semibold border border-white/10">● Local</span>
 <button id="btnSplashHome" type="button" class="hidden" aria-hidden="true" onclick="if(window.openSplash)window.openSplash()"></button>
-<button id="btnThemeToggle" type="button" aria-label="Alternar tema" title="Noite / Papel" class="p1-hbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+<button id="btnThemeToggle" type="button" aria-label="Alternar tema" title="Noite / Papel" class="p1-hbtn hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
 <button id="btnWorld" type="button" aria-label="Escolher coleção" title="Coleção" class="p1-hbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></button>
 <button id="btnAddBookTop" type="button" aria-label="Adicionar livro" title="Adicionar livro" class="p1-hbtn p1-hadd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
 </div>

@@ -3,7 +3,7 @@ button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visi
 .w-pick-btn:active{transform:scale(.98)}
 .lv-chev-svg{width:15px;height:15px;transition:transform .38s cubic-bezier(.22,1,.36,1);flex-shrink:0}
 details[open] .lv-chev-svg{transform:rotate(90deg)}
-html:not(.dark) #mobileBottomNav button.bg-wine-600,html:not(.dark) #mobileBottomNav .active,html:not(.dark) #mobileBottomNav [aria-current="page"]{color:#fff!important}
+html:not(.dark) #mobileBottomNav button.is-active,html:not(.dark) #mobileBottomNav button.is-active span,html:not(.dark) #mobileBottomNav button.bg-wine-600,html:not(.dark) #mobileBottomNav .active,html:not(.dark) #mobileBottomNav [aria-current="page"]{color:#F7F1E3!important}
 html:not(.dark) #tabShelf details[data-lvg]{background:rgba(250,245,233,.94)!important}
 #tabShelf details[data-lvg]{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .p1-hero{border-radius:18px;border:1px solid rgba(233,205,116,.26);background:rgba(16,21,16,.84);padding:14px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;gap:12px;align-items:center}
@@ -68,3 +68,4 @@ html:not(.dark) .p1-hdr .p1-brand-t{color:#173828!important;text-shadow:0 1px 8p
 .p1-hcov>div{padding:6px 5px!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;box-sizing:border-box!important}
 .p1-hcov>div *{font-size:8px!important;line-height:1.15!important;letter-spacing:.01em!important;word-break:break-word!important}
 .p1-hcov>div>div:nth-child(2),.p1-hcov>div>h3,.p1-hcov>div>p:first-of-type{font-size:9.5px!important;font-weight:700!important}
+html:not(.dark)[data-world] #mobileBottomNav button.is-active,html:not(.dark)[data-world] #mobileBottomNav button.is-active *{color:#F7F1E3!important}

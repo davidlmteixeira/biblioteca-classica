@@ -289,3 +289,7 @@ Aprovada em `31/12/2026` para eliminar tom de gamificação infantil e **riscos 
 - **Seletor de coleções (`worlds.css?v=105`):** miniaturas `.w-pick-btn` / `.w-thumb` (`44x44`) restauradas.
 - **Busca limpa (`auto-enrich.js?v=89`):** botão `Completar (n)` e `setInterval` removidos; função `window.ExEnrichRun` mantida para Pág. 6.
 - **Regra futura — Hero `Lendo agora` (`.p1-hcov`):** exibirá imagem real da capa do livro (`coverUrl` com `object-fit: cover`); capa tipográfica apenas como fallback.
+
+### Regra Temporária — Tema Escuro (Noite) Apenas (2026-12-31)
+- **Decisão:** desativar temporariamente o alternador de tema (`#btnThemeToggle` oculto) e manter o app travado em `.dark` (Noite) até finalizar e polir todas as páginas.
+- **Preservação:** nenhum CSS do tema claro foi removido; reativação e revisão completa de contraste ficam para etapa futura.
