@@ -90,3 +90,7 @@ html.p1-search-open #btnSearchTop{border-color:rgba(251,223,122,.6);color:#FBDF7
 .p1-si-s{font-size:12px;color:rgba(243,234,216,.66);margin-top:2px}
 .p1-sempty{padding:24px 12px;text-align:center;font-size:13px;color:rgba(243,234,216,.6)}
 #p1SqIn::-webkit-search-cancel-button{display:none;-webkit-appearance:none;appearance:none}
+#modalBg{background:rgba(4,6,5,.82)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+html.dark[data-world] #modalCard{background-color:rgba(14,19,14,.97)!important;border:1px solid rgba(233,205,116,.28)!important;box-shadow:0 20px 56px rgba(0,0,0,.68)!important}
+#modalCard .h-24.w-16>div{padding:5px 4px!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important}
+#modalCard .h-24.w-16>div *{font-size:7.5px!important;line-height:1.15!important;word-break:break-word!important}

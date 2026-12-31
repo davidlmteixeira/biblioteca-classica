@@ -297,3 +297,10 @@ Aprovada em `31/12/2026` para eliminar tom de gamificação infantil e **riscos 
 ### Pág. 1 · Estante — Busca Modal & Tela Limpa (2026-12-31)
 - **Estante ultra limpa (`p1-estante.css?v=22`):** removidas a barra de abas (`Todos · Lendo · Quero ler · Lidos · Pausa`) e a faixa `2 de 6 concluídas · Toque em uma obra para editar`, além da barra fixa `#sQ`.
 - **Modal de Busca Spotlight (`js/features/p1-search-modal.js?v=2`):** acionado pela lupa `#btnSearchTop` no cabeçalho (sem pulo de layout). Inclui filtros com contagem dentro do modal, ordenação por relevância (`Lendo` no topo sem busca), **limite inicial `LIMIT = 20` + botão `Mostrar mais`**, `×` nativo do Chrome oculto e abertura direta do editor ao tocar numa obra.
+
+### Pág. 1 · Estante — Modal Editar Livro & Sub-modal Dados da Obra (2026-12-31)
+- **Modal opaco (`p1-estante.css?v=23`):** `#modalBg` em `rgba(4,6,5,.82)` + `blur(10px)` e `#modalCard` em `rgba(14,19,14,.97)` (zero texto vazando por trás).
+- **Layout limpo (`app.js?v=107`):** removidos capa no editor, `Buscar capa`/`Foto` (`modal-ui.js` removido do `index.html`), `Exemplar físico & empréstimo` (`physical-ui.js` removido do `index.html`) e botão `Analisar nível com IA` (`#aiB_eLv` desativado em `ai-level.js?v=89`).
+- **Regra futura:** `Analisar nível com IA` deve rodar **automaticamente ao adicionar o livro**.
+- **Sub-modal `Dados da obra`:** ícone de lápis abre modal dedicado com `Título`, `Autor`, `ISBN` (texto) e `URL da capa`, com botões `Voltar` e `Salvar dados`.
+- **Exclusão segura:** botão `Excluir` com confirmação inline (`Confirmar?` por 4s, sem `confirm()` nativo).

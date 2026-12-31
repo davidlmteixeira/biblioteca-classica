@@ -14,6 +14,7 @@ async function ask(payload){
 }
 window.ExAI={ask};
 function inj(id,get){
+ if(id==='eLv')return;
  const sel=g(id);if(!sel||g('aiB_'+id))return;
  const b=document.createElement('button');b.id='aiB_'+id;b.type='button';
  b.className='mt-1.5 w-full py-2 rounded-lg border border-gold-500/40 text-gold-600 dark:text-gold-400 text-xs font-bold';
