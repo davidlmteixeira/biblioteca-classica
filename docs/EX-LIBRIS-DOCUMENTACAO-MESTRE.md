@@ -293,3 +293,7 @@ Aprovada em `31/12/2026` para eliminar tom de gamificação infantil e **riscos 
 ### Regra Temporária — Tema Escuro (Noite) Apenas (2026-12-31)
 - **Decisão:** desativar temporariamente o alternador de tema (`#btnThemeToggle` oculto) e manter o app travado em `.dark` (Noite) até finalizar e polir todas as páginas.
 - **Preservação:** nenhum CSS do tema claro foi removido; reativação e revisão completa de contraste ficam para etapa futura.
+
+### Pág. 1 · Estante — Busca Modal & Tela Limpa (2026-12-31)
+- **Estante ultra limpa (`p1-estante.css?v=22`):** removidas a barra de abas (`Todos · Lendo · Quero ler · Lidos · Pausa`) e a faixa `2 de 6 concluídas · Toque em uma obra para editar`, além da barra fixa `#sQ`.
+- **Modal de Busca Spotlight (`js/features/p1-search-modal.js?v=2`):** acionado pela lupa `#btnSearchTop` no cabeçalho (sem pulo de layout). Inclui filtros com contagem dentro do modal, ordenação por relevância (`Lendo` no topo sem busca), **limite inicial `LIMIT = 20` + botão `Mostrar mais`**, `×` nativo do Chrome oculto e abertura direta do editor ao tocar numa obra.

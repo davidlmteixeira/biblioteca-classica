@@ -46,7 +46,7 @@ function rShelf(){
  const _wq={tolkien:['Bosque Antigo','“Tudo o que temos de decidir é o que fazer com o tempo que nos é dado.”'],lewis:['Inverno & Lareira','“Algum dia você terá idade suficiente para voltar a ler contos de fadas.”'],potter:['Salão Escarlate','“As palavras são nossa fonte mais inesgotável de magia.”'],classic:['Edição Clássica','“Ler é viajar sem sair do lugar.”'],noir:['Névoa Noturna','“A beleza salvará o mundo.”']};
  const _wid=document.documentElement.getAttribute('data-world')||'tolkien';
  const _curQ=_wq[_wid]||_wq.tolkien;
- const _hb=st.books.find(x=>x.status==='reading');
+ window.ExSearchBooks=function(){return st.books;};const _hb=st.books.find(x=>x.status==='reading');
  const _hp=_hb&&_hb.pages?Math.min(100,Math.round(_hb.currentPage/_hb.pages*100)):0;
  const _hHtml=_hb?`<div class="p1-hero"><div class="p1-hcov">${cover(_hb,'h-full w-full')}</div><div class="p1-hinfo"><div class="p1-heyebrow">Lendo agora</div><div class="p1-htitle">${esc(_hb.title)}</div><div class="p1-hsub">${_hb.currentPage||0}/${_hb.pages||0} p. (${_hp}%)</div><div class="p1-hbar"><i style="width:${_hp}%"></i></div><div class="p1-hbtns"><button type="button" class="p1-cta" data-addp="10">+10 p.</button><button type="button" class="p1-sec" data-addp="25">+25 p.</button></div></div></div>`:'';
  const _qHtml=`<div class="p1-quote"><div class="p1-qn">${_curQ[0]}</div><div class="p1-qq">${_curQ[1]}</div></div>`;
