@@ -2,6 +2,7 @@
 const SK='exlibris_state_v1',g=k=>document.getElementById(k);
 const getSt=()=>{try{return JSON.parse(localStorage.getItem(SK)||'{}');}catch{return{};}};
 function injectShelf(){
+ return;
  const s=g('tabShelf');if(!s||g('aiNextBox'))return;
  const d=document.createElement('details');d.id='aiNextBox';
  d.className='rounded-2xl bg-parchment-50 dark:bg-mahogany-900 border border-[#DDD9D0] dark:border-gold-500/20 p-3';
