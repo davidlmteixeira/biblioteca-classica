@@ -313,3 +313,10 @@ Aprovada em `31/12/2026` para eliminar tom de gamificação infantil e **riscos 
 ### Pág. 1 · Estante — Modal Adicionar Livro Limpo (2026-12-31)
 - **Barra de busca única:** `[Título ou ISBN…] [📷] [🔍]` (`44px`), `barcode-isbn.js` removido, `ISBN` unificado (campo `#mI` oculto; grava 10/13 dígitos da busca automaticamente).
 - **Formulário limpo:** `Título *`, `Autor`, `Páginas`, `Status`, `Nível` (`Pág. atual` só quando `Status = Lendo`; `#aiB_mL` desativado; nível por IA será automático ao salvar).
+
+### Regra Principal — Somente Modais (2026-12-31)
+- **Proibido** usar `alert()`, `confirm()`, `prompt()` ou expansões empurrando a tela em qualquer página (**Pág. 1–6**).
+- Toda interação secundária (busca, edição, confirmação, seleção, detalhes) deve usar **exclusivamente o Padrão Único de Modais** (apenas `toast` rápido para avisos curtos).
+
+### Pág. 1 · Estante — Faixa Editorial Removida (`p1-estante.css?v=26`)
+- Faixa `.p1-quote` (`EDIÇÃO CLÁSSICA` / citação) oculta para manter a Estante limpa: **Cabeçalho → Hero `Lendo agora` → Acordeões `I–IV`**.
