@@ -112,7 +112,7 @@
       if (bgM) {
         bgM.style.transition = 'none';
         var cx = panX(_pg.curK), nx = _pg.nxtK ? panX(_pg.nxtK) : cx;
-        bgM.style.backgroundPosition = (cx + (nx - cx) * p).toFixed(2) + '% 38%';
+        /* bg fixo 9:16 */
       }
     }, { passive: false });
     function finish() {

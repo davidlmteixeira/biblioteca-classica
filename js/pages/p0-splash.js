@@ -1,11 +1,11 @@
 /* Ex Libris — Página 0 (Capa & Login) | Design Freeze — Paridade 1:1 com Canvas */
 (function () {
   var P0_W = [
-    { id: 'tolkien', n: 'Terra-média', q: '“Tudo o que temos de decidir é o que fazer com o tempo que nos é dado.”' },
-    { id: 'lewis', n: 'Nárnia', q: '“Algum dia você terá idade suficiente para voltar a ler contos de fadas.”' },
-    { id: 'potter', n: 'Hogwarts', q: '“As palavras são nossa fonte mais inesgotável de magia.”' },
-    { id: 'classic', n: 'Clássico', q: '“Ler é viajar sem sair do lugar.”' },
-    { id: 'noir', n: 'São Petersburgo', q: '“A beleza salvará o mundo.”' }
+    { id: 'tolkien', n: 'Bosque Antigo', q: '“Tudo o que temos de decidir é o que fazer com o tempo que nos é dado.”' },
+    { id: 'lewis', n: 'Inverno & Lareira', q: '“Algum dia você terá idade suficiente para voltar a ler contos de fadas.”' },
+    { id: 'potter', n: 'Salão Escarlate', q: '“As palavras são nossa fonte mais inesgotável de magia.”' },
+    { id: 'classic', n: 'Edição Clássica', q: '“Ler é viajar sem sair do lugar.”' },
+    { id: 'noir', n: 'Névoa Noturna', q: '“A beleza salvará o mundo.”' }
   ];
   var si = 0;
   var spAuto = null;

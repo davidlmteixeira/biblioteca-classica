@@ -21,7 +21,7 @@
     var ew = EW(), bgM = g('worldBgMotion'); if (!ew || !bgM) return;
     bgM.style.transition = 'background-position ' + (dur || '0.55s') + ' linear';
     void bgM.offsetWidth;
-    bgM.style.backgroundPosition = ew.getTabPanX(tab) + '% 38%';
+    bgM.style.backgroundPosition = '50% 50%';
   }
   function initAmbience() {
     var pts = [[5,68,4,11,-1],[11,28,3,15,-6],[17,78,5,13,-3],[23,44,3,17,-9],[29,18,4,12,-2],[35,82,5,16,-7],[41,36,3,14,-11],[46,66,4,18,-4],[52,24,5,13,-8],[58,74,3,15,-1],[63,48,4,19,-10],[69,20,3,11,-5],[74,84,5,16,-2],[79,38,4,14,-12],[85,62,3,17,-6],[90,26,4,12,-3],[94,72,5,15,-9],[14,54,4,13,-14],[32,60,3,18,-5],[55,86,4,12,-13],[71,56,3,14,-7],[88,44,5,16,-11]];

@@ -277,3 +277,15 @@ Aprovada em `31/12/2026` para eliminar tom de gamificação infantil e **riscos 
 | `31/12/2026` | `v2.1` | Travada a regra obrigatória de **Checklist Passo a Passo de QA (`localhost:8080` + Wi-Fi)** cobrindo 100% das funções de cada página antes de liberar a tag `pX-aprovada`. |
 | `31/12/2026` | `v2.0` | Reorganização completa em padrão de produto flagship: índice com âncoras, tabela de metadados, inventário individual dos 30 arquivos Gold (`3.778,6 KiB`), matriz de handover com bytes verificados, padrões de engenharia/acessibilidade, governança de paridade Canvas → PC e política de repositório público/backup. |
 | `31/12/2026` | `v1.0` | Consolidação inicial com tokens exatos de `p2`–`p6` (5 mundos Noite + Papel), catálogo das 35 artes, auditoria `30/30 OK` (4 artes ajustadas em luminância/vinheta) e regra de paridade 100% fiel Canvas → PC. |
+
+### Regra Futura — Capa do Hero `Lendo agora` (Pág. 1 · Estante)
+- **Miniatura `.p1-hcov`:** futuramente deverá exibir a **imagem real da capa do livro** (`coverUrl` via ISBN/API ou foto enviada pelo usuário), com `object-fit: cover` ocupando 100% do retângulo.
+- **Fallback:** a capa tipográfica atual fica restrita a obras sem imagem real cadastrada.
+- **Registrado em:** 2026-12-31.
+
+### Pág. 1 · Estante — Ajustes Aprovados (2026-12-31, em andamento)
+- **Cabeçalho em 1 linha (`index.html` + `p1-estante.css?v=14`):** enxuto (~60px) com `Ex Libris` (abre Capa), Lua, Globo e `+`; `#btnFontSz` removido do topo (controle de fonte vai para Pág. 6 · Nuvem & Conta).
+- **Tema claro no cabeçalho:** degradê translúcido (`.52 -> .34`, `blur(4px)`) + halo claro de contraste em `Ex Libris` (`#173828`).
+- **Seletor de coleções (`worlds.css?v=105`):** miniaturas `.w-pick-btn` / `.w-thumb` (`44x44`) restauradas.
+- **Busca limpa (`auto-enrich.js?v=89`):** botão `Completar (n)` e `setInterval` removidos; função `window.ExEnrichRun` mantida para Pág. 6.
+- **Regra futura — Hero `Lendo agora` (`.p1-hcov`):** exibirá imagem real da capa do livro (`coverUrl` com `object-fit: cover`); capa tipográfica apenas como fallback.

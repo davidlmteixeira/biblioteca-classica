@@ -15,4 +15,4 @@ function btn(){var sh=document.getElementById('tabShelf');if(!sh)return;var n=pe
 var q=document.getElementById('sQ');var b=document.createElement('button');b.id='bEnrichAll';b.type='button';b.textContent='Completar ('+n+')';
 b.className='shrink-0 px-3 min-h-[44px] rounded-xl border border-gold-500/50 bg-gold-500/15 text-gold-600 dark:text-gold-400 text-xs font-bold whitespace-nowrap';
 b.onclick=function(){run(b)};if(q&&q.parentNode===sh){var w=document.createElement('div');w.className='flex gap-2 items-center';sh.insertBefore(w,q);w.appendChild(q);w.appendChild(b);q.classList.add('flex-1','min-w-0');}else{sh.insertBefore(b,sh.children[1]||null)}}
-setInterval(btn,900);btn();window.ExEnrichRun=run})();
+window.ExEnrichRun=run})();
