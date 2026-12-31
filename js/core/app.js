@@ -42,7 +42,22 @@ function rShelf(){
  if(typeof location!=='undefined'&&location.search.indexOf('seed=1')>=0&&!window._demoSeeded){window._demoSeeded=1;st.books=[{id:'demo1',title:'A Ilha do Tesouro',author:'Robert Louis Stevenson',level:1,status:'reading',currentPage:226,pages:272,isbn:'9788544001189',note:'Edição de teste'},{id:'demo2',title:'O Leão, a Feiticeira e o Guarda-Roupa',author:'C. S. Lewis',level:1,status:'done',currentPage:208,pages:208,isbn:'9788578270698',note:''},{id:'demo3',title:'A Sociedade do Anel',author:'J. R. R. Tolkien',level:2,status:'reading',currentPage:140,pages:576,isbn:'9788595084759',note:''},{id:'demo4',title:'O Hobbit',author:'J. R. R. Tolkien',level:2,status:'done',currentPage:336,pages:336,isbn:'9788595084742',note:''},{id:'demo5',title:'Crime e Castigo',author:'Fiódor Dostoiévski',level:3,status:'want',currentPage:0,pages:592,isbn:'9788573266467',note:''},{id:'demo6',title:'Dom Casmurro',author:'Machado de Assis',level:4,status:'paused',currentPage:84,pages:256,isbn:'9788508172573',note:''}];}
  const nm=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const ls=st.books.filter(b=>st.filter==='all'||b.status===st.filter).slice().sort((a,b)=>st.filter==='all'?((+a.level||1)-(+b.level||1))||String(a.title||'').localeCompare(String(b.title||''),'pt-BR'):0);
  const cB=b=>{const p=b.pages?Math.min(100,Math.round(b.currentPage/b.pages*100)):0,sm=SM[b.status]||SM.want,lv=+b.level||1,lvs=LV[lv]?LV[lv].short:'N'+lv;return`<div data-bk="${b.id}" class="cursor-pointer rounded-2xl bg-parchment-50 dark:bg-mahogany-900 border border-[#DDD9D0] dark:border-gold-500/20 p-2.5 flex flex-col gap-2">${cover(b,'h-44')}<div class="flex justify-between items-center text-xs gap-1"><span class="px-1.5 py-0.5 rounded font-bold ${sm.c}">${sm.l}</span><span class="px-1.5 py-0.5 rounded font-bold bg-gold-500/20 text-gold-600 dark:text-gold-400">N${lv}</span></div><div class="flex items-center gap-1.5"><div class="flex-1 h-1.5 bg-black/10 dark:bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-gold-500 rounded-full" style="width:${p}%"></div></div><span class="text-xs font-semibold shrink-0">${p}%</span></div><div class="font-display text-sm font-bold line-clamp-2">${esc(b.title)}</div><div class="text-xs text-[#52463A] dark:text-[#CFC3B2] truncate">${esc(b.author)}</div></div>`;};
- const body=st.books.length?`<div class="p1-lvlist"><button type="button" id="btnOpenLib" onclick="if(window.openLibraryModal)window.openLibraryModal('all',20)" class="p1-lvrow"><span class="p1-lvname">Minha biblioteca</span><span class="p1-lvmeta"><span>${st.books.length}</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></button></div>`:'';
+ const body=st.books.length?`<div class="p1-lvlist"><button type="button" id="btnOpenLib" onclick="if(window.toggleLibInline)window.toggleLibInline()" class="p1-lvrow"><span class="p1-lvname">Minha biblioteca</span><span class="p1-lvmeta"><span>${st.books.length}</span><svg id="libChev" class="lv-chev-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></button><div id="libInlineBox" class="hidden" style="border-top:1px solid rgba(233,205,116,.14);padding:8px 10px 10px"></div></div>`:'';
+ window.toggleLibInline=function(lv,lim,force){
+  const bx=g('libInlineBox'),ch=g('libChev');if(!bx)return;
+  if(!force&&!bx.classList.contains('hidden')&&lv===undefined){bx.classList.add('hidden');if(ch)ch.style.transform='';return;}
+  lv=lv||'all';lim=lim||20;bx.classList.remove('hidden');if(ch)ch.style.transform='rotate(90deg)';
+  const RM=['','I','II','III','IV'];
+  const fChips=[['all','Todos'],[1,'I'],[2,'II'],[3,'III'],[4,'IV']].map(([k,lb])=>{const c=k==='all'?st.books.length:st.books.filter(b=>(+b.level||1)===k).length;return`<button type="button" data-libf="${k}" class="p1-schip${String(lv)===String(k)?' on':''}">${lb} <span>${c}</span></button>`;}).join('');
+  const all=st.books.filter(b=>lv==='all'||(+b.level||1)===+lv).sort((a,b)=>String(a.title||'').localeCompare(String(b.title||''),'pt-BR'));
+  const sl=all.slice(0,lim),rest=all.length-sl.length;
+  const chv='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="opacity:.35;flex-shrink:0"><path d="m9 6 6 6-6 6"/></svg>';
+  const rows=sl.map((b,i)=>{const pc=b.pages?Math.min(100,Math.round((b.currentPage||0)/b.pages*100)):0;const stL=(SM[b.status]||SM.want).l;const on=b.status==='reading';const br=i>0?'border-top:1px solid rgba(233,205,116,.10);':'';return`<button type="button" data-lvbk="${b.id}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 10px;min-height:54px;text-align:left;${br}${on?'background:rgba(251,223,122,.07);border-radius:10px':''}"><div class="min-w-0 flex-1"><div class="p1-si-t" style="${on?'color:#FBDF7A':''}">${esc(b.title)}</div><div class="p1-si-s truncate">${esc(b.author||'Autor não informado')} · Nível ${RM[+b.level||1]||b.level} · ${stL}${b.pages?' · '+pc+'%':''}</div></div>${chv}</button>`;}).join('');
+  bx.innerHTML=`<div class="p1-schips" style="padding:2px 0 8px">${fChips}</div><div>${rows||'<div class="p1-sempty">Nenhuma obra neste nível.</div>'}${rest>0?'<button type="button" id="lvMore" class="p1-smore w-full">Mostrar mais ('+rest+' restantes)</button>':''}</div>`;
+  bx.querySelectorAll('[data-libf]').forEach(el=>el.onclick=()=>window.toggleLibInline(el.dataset.libf==='all'?'all':+el.dataset.libf,20,true));
+  bx.querySelectorAll('[data-lvbk]').forEach(el=>el.onclick=()=>window.openBook(el.dataset.lvbk));
+  const mr=g('lvMore');if(mr)mr.onclick=()=>window.toggleLibInline(lv,lim+20,true);
+ };
  window.openLibraryModal=function(lv,lim){
   lv=lv||'all';lim=lim||20;
   const fChips=[['all','Todos'],[1,'I'],[2,'II'],[3,'III'],[4,'IV']].map(([k,lb])=>{const c=k==='all'?st.books.length:st.books.filter(b=>(+b.level||1)===k).length;return`<button type="button" data-libf="${k}" class="p1-schip${String(lv)===String(k)?' on':''}">${lb} <span>${c}</span></button>`;}).join('');
@@ -159,4 +174,25 @@ if(localStorage.getItem('exlibris_theme')==='light')document.documentElement.cla
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)doPull();});
 window.addEventListener('online',doPull);
 window.ExSetTabOnly=function(k){st.activeTab=k;const d=document.getElementById("desktopTabs");if(d)d.querySelectorAll("button[data-tab]").forEach(b=>{const a=b.dataset.tab===k;b.className="px-3 py-1.5 rounded-lg text-xs font-semibold "+(a?"bg-wine-600 text-white":"text-[#5C4E3E] dark:text-[#C0B29F] hover:bg-parchment-200 dark:hover:bg-mahogany-800");});};if(window.Chart&&Chart.defaults)Chart.defaults.animation=false;rAll();doPull();
+
+window.openNavMenu=function(){
+ const cur=st.activeTab||'shelf';
+ const IC={
+  shelf:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+  read:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+  stats:'<path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/>',
+  levels:'<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>',
+  club:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  cloud:'<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>'
+ };
+ const chk='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FBDF7A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+ const chv='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="opacity:.35"><path d="m9 6 6 6-6 6"/></svg>';
+ const items=TABS.map(([id,lb],i)=>{
+  const on=id===cur;
+  const br=i>0?'border-top:1px solid rgba(233,205,116,.10);':'';
+  return`<button type="button" data-navto="${id}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 14px;min-height:52px;text-align:left;${br}${on?'background:rgba(251,223,122,.09);color:#FBDF7A;border-radius:10px':'color:#F3EAD8'}"><span style="display:flex;align-items:center;gap:12px;font-family:Cinzel,Georgia,serif;font-size:14px;font-weight:700;letter-spacing:.03em"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="opacity:${on?'1':'.68'}">${IC[id]||''}</svg>${lb}</span>${on?chk:chv}</button>`;
+ }).join('');
+ modal('Páginas',`<div style="margin:-4px 0">${items}</div>`);
+ document.querySelectorAll('[data-navto]').forEach(el=>el.onclick=()=>{const id=el.dataset.navto;closeM();const b=document.querySelector('#mobileBottomNav button[data-tab="'+id+'"]');if(b)b.click();else{st.activeTab=id;rAll();}});
+};
 })();

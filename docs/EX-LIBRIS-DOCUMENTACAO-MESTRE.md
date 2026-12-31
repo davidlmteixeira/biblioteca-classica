@@ -325,3 +325,9 @@ Aprovada em `31/12/2026` para eliminar tom de gamificação infantil e **riscos 
 - **Lista substituída por botão único (`app.js?v=113` + `p1-estante.css?v=27`):** `Minha biblioteca (n) ›` abaixo do Hero, abrindo `openLibraryModal()` no Padrão Único de Modais (sem teclado automático, filtros `Todos · I · II · III · IV`, `LIMIT = 20` + `Mostrar mais`).
 - **Regra de capa:** na **Pág. 1**, a capa do livro aparece **exclusivamente** no card Hero `Lendo agora` (futuramente usando a imagem real `coverUrl`).
 - **Pág. 1 (`ai-extras.js?v=89`):** botão `Sugerir próxima leitura (IA)` (`#aiNextBox`) removido para manter a Estante pura (**Cabeçalho → Hero `Lendo agora` → `Minha biblioteca (n)`**).
+
+### Pág. 1 · Estante — Design Final Gold Apple (2026-12-31)
+- **Cabeçalho simétrico (`index.html`):** `≡` + `EX LIBRIS` na esquerda | `🔍` · `🌐` · `+` na direita.
+- **Rodapé `#mobileBottomNav` oculto (`p1-estante.css?v=28`):** swipe lateral mantido + **menu `≡` Gold Apple** (`openNavMenu`, `app.js?v=118`) com ícones finos, divisórias `rgba(233,205,116,.10)`, setinha `›` e `✓` dourado na página ativa.
+- **Parte inferior limpa:** sem pontinhos nem texto extra (decisão: menu `≡` já orienta a navegação, deixando a arte Gold livre até a borda inferior).
+- **Padrão Gold Apple de Listas:** aplicado no menu `PÁGINAS`, em **`Minha biblioteca`** (`toggleLibInline`, exceção inline expansível com `Todos · I–IV` e `LIMIT = 20`, destaque dourado suave em `Lendo`) e no **Modal de Busca** (`p1-search-modal.js?v=3`, abrindo `openBook` direto).
