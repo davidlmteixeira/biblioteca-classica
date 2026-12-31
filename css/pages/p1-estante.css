@@ -94,3 +94,5 @@ html.p1-search-open #btnSearchTop{border-color:rgba(251,223,122,.6);color:#FBDF7
 html.dark[data-world] #modalCard{background-color:rgba(14,19,14,.97)!important;border:1px solid rgba(233,205,116,.28)!important;box-shadow:0 20px 56px rgba(0,0,0,.68)!important}
 #modalCard .h-24.w-16>div{padding:5px 4px!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important}
 #modalCard .h-24.w-16>div *{font-size:7.5px!important;line-height:1.15!important;word-break:break-word!important}
+#modalBg{align-items:flex-start!important;padding:max(14px,env(safe-area-inset-top)) 12px 12px!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch}
+#modalCard{max-height:calc(100dvh - 28px)!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch;margin-top:0!important}

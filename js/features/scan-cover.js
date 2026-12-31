@@ -16,13 +16,13 @@ function shrink(file){
 function inject(){
  const sr=g('sr');if(!sr||g('btnScanCov'))return;
  const lbl=document.createElement('label');lbl.id='btnScanCov';
- lbl.className='block w-full py-2 mb-2 text-center rounded-xl border border-gold-500/40 text-gold-600 dark:text-gold-400 text-xs font-bold cursor-pointer hover:bg-gold-500/10';
- lbl.innerHTML='Ler capa pela foto (IA)<input type="file" accept="image/*" capture="environment" class="hidden">';
+ lbl.setAttribute('aria-label','Ler capa pela foto (IA)');lbl.title='Ler capa pela foto (IA)';lbl.className='w-11 h-11 shrink-0 rounded-xl border border-gold-500/35 text-gold-400 flex items-center justify-center cursor-pointer';
+ lbl.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/></svg><input type="file" accept="image/*" capture="environment" class="hidden">';
  const inp=lbl.querySelector('input');
  lbl.onchange=async()=>{
   const f=inp.files&&inp.files[0];if(!f)return;
   if(!window.ExAI){sr.textContent='IA não carregada.';return;}
-  sr.textContent='Lendo capa com Gemini...';
+  sr.classList.remove('hidden');sr.textContent='Lendo capa com Gemini...';
   try{
    const b64=await shrink(f);
    const d=await ExAI.ask({mode:'cover',imageBase64:b64,mimeType:'image/jpeg'});
@@ -35,7 +35,7 @@ function inject(){
   }catch(e){sr.textContent='Erro ao ler foto: '+(e.message||e);}
   inp.value='';
  };
- sr.parentElement.insertBefore(lbl,sr);
+ var _bar=g('sq')&&g('sq').parentElement;if(_bar)_bar.insertBefore(lbl,g('bSr')||null);else sr.parentElement.insertBefore(lbl,sr);
 }
 new MutationObserver(inject).observe(document.body,{childList:true,subtree:true});
 })();

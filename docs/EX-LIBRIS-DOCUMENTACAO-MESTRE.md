@@ -304,3 +304,12 @@ Aprovada em `31/12/2026` para eliminar tom de gamificação infantil e **riscos 
 - **Regra futura:** `Analisar nível com IA` deve rodar **automaticamente ao adicionar o livro**.
 - **Sub-modal `Dados da obra`:** ícone de lápis abre modal dedicado com `Título`, `Autor`, `ISBN` (texto) e `URL da capa`, com botões `Voltar` e `Salvar dados`.
 - **Exclusão segura:** botão `Excluir` com confirmação inline (`Confirmar?` por 4s, sem `confirm()` nativo).
+
+### Regra Principal — Padrão Único de Modais (Todas as Páginas, 2026-12-31)
+- **Posição/teclado:** `align-items: flex-start`, `padding: max(14px,env(safe-area-inset-top)) 12px 12px`, `max-height: calc(100dvh - 28px)` com `overflow-y: auto` (teclado Android não cobre o modal).
+- **Visual:** backdrop `rgba(4,6,5,.82)` + `blur(10px)`; card `rgba(14,19,14,.97)`, `border-radius: 18px`, borda `1px solid rgba(233,205,116,.28)`.
+- **Estrutura:** título `Cinzel`, um único `×` circular (sem `×` nativo duplicado), campos `44px / 15px / 12px`, rodapé `46px` (nada abaixo dele), confirmação inline `Confirmar?`, e sub-modal com `Voltar`.
+
+### Pág. 1 · Estante — Modal Adicionar Livro Limpo (2026-12-31)
+- **Barra de busca única:** `[Título ou ISBN…] [📷] [🔍]` (`44px`), `barcode-isbn.js` removido, `ISBN` unificado (campo `#mI` oculto; grava 10/13 dígitos da busca automaticamente).
+- **Formulário limpo:** `Título *`, `Autor`, `Páginas`, `Status`, `Nível` (`Pág. atual` só quando `Status = Lendo`; `#aiB_mL` desativado; nível por IA será automático ao salvar).
